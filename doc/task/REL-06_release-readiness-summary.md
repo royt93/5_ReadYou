@@ -81,6 +81,16 @@ Chi tiết và ảnh: `doc/task/bug-audit-2026-11-29.md`, `doc/task/ad-ump-follo
 - **Ảnh hưởng tới AAB:** AAB `20261128` dựng **trước** các bản sửa này, nên không chứa chúng; cần dựng lại trước khi nộp.
 - Full JVM sau các sửa: 4.339 test, 0 lỗi (trước khi thêm sheet-inset); lint sạch.
 
+## AAB prodRelease dựng lại từ `430789da`+, versionCode 20261129 (2026-11-29 17:01)
+
+Thay cho bản `20261128` (dựng trước các bản sửa lỗi giao diện hôm nay). `bundleProdRelease`, không `-PallowTestAdIds`; xoá file cũ trước khi dựng rồi so thời gian file, nên đây là file mới (17:01:58, kiểm lúc 17:02:05).
+- `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.520.941 byte, SHA-256 `ec22e3c674873f953a4649c095ddfbd2b79ddde46fc21e8e0f014354df52868e`.
+- `jarsigner -verify`: "jar verified" (cảnh báo chuỗi chứng chỉ là bình thường với khoá tự ký); `unzip -t` không lỗi; chứng chỉ `CN=mckimquyen`, SHA-256 `67:B2:E6:CD:...:8B:03:82`.
+- Manifest (bundletool 1.18.3): `versionCode 20261129`, `versionName 2026.11.29`, minSdk 26, targetSdk 37, không `debuggable`; có `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `AD_ID`.
+- 4 ad unit thật có trong dex (mỗi ID một lần); chuỗi `ca-app-pub-0000000000000000~0000000000` là giá trị giữ chỗ của SDK, không phải ID Google mẫu `3940256099942544`.
+- 4 thư viện native arm64 căn `0x4000` (16 KB).
+- **Chưa làm:** không cài bản ký thật lên máy nào; không thử trial 1 ngày hay nâng cấp từ bản store. Các bản sửa giao diện đã kiểm trên bản debug ở Pixel, chưa chạy lại trên chính AAB này.
+
 ## Việc của owner (tôi không làm được)
 
 1. **Play Console**: khai Foreground service loại Media playback; Data safety (Advertising ID, văn bản bài gửi Gemini khi người dùng tự nhập key, WebDAV có mật khẩu, Bluetooth, mạng LAN); không khẳng định "mã hoá mọi dữ liệu khi truyền" khi `usesCleartextTraffic` còn `true`.
