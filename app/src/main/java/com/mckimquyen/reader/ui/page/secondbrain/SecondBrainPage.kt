@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.mckimquyen.reader.ui.page.secondbrain
 
 import androidx.compose.foundation.Canvas
@@ -7,6 +9,7 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -322,8 +325,13 @@ private fun BrainGraphCanvas(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(zoomHint, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+        // FlowRow, not Row: at a large system font the hint and the reset button fought for one line and the hint broke into four short lines.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(zoomHint, style = MaterialTheme.typography.bodySmall, modifier = Modifier.align(Alignment.CenterVertically))
             TextButton(
                 onClick = { viewport = viewport.reset() },
                 enabled = !viewport.isIdentity,

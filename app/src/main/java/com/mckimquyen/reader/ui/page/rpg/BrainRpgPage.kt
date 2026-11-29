@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.mckimquyen.reader.ui.page.rpg
 
 import com.mckimquyen.reader.infrastructure.android.RewardedGate
@@ -269,11 +271,12 @@ internal fun StreakShieldCard(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
         )
     ) {
-        Row(
+        // FlowRow: at a large system font the streak text and the shield button shared one line and the button text broke into five short lines.
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
