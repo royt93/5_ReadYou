@@ -672,6 +672,12 @@
     <string name="feed_health_desc">Verifique o status de sincronização, latência e problemas de conexão</string>
     <string name="feed_health_empty">Nenhum feed RSS inscrito</string>
     <string name="feed_health_healthy">Saudável</string>
+    <string name="feed_health_error_http">Erro HTTP</string>
+    <string name="feed_health_error_parser">Feed inválido</string>
+    <string name="feed_health_error_timeout">Tempo esgotado</string>
+    <string name="feed_health_error_network">Erro de rede</string>
+    <string name="feed_health_error_certificate">Certificado</string>
+    <string name="feed_health_error_unknown">Erro</string>
     <string name="feed_health_last_sync">Última sincronização: %1$s</string>
     <string name="feed_health_latency">Latência: %1$d ms</string>
     <string name="feed_health_never">Nunca</string>

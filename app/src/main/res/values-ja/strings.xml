@@ -701,6 +701,12 @@
     <string name="feed_health_desc">同期ステータス、遅延、接続問題を確認</string>
     <string name="feed_health_retry_now">今すぐ再試行</string>
     <string name="feed_health_healthy">正常</string>
+    <string name="feed_health_error_http">HTTPエラー</string>
+    <string name="feed_health_error_parser">無効なフィード</string>
+    <string name="feed_health_error_timeout">タイムアウト</string>
+    <string name="feed_health_error_network">ネットワークエラー</string>
+    <string name="feed_health_error_certificate">証明書</string>
+    <string name="feed_health_error_unknown">エラー</string>
     <string name="feed_health_latency">遅延：%1$d ms</string>
     <string name="feed_health_last_sync">最終同期：%1$s</string>
     <string name="feed_health_never">なし</string>

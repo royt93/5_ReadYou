@@ -676,6 +676,12 @@
     <string name="feed_health_desc">Проверка статуса синхронизации, задержки и проблем подключения</string>
     <string name="feed_health_empty">Нет подписок на RSS-ленты</string>
     <string name="feed_health_healthy">В порядке</string>
+    <string name="feed_health_error_http">Ошибка HTTP</string>
+    <string name="feed_health_error_parser">Неверная лента</string>
+    <string name="feed_health_error_timeout">Время истекло</string>
+    <string name="feed_health_error_network">Ошибка сети</string>
+    <string name="feed_health_error_certificate">Сертификат</string>
+    <string name="feed_health_error_unknown">Ошибка</string>
     <string name="feed_health_last_sync">Последняя синхронизация: %1$s</string>
     <string name="feed_health_latency">Задержка: %1$d мс</string>
     <string name="feed_health_never">Никогда</string>

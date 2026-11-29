@@ -752,6 +752,12 @@
     <string name="feed_health_desc">Sprawdź stan synchronizacji, opóźnienia i problemy z połączeniem</string>
     <string name="feed_health_retry_now">Spróbuj ponownie</string>
     <string name="feed_health_healthy">Sprawne</string>
+    <string name="feed_health_error_http">Błąd HTTP</string>
+    <string name="feed_health_error_parser">Nieprawidłowy kanał</string>
+    <string name="feed_health_error_timeout">Przekroczono czas</string>
+    <string name="feed_health_error_network">Błąd sieci</string>
+    <string name="feed_health_error_certificate">Certyfikat</string>
+    <string name="feed_health_error_unknown">Błąd</string>
     <string name="feed_health_latency">Opóźnienie: %1$d ms</string>
     <string name="feed_health_last_sync">Ostatnia synchronizacja: %1$s</string>
     <string name="feed_health_never">Nigdy</string>

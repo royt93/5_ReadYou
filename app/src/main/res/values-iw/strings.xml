@@ -748,6 +748,12 @@
     <string name="feed_health_desc">בדוק/י סטטוס סנכרון, זמן תגובה ובעיות חיבור</string>
     <string name="feed_health_empty">לא נרשמת לאף ערוץ RSS</string>
     <string name="feed_health_healthy">תקין</string>
+    <string name="feed_health_error_http">שגיאת HTTP</string>
+    <string name="feed_health_error_parser">פיד לא תקין</string>
+    <string name="feed_health_error_timeout">תם הזמן</string>
+    <string name="feed_health_error_network">שגיאת רשת</string>
+    <string name="feed_health_error_certificate">אישור</string>
+    <string name="feed_health_error_unknown">שגיאה</string>
     <string name="feed_health_last_sync">סנכרון אחרון: %1$s</string>
     <string name="feed_health_latency">זמן תגובה: %1$d מילישניות</string>
     <string name="feed_health_never">מעולם לא</string>

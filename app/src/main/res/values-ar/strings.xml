@@ -647,6 +647,12 @@
     <string name="feed_health_desc">تحقق من حالة المزامنة، وزمن الاستجابة، ومشاكل الاتصال</string>
     <string name="feed_health_empty">لا توجد مصادر RSS مشترك بها</string>
     <string name="feed_health_healthy">سليم</string>
+    <string name="feed_health_error_http">خطأ HTTP</string>
+    <string name="feed_health_error_parser">مصدر غير صالح</string>
+    <string name="feed_health_error_timeout">انتهت المهلة</string>
+    <string name="feed_health_error_network">خطأ في الشبكة</string>
+    <string name="feed_health_error_certificate">الشهادة</string>
+    <string name="feed_health_error_unknown">خطأ</string>
     <string name="feed_health_last_sync">آخر مزامنة: %1$s</string>
     <string name="feed_health_latency">زمن الاستجابة: %1$d مللي ثانية</string>
     <string name="feed_health_never">أبداً</string>

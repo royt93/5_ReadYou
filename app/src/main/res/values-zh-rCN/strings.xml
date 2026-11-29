@@ -700,6 +700,12 @@
     <string name="feed_health_desc">检查同步状态、延迟和连接问题</string>
     <string name="feed_health_retry_now">立即重试</string>
     <string name="feed_health_healthy">正常</string>
+    <string name="feed_health_error_http">HTTP 错误</string>
+    <string name="feed_health_error_parser">无效订阅源</string>
+    <string name="feed_health_error_timeout">超时</string>
+    <string name="feed_health_error_network">网络错误</string>
+    <string name="feed_health_error_certificate">证书</string>
+    <string name="feed_health_error_unknown">错误</string>
     <string name="feed_health_latency">延迟：%1$d 毫秒</string>
     <string name="feed_health_last_sync">上次同步：%1$s</string>
     <string name="feed_health_never">从未</string>

@@ -739,6 +739,12 @@
     <string name="feed_health_desc">Egiaztatu sinkronizazio egoera, latentzia eta konexio arazoak</string>
     <string name="feed_health_empty">Ez dago RSS jarioetara harpidetuta</string>
     <string name="feed_health_healthy">Osasuntsu</string>
+    <string name="feed_health_error_http">HTTP errorea</string>
+    <string name="feed_health_error_parser">Jario baliogabea</string>
+    <string name="feed_health_error_timeout">Denbora agortu da</string>
+    <string name="feed_health_error_network">Sare errorea</string>
+    <string name="feed_health_error_certificate">Ziurtagiria</string>
+    <string name="feed_health_error_unknown">Errorea</string>
     <string name="feed_health_last_sync">Azken sinkronizazioa: %1$s</string>
     <string name="feed_health_latency">Latentzia: %1$d ms</string>
     <string name="feed_health_never">Inoiz ez</string>

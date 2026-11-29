@@ -745,6 +745,12 @@
     <string name="feed_health_desc">Zkontrolujte stav synchronizace, latenci a problémy s připojením</string>
     <string name="feed_health_empty">Nejsou odebírány žádné zdroje RSS</string>
     <string name="feed_health_healthy">V pořádku</string>
+    <string name="feed_health_error_http">Chyba HTTP</string>
+    <string name="feed_health_error_parser">Neplatný kanál</string>
+    <string name="feed_health_error_timeout">Časový limit</string>
+    <string name="feed_health_error_network">Chyba sítě</string>
+    <string name="feed_health_error_certificate">Certifikát</string>
+    <string name="feed_health_error_unknown">Chyba</string>
     <string name="feed_health_last_sync">Poslední synchronizace: %1$s</string>
     <string name="feed_health_latency">Latence: %1$d ms</string>
     <string name="feed_health_never">Nikdy</string>

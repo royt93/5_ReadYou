@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.mckimquyen.reader.ui.page.setting.backup
 
@@ -8,6 +8,8 @@ import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -210,14 +212,17 @@ fun WebDavBackupPage(
                     val isBusy = opState is BackupOpState.InProgress
                     val canOperate = config.isConfigured && !isBusy
 
-                    Row(
+                    // FlowRow, not Row with two weight(1f) buttons: at a 1.3x system font "Khôi phục từ đám mây" wrapped to two lines in a half-width button
+                    // next to a one-line "Sao lưu ngay", so the pair had different heights. When the two do not fit on one line the second drops below it.
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Button(
                             onClick = { viewModel.backup() },
                             enabled = canOperate,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true),
                             shape = RoundedCornerShape(12.dp),
                         ) {
                             if (isBusy) {
@@ -244,7 +249,7 @@ fun WebDavBackupPage(
                         OutlinedButton(
                             onClick = { confirmRestore = true },
                             enabled = canOperate,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true),
                             shape = RoundedCornerShape(12.dp),
                         ) {
                             Icon(

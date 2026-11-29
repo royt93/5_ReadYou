@@ -2,6 +2,9 @@ package com.mckimquyen.reader.ui.page.setting.backup
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -99,5 +102,35 @@ class WebDavBackupPageWidgetTest {
         composeRule.onNodeWithText(context.getString(com.mckimquyen.reader.R.string.webdav_restore_confirm_action)).performClick()
         composeRule.waitForIdle()
         assertEquals(1, restores[0])
+    }
+
+    // ---- large-font layout: the two action buttons live in a FlowRow (see WebDavBackupPage) ----
+
+    @Test
+    fun backupAndRestoreButtonsAreBothPresent_andEnabledWhenConfiguredAndIdle() {
+        configuredPage(intArrayOf(0))
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        composeRule.onNodeWithText(context.getString(com.mckimquyen.reader.R.string.webdav_backup_now)).assertIsDisplayed().assertIsEnabled()
+        composeRule.onNodeWithText(context.getString(com.mckimquyen.reader.R.string.webdav_restore_now)).assertIsDisplayed().assertIsEnabled()
+    }
+
+    @Test
+    fun theActionButtonsAreDisabledUntilTheServerIsConfigured() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val manager = WebDavBackupManager(context, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), Dispatchers.Unconfined)
+        composeRule.setContent {
+            WebDavBackupPage(navController = mockk(relaxed = true), activity = mockk(relaxed = true), viewModel = WebDavBackupViewModel(context, manager))
+        }
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText(context.getString(com.mckimquyen.reader.R.string.webdav_backup_now)))
+        composeRule.onNodeWithText(context.getString(com.mckimquyen.reader.R.string.webdav_backup_now)).assertIsNotEnabled()
+        composeRule.onNodeWithText(context.getString(com.mckimquyen.reader.R.string.webdav_restore_now)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun theTwoButtonsSitInAFlowRowSoALongLabelCannotSqueezeThePair() {
+        val src = listOf(java.io.File("src/main/java"), java.io.File("app/src/main/java")).first { it.exists() }
+            .resolve("com/mckimquyen/reader/ui/page/setting/backup/WebDavBackupPage.kt").readText()
+        val row = src.substringAfter("val canOperate").substringBefore("webdav_restore_now")
+        assertTrue("backup and restore must share a FlowRow", "FlowRow(" in row)
     }
 }

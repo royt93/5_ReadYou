@@ -664,6 +664,12 @@
     <string name="feed_health_desc">檢查同步狀態、延遲與連線問題</string>
     <string name="feed_health_empty">尚未訂閱任何 RSS 來源</string>
     <string name="feed_health_healthy">狀態良好</string>
+    <string name="feed_health_error_http">HTTP 錯誤</string>
+    <string name="feed_health_error_parser">無效的訂閱源</string>
+    <string name="feed_health_error_timeout">逾時</string>
+    <string name="feed_health_error_network">網路錯誤</string>
+    <string name="feed_health_error_certificate">憑證</string>
+    <string name="feed_health_error_unknown">錯誤</string>
     <string name="feed_health_last_sync">上次同步：%1$s</string>
     <string name="feed_health_latency">延遲：%1$d 毫秒</string>
     <string name="feed_health_never">從未</string>

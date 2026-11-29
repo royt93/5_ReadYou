@@ -669,6 +669,12 @@
     <string name="feed_health_desc">Eşitleme durumunu, gecikmeyi ve bağlantı sorunlarını kontrol edin</string>
     <string name="feed_health_empty">Abone olunan RSS beslemesi yok</string>
     <string name="feed_health_healthy">Sağlıklı</string>
+    <string name="feed_health_error_http">HTTP hatası</string>
+    <string name="feed_health_error_parser">Geçersiz akış</string>
+    <string name="feed_health_error_timeout">Zaman aşımı</string>
+    <string name="feed_health_error_network">Ağ hatası</string>
+    <string name="feed_health_error_certificate">Sertifika</string>
+    <string name="feed_health_error_unknown">Hata</string>
     <string name="feed_health_last_sync">Son eşitleme: %1$s</string>
     <string name="feed_health_latency">Gecikme: %1$d ms</string>
     <string name="feed_health_never">Hiçbir zaman</string>

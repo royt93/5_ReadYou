@@ -669,6 +669,12 @@
     <string name="feed_health_desc">Controleer synchronisatiestatus, latentie en verbindingsproblemen</string>
     <string name="feed_health_empty">Geen RSS-feeds geabonneerd</string>
     <string name="feed_health_healthy">Gezond</string>
+    <string name="feed_health_error_http">HTTP-fout</string>
+    <string name="feed_health_error_parser">Ongeldige feed</string>
+    <string name="feed_health_error_timeout">Time-out</string>
+    <string name="feed_health_error_network">Netwerkfout</string>
+    <string name="feed_health_error_certificate">Certificaat</string>
+    <string name="feed_health_error_unknown">Fout</string>
     <string name="feed_health_last_sync">Laatste synchronisatie: %1$s</string>
     <string name="feed_health_latency">Latentie: %1$d ms</string>
     <string name="feed_health_never">Nooit</string>

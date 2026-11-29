@@ -666,6 +666,12 @@
     <string name="feed_health_desc">सिंक स्थिति, लेटेंसी, और कनेक्शन समस्याएं जांचें</string>
     <string name="feed_health_empty">कोई RSS फ़ीड सब्सक्राइब नहीं की गई</string>
     <string name="feed_health_healthy">स्वस्थ</string>
+    <string name="feed_health_error_http">HTTP त्रुटि</string>
+    <string name="feed_health_error_parser">अमान्य फ़ीड</string>
+    <string name="feed_health_error_timeout">समय समाप्त</string>
+    <string name="feed_health_error_network">नेटवर्क त्रुटि</string>
+    <string name="feed_health_error_certificate">प्रमाणपत्र</string>
+    <string name="feed_health_error_unknown">त्रुटि</string>
     <string name="feed_health_last_sync">आखिरी सिंक: %1$s</string>
     <string name="feed_health_latency">लेटेंसी: %1$d ms</string>
     <string name="feed_health_never">कभी नहीं</string>

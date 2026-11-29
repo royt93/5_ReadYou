@@ -666,6 +666,12 @@
     <string name="feed_health_desc">Periksa status sinkronisasi, latensi, dan masalah koneksi</string>
     <string name="feed_health_empty">Belum ada feed RSS yang dilanggan</string>
     <string name="feed_health_healthy">Sehat</string>
+    <string name="feed_health_error_http">Kesalahan HTTP</string>
+    <string name="feed_health_error_parser">Feed tidak valid</string>
+    <string name="feed_health_error_timeout">Waktu habis</string>
+    <string name="feed_health_error_network">Kesalahan jaringan</string>
+    <string name="feed_health_error_certificate">Sertifikat</string>
+    <string name="feed_health_error_unknown">Kesalahan</string>
     <string name="feed_health_last_sync">Sinkronisasi terakhir: %1$s</string>
     <string name="feed_health_latency">Latensi: %1$d ms</string>
     <string name="feed_health_never">Belum pernah</string>

@@ -673,6 +673,12 @@
     <string name="feed_health_desc">Проверите статус синхронизације, кашњење и проблеме са везом</string>
     <string name="feed_health_empty">Нема претплаћених RSS фидова</string>
     <string name="feed_health_healthy">Исправно</string>
+    <string name="feed_health_error_http">HTTP грешка</string>
+    <string name="feed_health_error_parser">Неважећи извор</string>
+    <string name="feed_health_error_timeout">Време истекло</string>
+    <string name="feed_health_error_network">Мрежна грешка</string>
+    <string name="feed_health_error_certificate">Сертификат</string>
+    <string name="feed_health_error_unknown">Грешка</string>
     <string name="feed_health_last_sync">Последња синхронизација: %1$s</string>
     <string name="feed_health_latency">Кашњење: %1$d ms</string>
     <string name="feed_health_never">Никада</string>

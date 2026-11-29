@@ -3,6 +3,7 @@ package com.mckimquyen.reader.ui.page.setting.feedhealth
 import com.mckimquyen.reader.ui.page.setting.SelfSignedTrustSwitch
 import android.app.Activity
 import android.text.format.DateUtils
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -164,11 +165,12 @@ fun FeedHealthCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
+                        // Three lines: with the status badge beside it, one line cut a long source name to a few letters at a 1.3x system font. The URL below stays one line.
                         text = item.feed.name,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -261,16 +263,26 @@ fun FeedHealthCard(
     }
 }
 
+/** One localized label per failing type; the raw enum name used to be printed in every language. */
+@StringRes
+internal fun feedErrorLabelRes(type: FeedErrorType?): Int = when (type) {
+    FeedErrorType.HTTP -> R.string.feed_health_error_http
+    FeedErrorType.PARSER -> R.string.feed_health_error_parser
+    FeedErrorType.TIMEOUT -> R.string.feed_health_error_timeout
+    FeedErrorType.NETWORK -> R.string.feed_health_error_network
+    FeedErrorType.CERTIFICATE -> R.string.feed_health_error_certificate
+    FeedErrorType.NONE, null -> R.string.feed_health_error_unknown
+}
+
 @Composable
 private fun FeedHealthStatusBadge(
     isFailing: Boolean,
     errorType: FeedErrorType?,
 ) {
     val (badgeBg, badgeText, badgeColor) = if (isFailing) {
-        val typeStr = errorType?.name ?: "ERROR"
         Triple(
             MaterialTheme.colorScheme.errorContainer,
-            typeStr,
+            stringResource(feedErrorLabelRes(errorType)),
             MaterialTheme.colorScheme.onErrorContainer
         )
     } else {

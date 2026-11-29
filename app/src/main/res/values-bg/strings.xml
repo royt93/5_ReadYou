@@ -643,6 +643,12 @@
     <string name="feed_health_desc">Проверка на статуса на синхронизация, латентност и проблеми с връзката</string>
     <string name="feed_health_retry_now">Опитай отново сега</string>
     <string name="feed_health_healthy">Изряден</string>
+    <string name="feed_health_error_http">HTTP грешка</string>
+    <string name="feed_health_error_parser">Невалиден канал</string>
+    <string name="feed_health_error_timeout">Времето изтече</string>
+    <string name="feed_health_error_network">Мрежова грешка</string>
+    <string name="feed_health_error_certificate">Сертификат</string>
+    <string name="feed_health_error_unknown">Грешка</string>
     <string name="feed_health_latency">Латентност: %1$d ms</string>
     <string name="feed_health_last_sync">Последна синхронизация: %1$s</string>
     <string name="feed_health_never">Никога</string>

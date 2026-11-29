@@ -769,6 +769,12 @@
     <string name="feed_health_desc">Check sync status, latency, and connection issues</string>
     <string name="feed_health_retry_now">Retry Now</string>
     <string name="feed_health_healthy">Healthy</string>
+    <string name="feed_health_error_http">HTTP error</string>
+    <string name="feed_health_error_parser">Invalid feed</string>
+    <string name="feed_health_error_timeout">Timed out</string>
+    <string name="feed_health_error_network">Network error</string>
+    <string name="feed_health_error_certificate">Certificate</string>
+    <string name="feed_health_error_unknown">Error</string>
     <string name="feed_health_latency">Latency: %1$d ms</string>
     <string name="feed_health_last_sync">Last sync: %1$s</string>
     <string name="feed_health_never">Never</string>

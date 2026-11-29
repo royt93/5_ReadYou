@@ -669,6 +669,12 @@
     <string name="feed_health_desc">Comprova l\'estat de sincronització, la latència i els problemes de connexió</string>
     <string name="feed_health_empty">No hi ha cap fonts RSS subscrites</string>
     <string name="feed_health_healthy">Saludable</string>
+    <string name="feed_health_error_http">Error HTTP</string>
+    <string name="feed_health_error_parser">Canal no vàlid</string>
+    <string name="feed_health_error_timeout">Temps esgotat</string>
+    <string name="feed_health_error_network">Error de xarxa</string>
+    <string name="feed_health_error_certificate">Certificat</string>
+    <string name="feed_health_error_unknown">Error</string>
     <string name="feed_health_last_sync">Última sincronització: %1$s</string>
     <string name="feed_health_latency">Latència: %1$d ms</string>
     <string name="feed_health_never">Mai</string>

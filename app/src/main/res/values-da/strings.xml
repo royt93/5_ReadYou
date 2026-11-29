@@ -668,6 +668,12 @@
     <string name="feed_health_desc">Tjek synkroniseringsstatus, ventetid og forbindelsesproblemer</string>
     <string name="feed_health_empty">Ingen RSS-feeds abonneret</string>
     <string name="feed_health_healthy">Sund</string>
+    <string name="feed_health_error_http">HTTP-fejl</string>
+    <string name="feed_health_error_parser">Ugyldigt feed</string>
+    <string name="feed_health_error_timeout">Timeout</string>
+    <string name="feed_health_error_network">Netværksfejl</string>
+    <string name="feed_health_error_certificate">Certifikat</string>
+    <string name="feed_health_error_unknown">Fejl</string>
     <string name="feed_health_last_sync">Sidste synkronisering: %1$s</string>
     <string name="feed_health_latency">Ventetid: %1$d ms</string>
     <string name="feed_health_never">Aldrig</string>

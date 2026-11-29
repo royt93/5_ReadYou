@@ -739,6 +739,12 @@
     <string name="feed_health_desc">Sinxronizasiya statusunu, gecikməni və bağlantı problemlərini yoxlayın</string>
     <string name="feed_health_empty">Abunə olunmuş RSS lenti yoxdur</string>
     <string name="feed_health_healthy">Sağlam</string>
+    <string name="feed_health_error_http">HTTP xətası</string>
+    <string name="feed_health_error_parser">Yararsız lent</string>
+    <string name="feed_health_error_timeout">Vaxt bitdi</string>
+    <string name="feed_health_error_network">Şəbəkə xətası</string>
+    <string name="feed_health_error_certificate">Sertifikat</string>
+    <string name="feed_health_error_unknown">Xəta</string>
     <string name="feed_health_last_sync">Son sinxronizasiya: %1$s</string>
     <string name="feed_health_latency">Gecikmə: %1$d ms</string>
     <string name="feed_health_never">Heç vaxt</string>

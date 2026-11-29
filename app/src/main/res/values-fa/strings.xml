@@ -668,6 +668,12 @@
     <string name="feed_health_desc">بررسی وضعیت همگام‌سازی، تأخیر و مشکلات اتصال</string>
     <string name="feed_health_empty">هیچ خوراک RSS مشترک نشده است</string>
     <string name="feed_health_healthy">سالم</string>
+    <string name="feed_health_error_http">خطای HTTP</string>
+    <string name="feed_health_error_parser">فید نامعتبر</string>
+    <string name="feed_health_error_timeout">پایان زمان</string>
+    <string name="feed_health_error_network">خطای شبکه</string>
+    <string name="feed_health_error_certificate">گواهی</string>
+    <string name="feed_health_error_unknown">خطا</string>
     <string name="feed_health_last_sync">آخرین همگام‌سازی: %1$s</string>
     <string name="feed_health_latency">تأخیر: %1$d میلی‌ثانیه</string>
     <string name="feed_health_never">هرگز</string>

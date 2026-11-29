@@ -228,7 +228,8 @@ fun WatchdogSheetContent(
                     text = stringResource(R.string.watchdog_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    // Four lines: at a 1.3x system font two lines cut the sentence in the middle ("...trong chu kỳ đồng…"), losing "and alert immediately".
+                    maxLines = 4,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -270,11 +271,13 @@ fun WatchdogSheetContent(
                     .weight(1f)
                     .testTag("watchdog_input_field"),
                 placeholder = {
+                    // The field is single-line, so a long hint cannot wrap; a smaller style keeps more of it visible, and the quick-pick chips below
+                    // already show example keywords, so nothing the user needs is hidden by the cut.
                     Text(
                         text = stringResource(R.string.watchdog_add_hint),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false,
                     )
                 },
                 singleLine = true,

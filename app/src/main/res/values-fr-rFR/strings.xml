@@ -694,6 +694,12 @@
     <string name="feed_health_desc">Vérifier l\'état de synchronisation, la latence et les erreurs</string>
     <string name="feed_health_retry_now">Réessayer maintenant</string>
     <string name="feed_health_healthy">Sain</string>
+    <string name="feed_health_error_http">Erreur HTTP</string>
+    <string name="feed_health_error_parser">Flux invalide</string>
+    <string name="feed_health_error_timeout">Délai dépassé</string>
+    <string name="feed_health_error_network">Erreur réseau</string>
+    <string name="feed_health_error_certificate">Certificat</string>
+    <string name="feed_health_error_unknown">Erreur</string>
     <string name="feed_health_latency">Latence : %1$d ms</string>
     <string name="feed_health_last_sync">Dernier sync : %1$s</string>
     <string name="feed_health_never">Jamais</string>

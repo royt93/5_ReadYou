@@ -738,6 +738,12 @@
     <string name="feed_health_desc">စင့်ခ် အခြေအနေ၊ နှောင့်နှေးမှုနှင့် ချိတ်ဆက်မှု ပြဿနာများကို စစ်ဆေးပါ</string>
     <string name="feed_health_empty">RSS ဖိဒ်များ စာရင်းသွင်းမထားပါ</string>
     <string name="feed_health_healthy">ကျန်းမာသည်</string>
+    <string name="feed_health_error_http">HTTP အမှား</string>
+    <string name="feed_health_error_parser">မမှန်ကန်သော ဖိဒ်</string>
+    <string name="feed_health_error_timeout">အချိန်ကုန်ပါပြီ</string>
+    <string name="feed_health_error_network">ကွန်ရက် အမှား</string>
+    <string name="feed_health_error_certificate">လက်မှတ်</string>
+    <string name="feed_health_error_unknown">အမှား</string>
     <string name="feed_health_last_sync">နောက်ဆုံးစင့်ခ်: %1$s</string>
     <string name="feed_health_latency">နှောင့်နှေးချိန်: %1$d ms</string>
     <string name="feed_health_never">တစ်ခါမျှ</string>

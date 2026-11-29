@@ -740,6 +740,12 @@
     <string name="feed_health_desc">സിങ്ക് സ്റ്റാറ്റസ്, ലേറ്റൻസി, കണക്ഷൻ പ്രശ്നങ്ങൾ എന്നിവ പരിശോധിക്കുക</string>
     <string name="feed_health_empty">RSS ഫീഡുകളൊന്നും സബ്സ്ക്രൈബ് ചെയ്തിട്ടില്ല</string>
     <string name="feed_health_healthy">ആരോഗ്യകരം</string>
+    <string name="feed_health_error_http">HTTP പിശക്</string>
+    <string name="feed_health_error_parser">അസാധുവായ ഫീഡ്</string>
+    <string name="feed_health_error_timeout">സമയം കഴിഞ്ഞു</string>
+    <string name="feed_health_error_network">നെറ്റ്‌വർക്ക് പിശക്</string>
+    <string name="feed_health_error_certificate">സർട്ടിഫിക്കറ്റ്</string>
+    <string name="feed_health_error_unknown">പിശക്</string>
     <string name="feed_health_last_sync">അവസാന സിങ്ക്: %1$s</string>
     <string name="feed_health_latency">ലേറ്റൻസി: %1$d ms</string>
     <string name="feed_health_never">ഒരിക്കലുമില്ല</string>

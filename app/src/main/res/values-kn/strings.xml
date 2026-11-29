@@ -739,6 +739,12 @@
     <string name="feed_health_desc">ಸಿಂಕ್ ಸ್ಥಿತಿ, ವಿಳಂಬ ಮತ್ತು ಸಂಪರ್ಕ ಸಮಸ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
     <string name="feed_health_empty">ಯಾವುದೇ RSS ಫೀಡ್‌ಗಳಿಗೆ ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ</string>
     <string name="feed_health_healthy">ಸುಸ್ಥಿತಿಯಲ್ಲಿದೆ</string>
+    <string name="feed_health_error_http">HTTP ದೋಷ</string>
+    <string name="feed_health_error_parser">ಅಮಾನ್ಯ ಫೀಡ್</string>
+    <string name="feed_health_error_timeout">ಸಮಯ ಮೀರಿದೆ</string>
+    <string name="feed_health_error_network">ನೆಟ್‌ವರ್ಕ್ ದೋಷ</string>
+    <string name="feed_health_error_certificate">ಪ್ರಮಾಣಪತ್ರ</string>
+    <string name="feed_health_error_unknown">ದೋಷ</string>
     <string name="feed_health_last_sync">ಕೊನೆಯ ಸಿಂಕ್: %1$s</string>
     <string name="feed_health_latency">ವಿಳಂಬ: %1$d ms</string>
     <string name="feed_health_never">ಎಂದಿಗೂ ಇಲ್ಲ</string>

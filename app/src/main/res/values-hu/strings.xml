@@ -664,6 +664,12 @@
     <string name="feed_health_desc">Szinkronizálási állapot, késleltetés és kapcsolati hibák ellenőrzése</string>
     <string name="feed_health_empty">Nincs feliratkozott RSS-forrás</string>
     <string name="feed_health_healthy">Egészséges</string>
+    <string name="feed_health_error_http">HTTP-hiba</string>
+    <string name="feed_health_error_parser">Érvénytelen hírcsatorna</string>
+    <string name="feed_health_error_timeout">Időtúllépés</string>
+    <string name="feed_health_error_network">Hálózati hiba</string>
+    <string name="feed_health_error_certificate">Tanúsítvány</string>
+    <string name="feed_health_error_unknown">Hiba</string>
     <string name="feed_health_last_sync">Utolsó szinkronizálás: %1$s</string>
     <string name="feed_health_latency">Késleltetés: %1$d ms</string>
     <string name="feed_health_never">Soha</string>

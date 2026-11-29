@@ -640,6 +640,12 @@
     <string name="feed_health_desc">Preverite stanje sinhronizacije, zakasnitev in težave s povezavo</string>
     <string name="feed_health_empty">Ni naročenih RSS virov</string>
     <string name="feed_health_healthy">Zdravo</string>
+    <string name="feed_health_error_http">Napaka HTTP</string>
+    <string name="feed_health_error_parser">Neveljaven vir</string>
+    <string name="feed_health_error_timeout">Časovna omejitev</string>
+    <string name="feed_health_error_network">Omrežna napaka</string>
+    <string name="feed_health_error_certificate">Potrdilo</string>
+    <string name="feed_health_error_unknown">Napaka</string>
     <string name="feed_health_last_sync">Zadnja sinhronizacija: %1$s</string>
     <string name="feed_health_latency">Zakasnitev: %1$d ms</string>
     <string name="feed_health_never">Nikoli</string>

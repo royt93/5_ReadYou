@@ -676,6 +676,12 @@
     <string name="feed_health_desc">Перевірка статусу синхронізації, затримки та проблем зі з\'єднанням</string>
     <string name="feed_health_empty">Немає підписок на RSS-канали</string>
     <string name="feed_health_healthy">Справний</string>
+    <string name="feed_health_error_http">Помилка HTTP</string>
+    <string name="feed_health_error_parser">Недійсна стрічка</string>
+    <string name="feed_health_error_timeout">Час вичерпано</string>
+    <string name="feed_health_error_network">Помилка мережі</string>
+    <string name="feed_health_error_certificate">Сертифікат</string>
+    <string name="feed_health_error_unknown">Помилка</string>
     <string name="feed_health_last_sync">Остання синхронізація: %1$s</string>
     <string name="feed_health_latency">Затримка: %1$d мс</string>
     <string name="feed_health_never">Ніколи</string>

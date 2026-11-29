@@ -672,6 +672,12 @@
     <string name="feed_health_desc">Verifică starea sincronizării, latența și problemele de conexiune</string>
     <string name="feed_health_empty">Niciun flux RSS abonat</string>
     <string name="feed_health_healthy">Sănătos</string>
+    <string name="feed_health_error_http">Eroare HTTP</string>
+    <string name="feed_health_error_parser">Flux nevalid</string>
+    <string name="feed_health_error_timeout">Timp expirat</string>
+    <string name="feed_health_error_network">Eroare de rețea</string>
+    <string name="feed_health_error_certificate">Certificat</string>
+    <string name="feed_health_error_unknown">Eroare</string>
     <string name="feed_health_last_sync">Ultima sincronizare: %1$s</string>
     <string name="feed_health_latency">Latență: %1$d ms</string>
     <string name="feed_health_never">Niciodată</string>

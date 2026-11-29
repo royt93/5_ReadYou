@@ -740,6 +740,12 @@
     <string name="feed_health_desc">Sjekk synkstatus, forseinking og tilkoplingsproblem</string>
     <string name="feed_health_empty">Ingen RSS-kjelder abonnerte</string>
     <string name="feed_health_healthy">Frisk</string>
+    <string name="feed_health_error_http">HTTP-feil</string>
+    <string name="feed_health_error_parser">Ugyldig straum</string>
+    <string name="feed_health_error_timeout">Tidsavbrot</string>
+    <string name="feed_health_error_network">Nettverksfeil</string>
+    <string name="feed_health_error_certificate">Sertifikat</string>
+    <string name="feed_health_error_unknown">Feil</string>
     <string name="feed_health_last_sync">Siste synk: %1$s</string>
     <string name="feed_health_latency">Forseinking: %1$d ms</string>
     <string name="feed_health_never">Aldri</string>

@@ -668,6 +668,12 @@
     <string name="feed_health_desc">Kontrollera synkstatus, latens och anslutningsproblem</string>
     <string name="feed_health_empty">Inga RSS-flöden prenumererade</string>
     <string name="feed_health_healthy">Frisk</string>
+    <string name="feed_health_error_http">HTTP-fel</string>
+    <string name="feed_health_error_parser">Ogiltigt flöde</string>
+    <string name="feed_health_error_timeout">Tidsgräns</string>
+    <string name="feed_health_error_network">Nätverksfel</string>
+    <string name="feed_health_error_certificate">Certifikat</string>
+    <string name="feed_health_error_unknown">Fel</string>
     <string name="feed_health_last_sync">Senaste synk: %1$s</string>
     <string name="feed_health_latency">Latens: %1$d ms</string>
     <string name="feed_health_never">Aldrig</string>

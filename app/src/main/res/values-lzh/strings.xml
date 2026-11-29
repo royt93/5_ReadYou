@@ -738,6 +738,12 @@
     <string name="feed_health_desc">察其同步之狀、遲延及連接之患</string>
     <string name="feed_health_empty">尚未訂閱RSS源</string>
     <string name="feed_health_healthy">安康</string>
+    <string name="feed_health_error_http">HTTP 謬</string>
+    <string name="feed_health_error_parser">源流無效</string>
+    <string name="feed_health_error_timeout">逾時</string>
+    <string name="feed_health_error_network">網絡謬</string>
+    <string name="feed_health_error_certificate">憑證</string>
+    <string name="feed_health_error_unknown">謬</string>
     <string name="feed_health_last_sync">上次同步：%1$s</string>
     <string name="feed_health_latency">遲延：%1$d毫秒</string>
     <string name="feed_health_never">未曾</string>
