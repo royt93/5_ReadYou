@@ -81,15 +81,15 @@ Chi tiết và ảnh: `doc/task/bug-audit-2026-11-29.md`, `doc/task/ad-ump-follo
 - **Ảnh hưởng tới AAB:** đã dựng lại thành `20261130` (xem mục AAB bên dưới) nên chứa các bản sửa này.
 - Full JVM sau các sửa: 4.339 test, 0 lỗi (trước khi thêm sheet-inset); lint sạch.
 
-## AAB prodRelease dựng lại, versionCode 20261130 (2026-11-29 18:23)
+## AAB prodRelease dựng lại, versionCode 20261131 (2026-11-29 20:22)
 
-Thay cho bản `20261129` (dựng trước hai sửa cỡ chữ lớn ở Brain RPG và Second Brain, commit `3a52a958`). `bundleProdRelease`, không `-PallowTestAdIds`; xoá file cũ trước khi dựng rồi so thời gian, nên đây là file mới (18:23:07, kiểm lúc 18:23:19).
-- `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.521.718 byte, SHA-256 `5a325990c135b09c70d9961c2f07bd49640f40c2e82ed6777ae424273b8a1ea6`.
-- `jarsigner -verify`: "jar verified"; `unzip -t` không lỗi; chứng chỉ `CN=mckimquyen`, SHA-256 `67:B2:E6:CD:...:8B:03:82`.
-- Manifest: `versionCode 20261130`, `versionName 2026.11.30`, không `debuggable`; 5 chuỗi `ca-app-pub-` trong dex (App ID thật + 4 ad unit thật, mỗi cái một lần), 0 unit mẫu Google `3940256099942544/…`.
-- 4 thư viện native arm64 căn `0x4000` (16 KB).
-- **Đã thử trên máy (bản `20261129`, cùng mã nguồn ngoại trừ hai hàng FlowRow):** dựng APK từ AAB bằng khoá thật (`apksigner`: v2 và v3 hợp lệ), gỡ bản debug, cài trên Pixel, mở lần đầu thấy màn Chào mừng và Điều khoản; logcat 3 dòng `This request is sent from a test device.`, 0 `Use RequestConfiguration`, 0 crash. Không thử trial 1 ngày, nâng cấp từ bản store hay Install Referrer.
-- **Chưa làm:** bản `20261130` chưa cài lên máy (chỉ khác `20261129` ở versionCode và hai hàng FlowRow).
+Thay cho các bản `20261128` đến `20261130`. `bundleProdRelease`, không `-PallowTestAdIds`; xoá file cũ trước khi dựng rồi so thời gian: file mới (20:22:49, kiểm lúc 20:23:27), dựng từ commit `c1725f00`.
+- `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.523.564 byte, SHA-256 `b91c8e12a1bbe6285fc1ae78bf3e0c0441e1ac595113cfda5dfed921f58ebd1d`.
+- `jarsigner -verify`: "jar verified"; `unzip -t` không lỗi; chứng chỉ SHA-256 `67:B2:E6:CD:...:8B:03:82`.
+- Manifest: `versionCode 20261131`, `versionName 2026.11.31`, không `debuggable`; 5 chuỗi `ca-app-pub-` (App ID thật + 4 ad unit thật), 0 unit mẫu Google; 4 thư viện native arm64 căn `0x4000` (16 KB).
+- Gói này thêm so với `20261130`: nhãn lỗi Feed Health dịch đủ 38 locale (trước in tên enum), tên nguồn Feed Health được xuống dòng, hai nút WebDAV dùng FlowRow, mô tả Watchdog 4 dòng; test JVM 4.370, 0 lỗi, lint xanh.
+- **Đã thử trên máy:** bản `20261129` và `20261130` đã dựng APK từ AAB bằng khoá thật (`apksigner`: v2/v3 hợp lệ), cài trên Pixel, mở màn Chào mừng và Feeds, logcat 3 dòng "sent from a test device", 0 `Use RequestConfiguration`, 0 crash. Không thử trial 1 ngày, nâng cấp từ bản store, Install Referrer.
+- **Chưa làm:** bản `20261131` chưa cài lên máy; sheet StoryCluster chưa mở trên máy; nhãn lỗi Feed Health đã dịch chỉ có test, chưa có ảnh máy.
 
 ## Việc của owner (tôi không làm được)
 
