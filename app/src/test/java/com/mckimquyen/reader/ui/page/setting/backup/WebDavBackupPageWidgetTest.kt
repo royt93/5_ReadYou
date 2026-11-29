@@ -127,6 +127,14 @@ class WebDavBackupPageWidgetTest {
     }
 
     @Test
+    fun bothButtonsAreAsTallAsTheTallerOneWhenTheyShareALine() {
+        val src = listOf(java.io.File("src/main/java"), java.io.File("app/src/main/java")).first { it.exists() }
+            .resolve("com/mckimquyen/reader/ui/page/setting/backup/WebDavBackupPage.kt").readText()
+        val row = src.substringAfter("val canOperate").substringBefore("webdav_restore_now")
+        assertTrue("each button needs fillMaxRowHeight so the pair has one height", Regex("""fillMaxRowHeight\(\)""").findAll(row).count() == 2)
+    }
+
+    @Test
     fun theTwoButtonsSitInAFlowRowSoALongLabelCannotSqueezeThePair() {
         val src = listOf(java.io.File("src/main/java"), java.io.File("app/src/main/java")).first { it.exists() }
             .resolve("com/mckimquyen/reader/ui/page/setting/backup/WebDavBackupPage.kt").readText()

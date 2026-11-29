@@ -214,6 +214,7 @@ fun WebDavBackupPage(
 
                     // FlowRow, not Row with two weight(1f) buttons: at a 1.3x system font "Khôi phục từ đám mây" wrapped to two lines in a half-width button
                     // next to a one-line "Sao lưu ngay", so the pair had different heights. When the two do not fit on one line the second drops below it.
+                    // fillMaxRowHeight: two buttons sharing a line must be as tall as the tallest one (measured on a Pixel: 57 px vs 127 px of label).
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -222,7 +223,7 @@ fun WebDavBackupPage(
                         Button(
                             onClick = { viewModel.backup() },
                             enabled = canOperate,
-                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true),
+                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true).fillMaxRowHeight(),
                             shape = RoundedCornerShape(12.dp),
                         ) {
                             if (isBusy) {
@@ -249,7 +250,7 @@ fun WebDavBackupPage(
                         OutlinedButton(
                             onClick = { confirmRestore = true },
                             enabled = canOperate,
-                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true),
+                            modifier = Modifier.widthIn(min = 160.dp).weight(1f, fill = true).fillMaxRowHeight(),
                             shape = RoundedCornerShape(12.dp),
                         ) {
                             Icon(
