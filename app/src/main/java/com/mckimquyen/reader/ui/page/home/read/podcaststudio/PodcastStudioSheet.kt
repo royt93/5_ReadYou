@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -172,7 +173,8 @@ private fun BaseSheetDialog(onDismiss: () -> Unit, content: @Composable () -> Un
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 6.dp,
             ) {
-                content()
+                // The dialog window covers the whole screen (DialogEdgeToEdge); keep the player controls above the gesture bar.
+                Box(Modifier.navigationBarsPadding()) { content() }
             }
         }
     }

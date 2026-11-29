@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -78,7 +79,10 @@ fun OracleClaimSheet(
                 shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 6.dp,
-            ) { OracleClaimSheetContent(card, onDismiss, footer) }
+            ) {
+                // The dialog window covers the whole screen (DialogEdgeToEdge); without this the footer sat under the gesture bar and a tall card reached the status bar.
+                Box(Modifier.safeDrawingPadding()) { OracleClaimSheetContent(card, onDismiss, footer) }
+            }
         }
     }
 }

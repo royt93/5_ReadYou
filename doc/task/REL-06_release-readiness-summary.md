@@ -69,6 +69,18 @@ Thay cho bản dựng từ `bc9fcffd`. `bundleProdRelease`, không `-PallowTestA
 - **Cài bản ký thật lên Pixel (2026-11-28):** kiểm `universal.apk` từ AAB (`bundletool`) thấy đủ 8/8 key mới (`commute_fb_*`, `commute_empty_*`, `a11y_volume`, `rpg_xp_gained`) và bản dịch tiếng Nga trong `resources.arsc`. Cài `RSS Cat Hub-2026.11.28-389dd6bf.apk` (`prodRelease`, ký khoá thật `67:B2:E6:CD...`) sau khi gỡ bản debug và backup trước; logcat `Ads` có 3 dòng `This request is sent from a test device.`, `Use RequestConfiguration` = 0, đồng ý điều khoản và vào Feeds bình thường. Sau đó đã gỡ bản release, cài lại bản debug và khôi phục byte-exact theo `backup-commute-fallback`. Chưa thử trial 1 ngày và nâng cấp từ bản store.
 - **Kiểm bản debug mới nhất trên Pixel (tiếng Nga, font 1.3):** mở CommuteCast và bấm tạo tập mới ("3 мин"), toàn bộ lời thoại dự phòng ("Доброе утро!...") và thẻ Deep Dive ("CommuteCast AI DJ · 15 мин", "Глубокий разбор...") hiển thị đúng tiếng Nga, không còn chữ Việt. Ảnh tại `~/exc-flaky-evidence/audit-20261128-pixel/final4/`.
 
+## Kiểm lỗi giao diện và quảng cáo trên Pixel (2026-11-29)
+
+Chi tiết và ảnh: `doc/task/bug-audit-2026-11-29.md`, `doc/task/ad-ump-followup-2026-11-29.md`; ảnh lưu ở `myKeyStore/com.mckimquyen.reader/evidence/bug-audit-20261129/`. Chỉ dùng Pixel 7 Pro, backup và khôi phục byte-exact sau mỗi lượt.
+- **Back và vuốt-quay-lại không phản hồi** (nghiêm trọng, mọi màn): `AccountSettingsProvider` gọi `queryAccount()` ngay trong thân composable nên mỗi lần vẽ lại tạo một luồng Room mới, luồng đó phát ra và vẽ lại tiếp. Đo trên máy: khoảng 244 câu SQL mỗi giây khi để yên, luồng chính bận. Đã sửa bằng `remember(currentAccountId)`; sau sửa 0 câu SQL trong 10 giây. Test nguồn đỏ trên mã cũ, xanh sau sửa.
+- **Nhãn bị cắt:** `DisplayText` cao cố định 44 dp một dòng, `SettingItem` mô tả một dòng. Đã cho xuống dòng; có test đo `hasVisualOverflow`, đỏ trên mã cũ.
+- **Nút Tìm trong kho lưu trữ:** bấm khi ô trống không hiện gì. Nay báo "Hãy nhập câu hỏi trước", và ẩn bàn phím sau khi gửi.
+- **Cài đặt:** 29 mục giữ đủ, chia 5 nhóm (Chung, Bảng tin, Nâng cao, Giao diện, Giới thiệu) bằng chuỗi đã dịch sẵn.
+- **Cạnh-đến-cạnh của sheet:** cửa sổ Dialog mặc định căn giữa nên lệch; nút Phát của CommuteCast đè lên thanh cử chỉ (2915–3104 so với 3071–3084 px), sau sửa 2801–2990 px. Thêm đệm inset cho ba sheet còn thiếu (Oracle, Deep Dive, Podcast Studio); test nguồn buộc mọi dialog dùng `DialogEdgeToEdge()` phải có đệm inset.
+- **Quảng cáo thử nghiệm (không phải đơn vị thật):** banner hiển thị và ghi nhận lượt xem; App Open hiển thị; Interstitial hiển thị sau đúng 3 lần bấm "bài tiếp theo"; Rewarded cho 3 ngày VIP. UMP trả `canRequestAds=true`. **Chưa kiểm:** form UMP ở vùng EEA/US (không xoá dữ liệu consent hay giả vùng trên máy), và mua hàng Play Billing (các nút mua đang ghi "sắp ra mắt").
+- **Ảnh hưởng tới AAB:** AAB `20261128` dựng **trước** các bản sửa này, nên không chứa chúng; cần dựng lại trước khi nộp.
+- Full JVM sau các sửa: 4.339 test, 0 lỗi (trước khi thêm sheet-inset); lint sạch.
+
 ## Việc của owner (tôi không làm được)
 
 1. **Play Console**: khai Foreground service loại Media playback; Data safety (Advertising ID, văn bản bài gửi Gemini khi người dùng tự nhập key, WebDAV có mật khẩu, Bluetooth, mạng LAN); không khẳng định "mã hoá mọi dữ liệu khi truyền" khi `usesCleartextTraffic` còn `true`.

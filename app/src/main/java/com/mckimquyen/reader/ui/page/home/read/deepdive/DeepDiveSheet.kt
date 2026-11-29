@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -246,7 +247,10 @@ private fun SheetDialog(onDismiss: () -> Unit, content: @Composable () -> Unit) 
                 shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 6.dp,
-            ) { content() }
+            ) {
+                // The dialog window covers the whole screen (DialogEdgeToEdge); keep the buttons above the gesture bar.
+                Box(Modifier.navigationBarsPadding()) { content() }
+            }
         }
     }
 }
