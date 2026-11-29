@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,7 +93,7 @@ fun AiSettingsPage(
     var geminiKeyInput by remember { mutableStateOf(context.customGeminiApiKey) }
     var keyVisible by remember { mutableStateOf(false) }
 
-    BackHandler { navController.popBackStack() }
+    // No BackHandler: NavHost already pops on Back. A handler that called popBackStack() here also took the Back of any screen opened on top of this one.
 
     BaseScaffold(
         containerColor = settingsPageContainerColor(),

@@ -5,7 +5,6 @@ package com.mckimquyen.reader.ui.page.rpg
 import com.mckimquyen.reader.infrastructure.android.RewardedGate
 import android.app.Activity
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -57,9 +56,7 @@ fun BrainRpgPage(
     LaunchedEffect(viewModel) { viewModel.refresh() }
     var recoveringCategoryId by remember { mutableStateOf<String?>(null) }
 
-    BackHandler {
-        navController.popBackStack()
-    }
+    // No BackHandler: NavHost already pops on Back. A handler that called popBackStack() here also took the Back of any screen opened on top of this one.
 
     BaseScaffold(
         containerColor = settingsPageContainerColor(),

@@ -88,7 +88,6 @@ import com.mckimquyen.reader.ui.page.common.RouteName
 import com.mckimquyen.reader.ui.page.setting.tip.UpdateDialog
 import com.mckimquyen.reader.ui.page.setting.tip.UpdateViewModel
 import com.mckimquyen.reader.ui.theme.palette.onLight
-import androidx.activity.compose.BackHandler
 /** Groups the long settings list; a header is not clickable and is announced as a heading. */
 @Composable
 private fun SettingsSectionHeader(text: String) {
@@ -115,7 +114,7 @@ fun SettingsPage(
     val eInkMode = LocalEInkMode.current
     val scope = androidx.compose.runtime.rememberCoroutineScope()
 
-    BackHandler { navController.popBackStack() }
+    // No BackHandler: NavHost already pops on Back. A handler that called popBackStack() here also took the Back of any screen opened on top of this one.
 
     BaseScaffold(
         containerColor = settingsPageContainerColor(),

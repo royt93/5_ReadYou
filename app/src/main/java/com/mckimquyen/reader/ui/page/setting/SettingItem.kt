@@ -44,7 +44,10 @@ fun SettingItem(
 
     Surface(
         modifier = modifier
-            .clickable { onClick() }
+            .clickable {
+                com.mckimquyen.reader.infrastructure.android.BackTrace.click(title)
+                onClick()
+            }
             .alpha(if (enable) 1f else 0.5f),
         color = Color.Unspecified
     ) {

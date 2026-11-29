@@ -2,6 +2,7 @@ package com.mckimquyen.reader.ui.page.home.feed
 
 import com.mckimquyen.reader.ui.page.common.readingRoute
 import androidx.activity.compose.BackHandler
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -154,7 +155,11 @@ fun FeedsPage(
         feedsViewModel.pullFeeds(filterUiState)
     }
 
-    BackHandler(true) {
+    // Feeds stays composed under every screen opened from it. An always-on handler registered after NavHost's own and won, so a swipe-back on Settings sent the
+    // app to Home instead of popping Settings. Only take Back while Feeds is the screen on top.
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    BackHandler(currentRoute == RouteName.FEEDS) {
+        com.mckimquyen.reader.infrastructure.android.BackTrace.handled("feeds")
         context.findActivity()?.moveTaskToBack(false)
     }
 

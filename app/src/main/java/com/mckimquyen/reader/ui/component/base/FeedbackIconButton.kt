@@ -37,6 +37,8 @@ fun FeedbackIconButton(
         onClick = {
             if (isHaptic == true) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
             if (isSound == true) view.playSoundEffect(SoundEffectConstants.CLICK)
+            // Trace only: a Back arrow that logs no tap never reached its handler (see BackTrace).
+            com.mckimquyen.reader.infrastructure.android.BackTrace.tap(contentDescription)
             onClick()
         },
     ) {

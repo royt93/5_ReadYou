@@ -76,12 +76,50 @@ class MainActivity : ComponentActivity() {
     // Callback công khai của Activity; AndroidX core gắn RestrictedApi lên override kế thừa.
     @android.annotation.SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && event.repeatCount == 0) {
+            BackTrace.key(down = event.action == KeyEvent.ACTION_DOWN, hasBackCallbacks = onBackPressedDispatcher.hasEnabledCallbacks())
+        }
         if (ReaderVolumeKeyBridge.dispatch(event.keyCode, event.action, event.repeatCount)) return true
         return super.dispatchKeyEvent(event)
     }
 
+    private val stallWatch = BackTrace.StallWatch()
+
+    /**
+     * Debug builds only. Registered first in onCreate, so it is asked last: it runs only when no Compose/Nav handler took the back, logs that, then
+     * hands the back on to the normal Activity behaviour. A release build registers nothing, so predictive back-to-home is untouched there.
+     * In a debug build `backCallbacks` in the other lines is therefore always true; read `unhandled-reached-activity` instead.
+     */
+    private val unhandledBackTrace = object : androidx.activity.OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            BackTrace.unhandled(taskId)
+            isEnabled = false
+            onBackPressedDispatcher.onBackPressed()
+            isEnabled = true
+        }
+    }
+
+    override fun finish() {
+        BackTrace.finish(taskId, Throwable().stackTrace.getOrNull(1)?.let { "${it.className.substringAfterLast('.')}.${it.methodName}" })
+        super.finish()
+    }
+
+    private fun traceLifecycle(event: String) =
+        BackTrace.lifecycle(event, taskId, System.identityHashCode(this), onBackPressedDispatcher.hasEnabledCallbacks())
+
+    override fun onStart() {
+        super.onStart()
+        traceLifecycle("onStart")
+    }
+
+    override fun onStop() {
+        traceLifecycle("onStop")
+        super.onStop()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        traceLifecycle("onNewIntent")
         setIntent(intent)
     }
 
@@ -113,17 +151,22 @@ class MainActivity : ComponentActivity() {
         // Back in front after another app (share chooser, browser, Custom Tab): the app open ad may show again from the next return on.
         AppOpenGuard.shared.onResult()
 //        adView?.resume()
+        traceLifecycle("onResume")
+        stallWatch.start()
         wakeLockManager.acquire()
         rateAppInApp(BuildConfig.DEBUG)
     }
 
     override fun onPause() {
+        stallWatch.stop()
+        traceLifecycle("onPause")
 //        adView?.pause()
         wakeLockManager.release()
         super.onPause()
     }
 
     override fun onDestroy() {
+        traceLifecycle("onDestroy")
 //        adView?.destroy()
         wakeLockManager.release()
         super.onDestroy()
@@ -154,6 +197,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        traceLifecycle("onCreate")
+        if (BuildConfig.DEBUG) onBackPressedDispatcher.addCallback(this, unhandledBackTrace)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

@@ -1,6 +1,7 @@
 package com.mckimquyen.reader.ui.page.common
 
 import com.mckimquyen.reader.infrastructure.android.AppLog
+import com.mckimquyen.reader.infrastructure.android.BackTrace
 import com.mckimquyen.reader.infrastructure.android.AppOpenGuard
 import com.mckimquyen.reader.infrastructure.android.AppOpenGuard.Companion.launchGuarded
 import android.app.Activity
@@ -192,6 +193,14 @@ fun HomeEntry(
         navController.currentBackStackEntryFlow.collectLatest {
             Log.i("RLog", "currentBackStackEntry: ${navController.currentDestination?.route}")
             AppLog.event("nav", "screen", "route" to navController.currentDestination?.route)
+            BackTrace.nav(
+                route = navController.currentDestination?.route,
+                depth = navController.currentBackStack.value.count { it.destination.route != null },
+                previous = navController.previousBackStackEntry?.destination?.route,
+                stack = navController.currentBackStack.value.mapNotNull { it.destination.route }.joinToString(">"),
+                state = navController.currentBackStackEntry?.lifecycle?.currentState?.name,
+                hasBackCallbacks = context.findActivity()?.let { (it as? androidx.activity.ComponentActivity)?.onBackPressedDispatcher?.hasEnabledCallbacks() } ?: false,
+            )
             // Animation duration takes 310 ms
             delay(310L)
             isReadingPage = navController.currentDestination?.route == "${RouteName.READING}/{articleId}"
