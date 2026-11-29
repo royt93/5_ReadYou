@@ -78,18 +78,18 @@ Chi tiết và ảnh: `doc/task/bug-audit-2026-11-29.md`, `doc/task/ad-ump-follo
 - **Cài đặt:** 29 mục giữ đủ, chia 5 nhóm (Chung, Bảng tin, Nâng cao, Giao diện, Giới thiệu) bằng chuỗi đã dịch sẵn.
 - **Cạnh-đến-cạnh của sheet:** cửa sổ Dialog mặc định căn giữa nên lệch; nút Phát của CommuteCast đè lên thanh cử chỉ (2915–3104 so với 3071–3084 px), sau sửa 2801–2990 px. Thêm đệm inset cho ba sheet còn thiếu (Oracle, Deep Dive, Podcast Studio); test nguồn buộc mọi dialog dùng `DialogEdgeToEdge()` phải có đệm inset.
 - **Quảng cáo thử nghiệm (không phải đơn vị thật):** banner hiển thị và ghi nhận lượt xem; App Open hiển thị; Interstitial hiển thị sau đúng 3 lần bấm "bài tiếp theo"; Rewarded cho 3 ngày VIP. UMP trả `canRequestAds=true`. **Chưa kiểm:** form UMP ở vùng EEA/US (không xoá dữ liệu consent hay giả vùng trên máy), và mua hàng Play Billing (các nút mua đang ghi "sắp ra mắt").
-- **Ảnh hưởng tới AAB:** AAB `20261128` dựng **trước** các bản sửa này, nên không chứa chúng; cần dựng lại trước khi nộp.
+- **Ảnh hưởng tới AAB:** đã dựng lại thành `20261130` (xem mục AAB bên dưới) nên chứa các bản sửa này.
 - Full JVM sau các sửa: 4.339 test, 0 lỗi (trước khi thêm sheet-inset); lint sạch.
 
-## AAB prodRelease dựng lại từ `430789da`+, versionCode 20261129 (2026-11-29 17:01)
+## AAB prodRelease dựng lại, versionCode 20261130 (2026-11-29 18:23)
 
-Thay cho bản `20261128` (dựng trước các bản sửa lỗi giao diện hôm nay). `bundleProdRelease`, không `-PallowTestAdIds`; xoá file cũ trước khi dựng rồi so thời gian file, nên đây là file mới (17:01:58, kiểm lúc 17:02:05).
-- `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.520.941 byte, SHA-256 `ec22e3c674873f953a4649c095ddfbd2b79ddde46fc21e8e0f014354df52868e`.
-- `jarsigner -verify`: "jar verified" (cảnh báo chuỗi chứng chỉ là bình thường với khoá tự ký); `unzip -t` không lỗi; chứng chỉ `CN=mckimquyen`, SHA-256 `67:B2:E6:CD:...:8B:03:82`.
-- Manifest (bundletool 1.18.3): `versionCode 20261129`, `versionName 2026.11.29`, minSdk 26, targetSdk 37, không `debuggable`; có `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `AD_ID`.
-- 4 ad unit thật có trong dex (mỗi ID một lần); chuỗi `ca-app-pub-0000000000000000~0000000000` là giá trị giữ chỗ của SDK, không phải ID Google mẫu `3940256099942544`.
+Thay cho bản `20261129` (dựng trước hai sửa cỡ chữ lớn ở Brain RPG và Second Brain, commit `3a52a958`). `bundleProdRelease`, không `-PallowTestAdIds`; xoá file cũ trước khi dựng rồi so thời gian, nên đây là file mới (18:23:07, kiểm lúc 18:23:19).
+- `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.521.718 byte, SHA-256 `5a325990c135b09c70d9961c2f07bd49640f40c2e82ed6777ae424273b8a1ea6`.
+- `jarsigner -verify`: "jar verified"; `unzip -t` không lỗi; chứng chỉ `CN=mckimquyen`, SHA-256 `67:B2:E6:CD:...:8B:03:82`.
+- Manifest: `versionCode 20261130`, `versionName 2026.11.30`, không `debuggable`; 5 chuỗi `ca-app-pub-` trong dex (App ID thật + 4 ad unit thật, mỗi cái một lần), 0 unit mẫu Google `3940256099942544/…`.
 - 4 thư viện native arm64 căn `0x4000` (16 KB).
-- **Chưa làm:** không cài bản ký thật lên máy nào; không thử trial 1 ngày hay nâng cấp từ bản store. Các bản sửa giao diện đã kiểm trên bản debug ở Pixel, chưa chạy lại trên chính AAB này.
+- **Đã thử trên máy (bản `20261129`, cùng mã nguồn ngoại trừ hai hàng FlowRow):** dựng APK từ AAB bằng khoá thật (`apksigner`: v2 và v3 hợp lệ), gỡ bản debug, cài trên Pixel, mở lần đầu thấy màn Chào mừng và Điều khoản; logcat 3 dòng `This request is sent from a test device.`, 0 `Use RequestConfiguration`, 0 crash. Không thử trial 1 ngày, nâng cấp từ bản store hay Install Referrer.
+- **Chưa làm:** bản `20261130` chưa cài lên máy (chỉ khác `20261129` ở versionCode và hai hàng FlowRow).
 
 ## Việc của owner (tôi không làm được)
 
