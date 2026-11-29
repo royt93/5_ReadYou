@@ -36,7 +36,6 @@ fun AccountSettingsProvider(
 ) {
     val context = LocalContext.current
     var currentAccountId by remember { mutableStateOf(1) } // Default account ID
-    var accountSettings by remember { mutableStateOf<Account?>(null) }
 
     // Load account ID asynchronously to avoid ANR
     LaunchedEffect(Unit) {
@@ -52,8 +51,10 @@ fun AccountSettingsProvider(
         }
     }
 
-    // Load account settings using Flow collection
-    accountSettings = accountDao.queryAccount(currentAccountId).collectAsStateValue(initial = null)
+    // Collect the account row once; querying in the composable body starts a new Room flow on every recomposition.
+    val accountSettings: Account? = remember(currentAccountId) {
+        accountDao.queryAccount(currentAccountId)
+    }.collectAsStateValue(initial = null)
 
     CompositionLocalProvider(
         // Accounts - Use defaults until loaded to avoid blocking

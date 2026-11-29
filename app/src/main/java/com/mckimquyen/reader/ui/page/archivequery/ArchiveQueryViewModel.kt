@@ -56,8 +56,9 @@ class ArchiveQueryViewModel(
     fun submit(text: String, startDate: LocalDate?, endDateInclusive: LocalDate?) {
         cancelSearch()
         if (text.isBlank()) {
+            // Not Idle: Idle draws nothing, so pressing "Search" with an empty question looked like a button that does not work.
             lastRequest = null
-            _state.value = ArchiveQueryUiState.Idle
+            _state.value = ArchiveQueryUiState.InvalidInput(ArchiveQueryProblem.Blank)
             return
         }
 

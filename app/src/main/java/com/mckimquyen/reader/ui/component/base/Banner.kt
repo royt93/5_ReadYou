@@ -90,7 +90,7 @@ fun Banner(
                         text = it,
                         style = MaterialTheme.typography.bodyMedium,
                         color = (MaterialTheme.colorScheme.onSurface alwaysLight true).copy(alpha = 0.7f),
-                        maxLines = 1,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

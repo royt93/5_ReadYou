@@ -32,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -83,6 +85,14 @@ fun ArchiveQueryPage(
     var endText by rememberSaveable { mutableStateOf("") }
     var dateInputInvalid by remember { mutableStateOf(false) }
     val busy = state is ArchiveQueryUiState.Searching
+    // Results and messages are drawn under the button; with the keyboard still open they sat behind it and the search looked like it did nothing.
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val doSubmit = {
+        keyboard?.hide()
+        focusManager.clearFocus()
+        submit(question, startText, endText, onSubmit) { dateInputInvalid = it }
+    }
 
     BaseScaffold(
         containerColor = settingsPageContainerColor(),
@@ -116,9 +126,7 @@ fun ArchiveQueryPage(
                 maxLines = 4,
                 enabled = !busy,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = {
-                    submit(question, startText, endText, onSubmit) { dateInputInvalid = it }
-                }),
+                keyboardActions = KeyboardActions(onSearch = { doSubmit() }),
             )
             Text(stringResource(R.string.archive_query_dates_optional), style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -139,14 +147,12 @@ fun ArchiveQueryPage(
                     singleLine = true,
                     enabled = !busy,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = {
-                        submit(question, startText, endText, onSubmit) { dateInputInvalid = it }
-                    }),
+                    keyboardActions = KeyboardActions(onSearch = { doSubmit() }),
                 )
             }
             if (dateInputInvalid) Text(stringResource(R.string.archive_query_problem_bad_date), color = MaterialTheme.colorScheme.error)
             Button(
-                onClick = { submit(question, startText, endText, onSubmit) { dateInputInvalid = it } },
+                onClick = { doSubmit() },
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth().heightIn(min = MIN_TOUCH_TARGET).testTag(ARCHIVE_SEARCH_TAG),
             ) { Text(stringResource(R.string.archive_query_search)) }

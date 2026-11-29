@@ -96,6 +96,11 @@ class ArchiveQueryPageTest {
         compose.onNodeWithText(str(R.string.archive_query_limits)).assertExists()
     }
 
+    @Test fun problemStateForABlankQuestionShowsTheTypeAQuestionMessage() {
+        show(ArchiveQueryUiState.InvalidInput(ArchiveQueryProblem.Blank))
+        compose.onNodeWithText(str(R.string.archive_query_problem_blank)).assertExists()
+    }
+
     @Test fun backButtonCallsCallback() {
         show(ArchiveQueryUiState.Idle)
         compose.onNodeWithContentDescription(str(R.string.back)).performClick()

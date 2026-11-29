@@ -24,6 +24,10 @@ import androidx.compose.ui.unit.sp
 import com.mckimquyen.reader.ui.theme.palette.LocalTonalPalettes
 import com.mckimquyen.reader.ui.theme.palette.onDark
 
+// Wrap instead of cutting: a one-line description lost half of its sentence ("Tự động xoá các thẻ theo dõi (utm_*, fbclid,").
+private const val TITLE_MAX_LINES = 3
+private const val DESC_MAX_LINES = 4
+
 @Composable
 fun SettingItem(
     modifier: Modifier = Modifier,
@@ -72,14 +76,14 @@ fun SettingItem(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    maxLines = if (desc == null) 2 else 1,
+                    maxLines = TITLE_MAX_LINES,
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp)
                 )
                 desc?.let {
                     Text(
                         text = it,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = DESC_MAX_LINES,
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }

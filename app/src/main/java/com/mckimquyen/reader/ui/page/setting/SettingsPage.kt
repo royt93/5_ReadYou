@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
@@ -48,6 +49,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -86,6 +89,19 @@ import com.mckimquyen.reader.ui.page.setting.tip.UpdateDialog
 import com.mckimquyen.reader.ui.page.setting.tip.UpdateViewModel
 import com.mckimquyen.reader.ui.theme.palette.onLight
 import androidx.activity.compose.BackHandler
+/** Groups the long settings list; a header is not clickable and is announced as a heading. */
+@Composable
+private fun SettingsSectionHeader(text: String) {
+    Text(
+        text = text,
+        modifier = Modifier
+            .padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 4.dp)
+            .semantics { heading() },
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
 @Composable
 fun SettingsPage(
     navController: NavHostController,
@@ -165,12 +181,7 @@ fun SettingsPage(
                     }
                 }
                 item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.version),
-                        desc = BuildConfig.VERSION_NAME,
-                        icon = Icons.Outlined.Build,
-                    ) {
-                    }
+                    SettingsSectionHeader(stringResource(R.string.general))
                 }
                 item {
                     SelectableSettingGroupItem(
@@ -179,6 +190,28 @@ fun SettingsPage(
                         icon = Icons.Outlined.Security,
                     ) {
                         navController.navigate(RouteName.PRIVACY_SETTINGS) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.accounts),
+                        desc = stringResource(R.string.accounts_desc),
+                        icon = Icons.Outlined.AccountCircle,
+                    ) {
+                        navController.navigate(RouteName.ACCOUNTS) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.vip_title),
+                        desc = stringResource(R.string.vip_settings_desc),
+                        icon = Icons.Outlined.WorkspacePremium,
+                    ) {
+                        navController.navigate(RouteName.VIP) {
                             launchSingleTop = true
                         }
                     }
@@ -194,12 +227,28 @@ fun SettingsPage(
                 }
                 item {
                     SelectableSettingGroupItem(
-                        title = stringResource(R.string.archive_query_title),
-                        desc = stringResource(R.string.archive_query_desc),
-                        icon = Icons.Outlined.History,
+                        title = stringResource(R.string.webdav_backup_title),
+                        desc = stringResource(R.string.webdav_backup_desc),
+                        icon = Icons.Outlined.CloudSync,
                     ) {
-                        navController.navigate(RouteName.ARCHIVE_QUERY) { launchSingleTop = true }
+                        navController.navigate(RouteName.OPML_BACKUP) {
+                            launchSingleTop = true
+                        }
                     }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.feed_health_title),
+                        desc = stringResource(R.string.feed_health_desc),
+                        icon = Icons.Outlined.HealthAndSafety,
+                    ) {
+                        navController.navigate(RouteName.FEED_HEALTH) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+                item {
+                    SettingsSectionHeader(stringResource(R.string.feeds))
                 }
                 item {
                     val pending by remember(context) { context.dataStore.feedAutopilotPendingCountFlow() }
@@ -215,22 +264,53 @@ fun SettingsPage(
                 }
                 item {
                     SelectableSettingGroupItem(
-                        title = stringResource(R.string.ai_settings_title),
-                        desc = stringResource(R.string.ai_settings_desc),
-                        icon = Icons.Outlined.AutoAwesome,
+                        title = stringResource(R.string.smart_filter_title),
+                        desc = stringResource(R.string.smart_filter_desc),
+                        icon = Icons.Outlined.FilterAlt,
                     ) {
-                        navController.navigate(RouteName.AI_SETTINGS) {
+                        navController.navigate(RouteName.SMART_FILTER) {
                             launchSingleTop = true
                         }
                     }
                 }
                 item {
                     SelectableSettingGroupItem(
-                        title = stringResource(R.string.brain_rpg_title),
-                        desc = stringResource(R.string.brain_rpg_settings_desc),
-                        icon = Icons.Outlined.Psychology,
+                        title = stringResource(R.string.watchdog_inbox_title),
+                        desc = stringResource(R.string.watchdog_inbox_desc),
+                        icon = Icons.Outlined.Inbox,
                     ) {
-                        navController.navigate(RouteName.BRAIN_RPG) {
+                        navController.navigate(RouteName.WATCHDOG_INBOX) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.archive_query_title),
+                        desc = stringResource(R.string.archive_query_desc),
+                        icon = Icons.Outlined.History,
+                    ) {
+                        navController.navigate(RouteName.ARCHIVE_QUERY) { launchSingleTop = true }
+                    }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.notebook_title),
+                        desc = stringResource(R.string.notebook_settings_desc),
+                        icon = Icons.Outlined.AutoStories,
+                    ) {
+                        navController.navigate(RouteName.NOTEBOOK) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.second_brain_title),
+                        desc = stringResource(R.string.second_brain_settings_desc),
+                        icon = Icons.Outlined.Hub,
+                    ) {
+                        navController.navigate(RouteName.SECOND_BRAIN) {
                             launchSingleTop = true
                         }
                     }
@@ -262,34 +342,26 @@ fun SettingsPage(
                     }
                 }
                 item {
+                    SettingsSectionHeader(stringResource(R.string.advanced))
+                }
+                item {
                     SelectableSettingGroupItem(
-                        title = stringResource(R.string.notebook_title),
-                        desc = stringResource(R.string.notebook_settings_desc),
-                        icon = Icons.Outlined.AutoStories,
+                        title = stringResource(R.string.ai_settings_title),
+                        desc = stringResource(R.string.ai_settings_desc),
+                        icon = Icons.Outlined.AutoAwesome,
                     ) {
-                        navController.navigate(RouteName.NOTEBOOK) {
+                        navController.navigate(RouteName.AI_SETTINGS) {
                             launchSingleTop = true
                         }
                     }
                 }
                 item {
                     SelectableSettingGroupItem(
-                        title = stringResource(R.string.second_brain_title),
-                        desc = stringResource(R.string.second_brain_settings_desc),
-                        icon = Icons.Outlined.Hub,
+                        title = stringResource(R.string.brain_rpg_title),
+                        desc = stringResource(R.string.brain_rpg_settings_desc),
+                        icon = Icons.Outlined.Psychology,
                     ) {
-                        navController.navigate(RouteName.SECOND_BRAIN) {
-                            launchSingleTop = true
-                        }
-                    }
-                }
-                item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.vip_title),
-                        desc = stringResource(R.string.vip_settings_desc),
-                        icon = Icons.Outlined.WorkspacePremium,
-                    ) {
-                        navController.navigate(RouteName.VIP) {
+                        navController.navigate(RouteName.BRAIN_RPG) {
                             launchSingleTop = true
                         }
                     }
@@ -306,59 +378,7 @@ fun SettingsPage(
                     }
                 }
                 item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.accounts),
-                        desc = stringResource(R.string.accounts_desc),
-                        icon = Icons.Outlined.AccountCircle,
-                    ) {
-                        navController.navigate(RouteName.ACCOUNTS) {
-                            launchSingleTop = true
-                        }
-                    }
-                }
-                item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.feed_health_title),
-                        desc = stringResource(R.string.feed_health_desc),
-                        icon = Icons.Outlined.HealthAndSafety,
-                    ) {
-                        navController.navigate(RouteName.FEED_HEALTH) {
-                            launchSingleTop = true
-                        }
-                    }
-                }
-                item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.watchdog_inbox_title),
-                        desc = stringResource(R.string.watchdog_inbox_desc),
-                        icon = Icons.Outlined.Inbox,
-                    ) {
-                        navController.navigate(RouteName.WATCHDOG_INBOX) {
-                            launchSingleTop = true
-                        }
-                    }
-                }
-                item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.smart_filter_title),
-                        desc = stringResource(R.string.smart_filter_desc),
-                        icon = Icons.Outlined.FilterAlt,
-                    ) {
-                        navController.navigate(RouteName.SMART_FILTER) {
-                            launchSingleTop = true
-                        }
-                    }
-                }
-                item {
-                    SelectableSettingGroupItem(
-                        title = stringResource(R.string.webdav_backup_title),
-                        desc = stringResource(R.string.webdav_backup_desc),
-                        icon = Icons.Outlined.CloudSync,
-                    ) {
-                        navController.navigate(RouteName.OPML_BACKUP) {
-                            launchSingleTop = true
-                        }
-                    }
+                    SettingsSectionHeader(stringResource(R.string.appearance))
                 }
                 item {
                     SelectableSettingGroupItem(
@@ -391,6 +411,17 @@ fun SettingsPage(
                         navController.navigate(RouteName.LANGUAGES) {
                             launchSingleTop = true
                         }
+                    }
+                }
+                item {
+                    SettingsSectionHeader(stringResource(R.string.about_title))
+                }
+                item {
+                    SelectableSettingGroupItem(
+                        title = stringResource(R.string.version),
+                        desc = BuildConfig.VERSION_NAME,
+                        icon = Icons.Outlined.Build,
+                    ) {
                     }
                 }
                 item {

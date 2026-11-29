@@ -94,11 +94,11 @@ class ArchiveQueryViewModelTest {
         assertEquals(ArchiveQueryUiState.NoResults("interest rates", defaultRange), vm.state.value)
     }
 
-    @Test fun blankQuestion_returnsToIdleAndDoesNotSearch() = runTest(testDispatcher) {
+    @Test fun blankQuestion_tellsTheUserToTypeOneAndDoesNotSearch() = runTest(testDispatcher) {
         val vm = viewModel()
         vm.submit("   ", null, null)
         advanceUntilIdle()
-        assertEquals(ArchiveQueryUiState.Idle, vm.state.value)
+        assertEquals(ArchiveQueryUiState.InvalidInput(ArchiveQueryProblem.Blank), vm.state.value)
         coVerify(exactly = 0) { repository.search(any(), any(), any(), any(), any()) }
     }
 
@@ -111,7 +111,7 @@ class ArchiveQueryViewModelTest {
         vm.submit("", null, null)
         gate.complete(result(5))
         advanceUntilIdle()
-        assertEquals(ArchiveQueryUiState.Idle, vm.state.value)
+        assertEquals(ArchiveQueryUiState.InvalidInput(ArchiveQueryProblem.Blank), vm.state.value)
     }
 
     @Test fun tooLongQuestion_isInvalid() = runTest(testDispatcher) {
