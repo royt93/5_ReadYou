@@ -187,115 +187,95 @@
     <string name="browse_tos_tips">閱覽&lt;i&gt;&lt;u&gt;服務條款與隱私政策&lt;/u&gt;&lt;/i&gt;</string>
     <string name="terms_of_service">服務條款</string>
     <string name="tos_content">
-            &lt;h5&gt;
-    
-            Privacy Policy
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            I take your privacy very seriously.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            does not collect any user data, and all sensitive information (passwords and other account information) is
-            stored securely in the local application database on your device.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            will use the following permissions to provide you with the service.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - Access Network permission (to access online content as you specify)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Get network status permission (to determine if the device currently has available network conditions)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Background service permission (to automatically sync your favorites for you on a regular
-            basis)
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Third Party Services
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-            the privacy policies of the third-party services you use on their websites
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Disclaimers
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-            regulations of your country and region, and any liability arising from your actions will be borne by you
-            personally.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Open Source License
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-            modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; free of charge, but does not allow the
-            modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-            see the full GNU GPL 3.0 Open Source License[2].
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Appendix
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - [1] https://github.com/Ashinch/ReadYou
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - [2] https://www.gnu.org/licenses/gpl-3.0.html
-    
-            &lt;/p&gt;
-        </string>
+&lt;h5&gt;
+隱私之政
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+吾甚重汝之隱私。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+不集用者之數據，凡機密之訊（密碼及他賬之訊）皆安存於汝裝置本地之應用資料庫。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+將用下列權限以供汝服務。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- 訪網權限（以訪汝所指之線上內容）
+&lt;/p&gt;
+&lt;p&gt;
+- 取網況權限（以察裝置今有網路否）
+&lt;/p&gt;
+&lt;p&gt;
+- 背景服務權限（以時時自動同步汝之所藏）
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+第三方之服務
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+此政不適用於汝與
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+並用之第三方服務。汝可於其網站閱所用第三方服務之隱私之政。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+免責
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+惟集內容之具。汝用
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+須守汝國與地之法令，因汝所為而生之責，皆汝自負。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+開源之許可
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+乃開源之項目，循 GNU GPL 3.0 開源許可 [1]，許汝用、引、改
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+之源碼，無償，然不許以所改及衍生之碼作閉源商業軟件而散布售賣。詳見 GNU GPL 3.0 開源許可全文 [2]。
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+附錄
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
+    </string>
     <string name="agree">許</string>
     <string name="wallpaper_colors">壁紙色</string>
     <string name="no_palettes">無調色盤</string>

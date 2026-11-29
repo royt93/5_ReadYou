@@ -1061,3 +1061,9 @@ Mô tả icon (`a11y_country`, `a11y_navigate`, `a11y_rss_source`, `a11y_url`, `
 
 `domain/rsvp/RsvpCalibrationContent.kt` chứa 3 đoạn văn hiệu chuẩn tốc độ đọc (tiếng Anh) và một bộ riêng bằng tiếng Việt. Comment trong file nói rõ: "Other languages read the English set" vì mỗi câu hỏi gắn với một đoạn văn cụ thể. `RsvpCalibrationViewModel` gọi `forLanguage(languageTag)` và trả về bộ VI chỉ cho locale vi-*, còn lại dùng EN. Đây là nội dung kiểm tra, không phải nhãn UI — **không cần đưa vào strings.xml hay dịch thêm**. Đã kiểm nơi dùng (1 ViewModel), không có caller nào khác.
 
+
+## Đợt 14 (2026-11-29): `tos_content` của 8 locale và plural `other` — dịch máy, chưa người bản ngữ duyệt
+- `tos_content` (Điều khoản dịch vụ, hiện ở lần chạy đầu tiên) từng là tiếng Anh nguyên văn ở `az`, `cs-rCZ`, `iw`, `kn`, `lzh`, `ml`, `my`, `nn`. Tôi dịch cả 8 bằng AI, giữ nguyên thẻ HTML, hai liên kết và tên "RSS Bear Hub" như bản gốc (tên app trong ToS vẫn chưa được chủ sở hữu xác nhận).
+- Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `iw`. Đây là văn bản pháp lý: cần người bản ngữ duyệt trước khi coi là chính thức.
+- Plural `all_desc`/`unread_desc`/`starred_desc`: `pl-rPL` thiếu `other` (thêm, dùng cùng dạng với `many`); `iw` có `other` rỗng (điền cùng chuỗi với `many`).
+- Test chặn tái phát: `PluralsHaveOtherSourceTest`, `TosContentTranslatedSourceTest`. `de-rDE` và `sl` thiếu một cặp `<b>` so với bản gốc (chỉ khác in đậm), được liệt kê rõ trong test, chưa sửa.

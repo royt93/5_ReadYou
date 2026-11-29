@@ -180,115 +180,95 @@
     <string name="browse_tos_tips">&lt;i&gt;&lt;u&gt;ဝန်ဆောင်မှုစည်းမျဉ်းများနှင့် ကိုယ်ရေးကိုယ်တာမူဝါဒ&lt;/u&gt;&lt;/i&gt; ကို ကြည့်ရှုပါ</string>
     <string name="terms_of_service">ဝန်ဆောင်မှုစည်းမျဉ်းများ</string>
     <string name="tos_content">
-            &lt;h5&gt;
-    
-            Privacy Policy
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            I take your privacy very seriously.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            does not collect any user data, and all sensitive information (passwords and other account information) is
-            stored securely in the local application database on your device.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            will use the following permissions to provide you with the service.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - Access Network permission (to access online content as you specify)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Get network status permission (to determine if the device currently has available network conditions)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Background service permission (to automatically sync your favorites for you on a regular
-            basis)
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Third Party Services
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-            the privacy policies of the third-party services you use on their websites
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Disclaimers
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-            regulations of your country and region, and any liability arising from your actions will be borne by you
-            personally.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Open Source License
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-            modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; free of charge, but does not allow the
-            modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-            see the full GNU GPL 3.0 Open Source License[2].
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Appendix
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - [1] https://github.com/Ashinch/ReadYou
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - [2] https://www.gnu.org/licenses/gpl-3.0.html
-    
-            &lt;/p&gt;
-        </string>
+&lt;h5&gt;
+ကိုယ်ရေးကိုယ်တာ မူဝါဒ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+ကျွန်ုပ်သည် သင့်ကိုယ်ရေးကိုယ်တာကို အလွန်အလေးထားပါသည်။
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+သည် အသုံးပြုသူ ဒေတာ မည်သည့်အရာကိုမျှ မစုဆောင်းပါ။ အရေးကြီးသော အချက်အလက်အားလုံး (စကားဝှက်များနှင့် အခြားအကောင့်အချက်အလက်များ) ကို သင့်စက်ရှိ ဒေသတွင်း အက်ပ်ဒေတာဘေ့စ်တွင် လုံခြုံစွာ သိမ်းဆည်းထားပါသည်။
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+သည် သင့်အား ဝန်ဆောင်မှုပေးရန် အောက်ပါခွင့်ပြုချက်များကို အသုံးပြုမည်ဖြစ်သည်။
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- ကွန်ရက်အသုံးပြုခွင့် (သင်သတ်မှတ်သော အွန်လိုင်းအကြောင်းအရာကို ရယူရန်)
+&lt;/p&gt;
+&lt;p&gt;
+- ကွန်ရက်အခြေအနေ ရယူခွင့် (စက်တွင် ကွန်ရက်ရရှိနိုင်မှု ရှိမရှိ သိရှိရန်)
+&lt;/p&gt;
+&lt;p&gt;
+- နောက်ခံဝန်ဆောင်မှု ခွင့်ပြုချက် (သင့်အကြိုက်ဆုံးများကို ပုံမှန်အလိုအလျောက် ထပ်တူပြုရန်)
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+ပြင်ပအဖွဲ့အစည်း ဝန်ဆောင်မှုများ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+ဤမူဝါဒသည် သင်ဤအက်ပ်နှင့်အတူ အသုံးပြုသော ပြင်ပအဖွဲ့အစည်း ဝန်ဆောင်မှုများနှင့် မသက်ဆိုင်ပါ -
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+။ သင်အသုံးပြုသော ပြင်ပအဖွဲ့အစည်း ဝန်ဆောင်မှုများ၏ ကိုယ်ရေးကိုယ်တာ မူဝါဒများကို ၎င်းတို့၏ ဝက်ဘ်ဆိုက်များတွင် ကြည့်ရှုနိုင်ပါသည်
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+ငြင်းပယ်ချက်များ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+သည် အကြောင်းအရာ စုဆောင်းရေး ကိရိယာတစ်ခုသာ ဖြစ်သည်။ သင်အသုံးပြုသော အက်ပ် -
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+သည် သင့်နိုင်ငံနှင့် ဒေသ၏ ဥပဒေများနှင့် စည်းမျဉ်းများနှင့် ကိုက်ညီရမည်ဖြစ်ပြီး သင့်လုပ်ရပ်ကြောင့် ဖြစ်ပေါ်လာသော တာဝန်မှန်သမျှကို သင်ကိုယ်တိုင် ထမ်းဆောင်ရမည်။
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+အဖွင့်အရင်းအမြစ် လိုင်စင်
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+သည် GNU GPL 3.0 အဖွင့်အရင်းအမြစ် လိုင်စင် [1] အောက်ရှိ ပရောဂျက်တစ်ခုဖြစ်ပြီး ၎င်းသည် သင့်အား အောက်ပါအက်ပ်၏ အရင်းအမြစ်ကုဒ်ကို -
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+အခမဲ့ အသုံးပြုရန်၊ ကိုးကားရန်နှင့် ပြင်ဆင်ရန် ခွင့်ပြုသော်လည်း ပြင်ဆင်ထားသော နှင့် ဆင်းသက်လာသော ကုဒ်ကို ပိတ်ထားသော စီးပွားဖြစ် ဆော့ဖ်ဝဲအဖြစ် ဖြန့်ဝေရောင်းချခြင်းကို ခွင့်မပြုပါ။ အသေးစိတ်အတွက် GNU GPL 3.0 အပြည့်အစုံ [2] ကို ကြည့်ပါ။
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+နောက်ဆက်တွဲ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
+    </string>
     <string name="agree">သဘောတူသည်</string>
     <string name="wallpaper_colors">နောက်ခံပုံအရောင်များ</string>
     <string name="no_palettes">အရောင်ပြားမရှိပါ</string>

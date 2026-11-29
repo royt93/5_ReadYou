@@ -107,114 +107,94 @@
     <string name="browse_tos_tips">Podívejte se na &lt;i&gt;&lt;u&gt;podmínky služby a zásady ochrany osobních údajů&lt;/u&gt;&lt;/i&gt;</string>
     <string name="terms_of_service">Podmínky služby</string>
     <string name="tos_content">
-        &lt;h5&gt;
-
-        Privacy Policy
-
-        &lt;/h5&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-
-        I take your privacy very seriously.
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-        &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-
-        does not collect any user data, and all sensitive information (passwords and other account information) is
-        securely stored in the local application database on your device.
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-        &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-
-        will use the following permissions to provide you with the service.
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-
-        - Access Network permission (for accessing online content as you specify)
-
-        &lt;/p&gt;
-        &lt;p&gt;
-
-        - Get network status permission (for getting whether the device currently has available network conditions)
-
-        &lt;/p&gt;
-        &lt;p&gt;
-
-        - Background service permission (to automatically sync your favorites for you on a regular
-        basis)
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;br/&gt;
-        &lt;h5&gt;
-
-        Third Party Services
-
-        &lt;/h5&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-
-        This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-        the privacy policies of the third-party services you use on their websites
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;br/&gt;
-        &lt;h5&gt;
-
-        Disclaimers
-
-        &lt;/h5&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-        &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-
-        is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-        regulations of your country and region, and any liability arising from your actions will be borne by you
-        personally.
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;br/&gt;
-        &lt;h5&gt;
-
-        Open Source License
-
-        &lt;/h5&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-        &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-
-        is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-        modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; for free, but does not allow the
-        modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-        see the full GNU GPL 3.0 Open Source License[2].
-
-        &lt;/p&gt;
-        &lt;br/&gt;
-        &lt;br/&gt;
-        &lt;h5&gt;
-
-        Appendix
-
-        &lt;/h5&gt;
-        &lt;br/&gt;
-        &lt;p&gt;
-
-        - [1] https://github.com/Ashinch/ReadYou
-
-        &lt;/p&gt;
-        &lt;p&gt;
-
-        - [2] https://www.gnu.org/licenses/gpl-3.0.html
-
-        &lt;/p&gt;
+&lt;h5&gt;
+Zásady ochrany osobních údajů
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+Ochranu soukromí beru velmi vážně.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+neshromažďuje žádná uživatelská data a všechny citlivé informace (hesla a další údaje o účtu) jsou bezpečně uloženy v místní databázi aplikace ve vašem zařízení.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+bude k poskytování služby používat následující oprávnění.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- Oprávnění k přístupu k síti (pro přístup k online obsahu, který určíte)
+&lt;/p&gt;
+&lt;p&gt;
+- Oprávnění ke zjištění stavu sítě (pro zjištění, zda má zařízení k dispozici síťové připojení)
+&lt;/p&gt;
+&lt;p&gt;
+- Oprávnění služby na pozadí (pro pravidelnou automatickou synchronizaci vašich oblíbených položek)
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Služby třetích stran
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+Tyto zásady se nevztahují na služby třetích stran, které používáte s aplikací
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+. Zásady ochrany osobních údajů služeb třetích stran, které používáte, si můžete prohlédnout na jejich webových stránkách
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Vyloučení odpovědnosti
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+je pouze nástroj pro sběr obsahu. Vaše používání aplikace
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+podléhá zákonům a předpisům vaší země a regionu a veškerou odpovědnost vyplývající z vašeho jednání nesete osobně vy.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Open source licence
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+je open source projekt pod licencí GNU GPL 3.0[1], která vám umožňuje zdrojový kód aplikace
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+zdarma používat, odkazovat se na něj a upravovat jej, ale nedovoluje distribuovat a prodávat upravený a odvozený kód jako uzavřený komerční software. Podrobnosti naleznete v úplném znění licence GNU GPL 3.0[2].
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Dodatek
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
     </string>
     <string name="agree">Souhlasím</string>
     <string name="wallpaper_colors">Barvy pozadí</string>

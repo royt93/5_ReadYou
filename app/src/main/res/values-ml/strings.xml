@@ -180,115 +180,95 @@
     <string name="browse_tos_tips">&lt;i&gt;&lt;u&gt;സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും&lt;/u&gt;&lt;/i&gt; പരിശോധിക്കുക</string>
     <string name="terms_of_service">സേവന നിബന്ധനകൾ</string>
     <string name="tos_content">
-            &lt;h5&gt;
-    
-            Privacy Policy
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            I take your privacy very seriously.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            does not collect any user data, and all sensitive information (passwords and other account information) is
-            stored securely in the local application database on your device.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            will use the following permissions to provide you with the service.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - Access Network permission (to access online content as you specify)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Get network status permission (to determine if the device currently has available network conditions)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Background service permission (to automatically sync your favorites for you on a regular
-            basis)
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Third Party Services
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-            the privacy policies of the third-party services you use on their websites
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Disclaimers
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-            regulations of your country and region, and any liability arising from your actions will be borne by you
-            personally.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Open Source License
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-            modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; free of charge, but does not allow the
-            modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-            see the full GNU GPL 3.0 Open Source License[2].
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Appendix
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - [1] https://github.com/Ashinch/ReadYou
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - [2] https://www.gnu.org/licenses/gpl-3.0.html
-    
-            &lt;/p&gt;
-        </string>
+&lt;h5&gt;
+സ്വകാര്യതാ നയം
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+ഞാൻ നിങ്ങളുടെ സ്വകാര്യതയെ വളരെ ഗൗരവമായി കാണുന്നു.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+ഒരു ഉപയോക്തൃ ഡാറ്റയും ശേഖരിക്കുന്നില്ല, എല്ലാ സെൻസിറ്റീവ് വിവരങ്ങളും (പാസ്‌വേഡുകളും മറ്റ് അക്കൗണ്ട് വിവരങ്ങളും) നിങ്ങളുടെ ഉപകരണത്തിലെ ലോക്കൽ ആപ്പ് ഡാറ്റാബേസിൽ സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+നിങ്ങൾക്ക് സേവനം നൽകാൻ ഇനിപ്പറയുന്ന അനുമതികൾ ഉപയോഗിക്കും.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- നെറ്റ്‌വർക്ക് ആക്സസ് അനുമതി (നിങ്ങൾ നിർദ്ദേശിക്കുന്ന ഓൺലൈൻ ഉള്ളടക്കം ആക്സസ് ചെയ്യാൻ)
+&lt;/p&gt;
+&lt;p&gt;
+- നെറ്റ്‌വർക്ക് നില അറിയാനുള്ള അനുമതി (ഉപകരണത്തിൽ നെറ്റ്‌വർക്ക് ലഭ്യമാണോ എന്ന് നിർണ്ണയിക്കാൻ)
+&lt;/p&gt;
+&lt;p&gt;
+- പശ്ചാത്തല സേവന അനുമതി (നിങ്ങളുടെ പ്രിയപ്പെട്ടവ പതിവായി സ്വയമേവ സമന്വയിപ്പിക്കാൻ)
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+മൂന്നാം കക്ഷി സേവനങ്ങൾ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+ഈ നയം നിങ്ങൾ ഈ ആപ്പിനൊപ്പം ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി സേവനങ്ങൾക്ക് ബാധകമല്ല:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+. നിങ്ങൾ ഉപയോഗിക്കുന്ന മൂന്നാം കക്ഷി സേവനങ്ങളുടെ സ്വകാര്യതാ നയങ്ങൾ അവയുടെ വെബ്‌സൈറ്റുകളിൽ പരിശോധിക്കാം
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+നിരാകരണങ്ങൾ
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+ഒരു ഉള്ളടക്ക ശേഖരണ ഉപകരണം മാത്രമാണ്. നിങ്ങൾ ഉപയോഗിക്കുന്ന ആപ്പ്:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+നിങ്ങളുടെ രാജ്യത്തെയും പ്രദേശത്തെയും നിയമങ്ങൾക്കും ചട്ടങ്ങൾക്കും വിധേയമാണ്, നിങ്ങളുടെ പ്രവൃത്തികളിൽ നിന്ന് ഉണ്ടാകുന്ന ഏതൊരു ബാധ്യതയും നിങ്ങൾ വ്യക്തിപരമായി വഹിക്കണം.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+ഓപ്പൺ സോഴ്സ് ലൈസൻസ്
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+GNU GPL 3.0 ഓപ്പൺ സോഴ്സ് ലൈസൻസിന് [1] കീഴിലുള്ള ഒരു ഓപ്പൺ സോഴ്സ് പ്രോജക്റ്റാണ്. ഇത് ഇനിപ്പറയുന്ന ആപ്പിന്റെ സോഴ്സ് കോഡ്:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+സൗജന്യമായി ഉപയോഗിക്കാനും പരാമർശിക്കാനും പരിഷ്കരിക്കാനും നിങ്ങളെ അനുവദിക്കുന്നു, എന്നാൽ പരിഷ്കരിച്ചതും ഉരുത്തിരിഞ്ഞതുമായ കോഡ് ക്ലോസ്ഡ്-സോഴ്സ് വാണിജ്യ സോഫ്റ്റ്‌വെയറായി വിതരണം ചെയ്യാനും വിൽക്കാനും അനുവദിക്കുന്നില്ല. വിശദാംശങ്ങൾക്ക് പൂർണ്ണമായ GNU GPL 3.0 ഓപ്പൺ സോഴ്സ് ലൈസൻസ് [2] കാണുക.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+അനുബന്ധം
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
+    </string>
     <string name="agree">സമ്മതിക്കുന്നു</string>
     <string name="wallpaper_colors">വാൾപേപ്പർ നിറങ്ങൾ</string>
     <string name="no_palettes">പാലറ്റുകളില്ല</string>

@@ -6,7 +6,7 @@
         <item quantity="one">פריט אחד סומן בכוכב</item>
         <item quantity="two">שני פריטים סומנו בכוכב</item>
         <item quantity="many">%1$d פריטים סומנו בכוכב</item>
-        <item quantity="other" />
+        <item quantity="other">%1$d פריטים סומנו בכוכב</item>
     </plurals>
     <string name="feeds">היזנים</string>
     <string name="syncing">מתבצע סנכרון…</string>
@@ -119,13 +119,13 @@
         <item quantity="one">פריט אחד הועבר לארכיון</item>
         <item quantity="two">שני פריטים הועברו לארכיון</item>
         <item quantity="many">%1$d פריטים הועברו לארכיון</item>
-        <item quantity="other" />
+        <item quantity="other">%1$d פריטים הועברו לארכיון</item>
     </plurals>
     <plurals name="unread_desc" ns0:ignore="UnusedQuantity">
         <item quantity="one">פריט אחד לא נקרא</item>
         <item quantity="two">שני פריטים לא נקראו</item>
         <item quantity="many">%1$d פריטים לא נקראו</item>
-        <item quantity="other" />
+        <item quantity="other">%1$d פריטים לא נקראו</item>
     </plurals>
     <string name="unknown">לא ידוע</string>
     <string name="date_at_time">%1$s ב־%2$s</string>
@@ -303,115 +303,95 @@
     <string name="tos_tips">יש לקרוא ולהסכים לתנאי השימוש ולמדיניות הפרטיות של RSS Bear Hub כדי להמשיך.</string>
     <string name="browse_tos_tips">עיין ב&lt;i&gt;&lt;u&gt;תנאי השימוש ומדיניות הפרטיות&lt;/u&gt;&lt;/i&gt;</string>
     <string name="tos_content">
-            &lt;h5&gt;
-    
-            Privacy Policy
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            I take your privacy very seriously.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            does not collect any user data, and all sensitive information (passwords and other account information) is
-            stored securely in the local application database on your device.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            will use the following permissions to provide you with the service.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - Access Network permission (to access online content as you specify)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Get network status permission (to determine if the device currently has available network conditions)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Background service permission (to automatically sync your favorites for you on a regular
-            basis)
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Third Party Services
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-            the privacy policies of the third-party services you use on their websites
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Disclaimers
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-            regulations of your country and region, and any liability arising from your actions will be borne by you
-            personally.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Open Source License
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-            modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; free of charge, but does not allow the
-            modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-            see the full GNU GPL 3.0 Open Source License[2].
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Appendix
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - [1] https://github.com/Ashinch/ReadYou
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - [2] https://www.gnu.org/licenses/gpl-3.0.html
-    
-            &lt;/p&gt;
-        </string>
+&lt;h5&gt;
+מדיניות פרטיות
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+אני לוקח את הפרטיות שלך ברצינות רבה.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+אינה אוספת שום נתוני משתמש, וכל המידע הרגיש (סיסמאות ופרטי חשבון אחרים) נשמר באופן מאובטח במסד הנתונים המקומי של האפליקציה במכשיר שלך.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+תשתמש בהרשאות הבאות כדי לספק לך את השירות.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- הרשאת גישה לרשת (כדי לגשת לתוכן מקוון לפי בחירתך)
+&lt;/p&gt;
+&lt;p&gt;
+- הרשאת קבלת מצב הרשת (כדי לקבוע אם קיימים במכשיר תנאי רשת זמינים)
+&lt;/p&gt;
+&lt;p&gt;
+- הרשאת שירות רקע (כדי לסנכרן אוטומטית את המועדפים שלך באופן קבוע)
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+שירותי צד שלישי
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+מדיניות זו אינה חלה על שירותי צד שלישי שבהם אתה משתמש יחד עם
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+. באפשרותך לעיין במדיניות הפרטיות של שירותי צד שלישי שבהם אתה משתמש באתרי האינטרנט שלהם
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+הסתייגויות
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+היא כלי לאיסוף תוכן בלבד. השימוש שלך ב־
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+כפוף לחוקים ולתקנות של המדינה והאזור שלך, וכל אחריות הנובעת מפעולותיך תחול עליך באופן אישי.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+רישיון קוד פתוח
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+היא פרויקט קוד פתוח ברישיון GNU GPL 3.0 [1], המאפשר לך להשתמש בקוד המקור של
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+ללא תשלום, להתייחס אליו ולשנות אותו, אך אינו מאפשר להפיץ ולמכור את הקוד המשונה והנגזר כתוכנה מסחרית בקוד סגור. לפרטים, עיין ברישיון GNU GPL 3.0 המלא [2].
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+נספח
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
+    </string>
     <string name="only_android_8.1_plus">אנדרואיד 8.1 ומעלה בלבד</string>
     <string name="tonal_elevation">גובה גוון</string>
     <string name="github_link" translatable="false">https://github.com/Ashinch/ReadYou</string>

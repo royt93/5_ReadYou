@@ -180,115 +180,95 @@
     <string name="browse_tos_tips">&lt;i&gt;&lt;u&gt;Xidmət şərtləri və Məxfilik siyasəti&lt;/u&gt;&lt;/i&gt; ilə tanış olun</string>
     <string name="terms_of_service">İstifadə Şərtləri</string>
     <string name="tos_content">
-            &lt;h5&gt;
-    
-            Privacy Policy
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            I take your privacy very seriously.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            does not collect any user data, and all sensitive information (passwords and other account information) is
-            stored securely in the local application database on your device.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            will use the following permissions to provide you with the service.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - Access Network permission (to access online content as you specify)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Get network status permission (to determine if the device currently has available network conditions)
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - Background service permission (to automatically sync your favorites for you on a regular
-            basis)
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Third Party Services
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            This policy does not apply to third-party services that you use with &lt;b&gt;RSS Bear Hub&lt;/b&gt;. You can review
-            the privacy policies of the third-party services you use on their websites
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Disclaimers
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is a content collection tool only. Your use of &lt;b&gt;RSS Bear Hub&lt;/b&gt; is subject to the laws and
-            regulations of your country and region, and any liability arising from your actions will be borne by you
-            personally.
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Open Source License
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-            &lt;b&gt;RSS Bear Hub&lt;/b&gt;
-    
-            is an open source project under the GNU GPL 3.0 Open Source License[1], which allows you to use, reference, and
-            modify the source code of &lt;b&gt;RSS Bear Hub&lt;/b&gt; free of charge, but does not allow the
-            modified and derived code to be distributed and sold as closed-source commercial software. For details, please
-            see the full GNU GPL 3.0 Open Source License[2].
-    
-            &lt;/p&gt;
-            &lt;br/&gt;
-            &lt;br/&gt;
-            &lt;h5&gt;
-    
-            Appendix
-    
-            &lt;/h5&gt;
-            &lt;br/&gt;
-            &lt;p&gt;
-    
-            - [1] https://github.com/Ashinch/ReadYou
-    
-            &lt;/p&gt;
-            &lt;p&gt;
-    
-            - [2] https://www.gnu.org/licenses/gpl-3.0.html
-    
-            &lt;/p&gt;
-        </string>
+&lt;h5&gt;
+Məxfilik Siyasəti
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+Mən məxfiliyinizə çox ciddi yanaşıram.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+heç bir istifadəçi məlumatını toplamır və bütün həssas məlumatlar (parollar və digər hesab məlumatları) cihazınızdakı yerli tətbiq verilənlər bazasında təhlükəsiz saxlanılır.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+xidməti sizə təqdim etmək üçün aşağıdakı icazələrdən istifadə edəcək.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- Şəbəkəyə giriş icazəsi (göstərdiyiniz onlayn məzmuna daxil olmaq üçün)
+&lt;/p&gt;
+&lt;p&gt;
+- Şəbəkə vəziyyətini öyrənmə icazəsi (cihazda şəbəkə qoşulmasının mövcud olub-olmadığını müəyyən etmək üçün)
+&lt;/p&gt;
+&lt;p&gt;
+- Arxa fon xidməti icazəsi (sevimlilərinizi müntəzəm olaraq avtomatik sinxronlaşdırmaq üçün)
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Üçüncü tərəf xidmətləri
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+Bu siyasət sizin bu tətbiqlə birlikdə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil edilmir:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+. İstifadə etdiyiniz üçüncü tərəf xidmətlərinin məxfilik siyasətlərini onların vebsaytlarında nəzərdən keçirə bilərsiniz
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Məsuliyyətdən imtina
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+yalnız məzmun toplama alətidir. İstifadə etdiyiniz tətbiq:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+ölkənizin və regionunuzun qanun və qaydalarına tabedir və hərəkətlərinizdən yaranan hər hansı məsuliyyəti şəxsən siz daşıyırsınız.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Açıq mənbə lisenziyası
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+GNU GPL 3.0 Açıq Mənbə Lisenziyası[1] əsasında açıq mənbəli layihədir və sizə aşağıdakı tətbiqin mənbə kodunu:
+&lt;b&gt;
+RSS Bear Hub
+&lt;/b&gt;
+pulsuz istifadə etməyə, istinad etməyə və dəyişdirməyə icazə verir, lakin dəyişdirilmiş və törəmə kodun qapalı mənbəli kommersiya proqramı kimi yayılmasına və satılmasına icazə vermir. Ətraflı məlumat üçün tam GNU GPL 3.0 Açıq Mənbə Lisenziyasına[2] baxın.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;br/&gt;
+&lt;h5&gt;
+Əlavə
+&lt;/h5&gt;
+&lt;br/&gt;
+&lt;p&gt;
+- [1] https://github.com/Ashinch/ReadYou
+&lt;/p&gt;
+&lt;p&gt;
+- [2] https://www.gnu.org/licenses/gpl-3.0.html
+&lt;/p&gt;
+    </string>
     <string name="agree">Razıyam</string>
     <string name="wallpaper_colors">Divar kağızı rəngləri</string>
     <string name="no_palettes">Palitra yoxdur</string>
