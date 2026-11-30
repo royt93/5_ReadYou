@@ -124,3 +124,11 @@ Thay cho các bản `20261128` đến `20261130`. `bundleProdRelease`, không `-
 
 Mỗi sửa lỗi theo thứ tự: viết test đỏ, sửa, xanh, phá lại (mutation) để thấy test đỏ lại, rồi chạy toàn bộ JVM bỏ cache và lint. Trên máy: luôn kiểm cổng (launcher, mở khoá), backup byte-exact trước, khôi phục sau, và chỉ gửi lệnh tới một máy do owner chọn: Tecno cho tới 2026-11-27, Pixel từ 2026-11-28 ("lưu ý dùng pixel cho mọi phiên"); không đụng máy còn lại. Những chỗ tôi sai và đã sửa lại: nhấn nhầm toạ độ vài lần (đo lại bằng `uiautomator dump`), một lần thay chuỗi Pháp ngoài ý muốn (phát hiện qua diff và hoàn nguyên), và một test ngưỡng đặt sai (80 dp, hạ xuống 50 dp theo số đo thật).
 
+## AAB 20261132 (2026-11-30): bản đầu tiên có sửa Back và các sửa sau 20261131
+- Nguồn: nhánh `dev` tại `85b81b23`, thêm commit nâng `versionCode` lên `20261132` / `2026.11.32`. `bundleProdRelease`, không `-PallowTestAdIds`. File `app/build/outputs/bundle/prodRelease/app-prod-release.aab` đã xoá bản cũ trước khi build; 51.541.215 byte, mtime 12:42:37 khớp lúc build.
+- SHA-256 `e133dfad8cc0fca42aafbecd0bef31043466876c4fd0bbb859c04387e292cdc1`.
+- `jarsigner -verify`: "jar verified"; chứng chỉ `CN=mckimquyen`, SHA-256 `67:B2:E6:CD:...:8B:03:82`, hạn tới 2049-05-26. `unzip -t`: không lỗi.
+- Manifest (bundletool): versionCode 20261132, versionName 2026.11.32, minSdk 26, targetSdk 37, **không** `debuggable`, có `com.google.android.gms.permission.AD_ID` và `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `usesCleartextTraffic="true"` (như các bản trước).
+- Dex: 0 id mẫu Google (`3940256099942544`), 5 id `ca-app-pub` thật trong `classes2.dex`; `APPLICATION_ID` trong manifest không phải id mẫu.
+- 16 KB: 4 thư viện native arm64 đều có mọi `PT_LOAD` căn `0x4000`.
+- Chưa làm: cài bản này lên máy (Pixel đang chạy prodDebug; Tecno chưa cắm), trial 1 ngày, nâng cấp từ bản store, nộp lên Play Console (việc của owner).
