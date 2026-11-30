@@ -1067,3 +1067,4 @@ Mô tả icon (`a11y_country`, `a11y_navigate`, `a11y_rss_source`, `a11y_url`, `
 - Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `iw`. Đây là văn bản pháp lý: cần người bản ngữ duyệt trước khi coi là chính thức.
 - Plural `all_desc`/`unread_desc`/`starred_desc`: `pl-rPL` thiếu `other` (thêm, dùng cùng dạng với `many`); `iw` có `other` rỗng (điền cùng chuỗi với `many`).
 - Test chặn tái phát: `PluralsHaveOtherSourceTest`, `TosContentTranslatedSourceTest`. `de-rDE` và `sl` thiếu một cặp `<b>` so với bản gốc (chỉ khác in đậm), được liệt kê rõ trong test, chưa sửa.
+- `vip_rewarded_grant_failed` (mới, 38 file gồm `values`): hộp thoại khi quảng cáo thưởng xem xong nhưng SDK từ chối cấp VIP. Dịch máy 37 locale, chưa ai kiểm. Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `fa`, `iw`.
