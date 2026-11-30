@@ -30,17 +30,20 @@ class BackTraceTest {
         assertEquals(listOf("back: key action=down backCallbacks=false", "back: key action=up backCallbacks=false"), lines)
     }
 
-    @Test fun navLineHasRouteDepthAndPrevious() {
-        BackTrace.nav("privacy_settings", 3, "settings", true)
-        assertEquals(listOf("back: nav route=privacy_settings depth=3 previous=settings backCallbacks=true"), lines)
+    @Test fun navLineHasRouteAndPrevious() {
+        BackTrace.nav("privacy_settings", "settings", true)
+        assertEquals(listOf("back: nav route=privacy_settings previous=settings backCallbacks=true"), lines)
     }
 
-    @Test fun navLineCanCarryTheWholeStackAndTheTopEntryState() {
-        BackTrace.nav("accounts", 4, "privacy_settings", true, stack = "feeds>settings>privacy_settings>accounts", state = "STARTED")
-        assertEquals(
-            listOf("back: nav route=accounts depth=4 previous=privacy_settings backCallbacks=true stack=feeds>settings>privacy_settings>accounts state=STARTED"),
-            lines,
-        )
+    @Test fun navLineCanCarryTheTopEntryState() {
+        BackTrace.nav("accounts", "privacy_settings", true, state = "STARTED")
+        assertEquals(listOf("back: nav route=accounts previous=privacy_settings backCallbacks=true state=STARTED"), lines)
+    }
+
+    @Test fun traceCodeNeverTouchesTheRestrictedBackStackApi() {
+        val root = listOf(File("src/main"), File("app/src/main")).first { it.exists() }.resolve("java/com/mckimquyen/reader")
+        val bad = root.walkTopDown().filter { it.extension == "kt" && it.readText().contains("navController.currentBackStack.") }.map { it.name }.toList()
+        assertTrue("restricted NavController.currentBackStack used in: $bad", bad.isEmpty())
     }
 
     @Test fun clickLineNamesTheRow() {

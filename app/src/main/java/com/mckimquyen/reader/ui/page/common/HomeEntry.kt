@@ -195,9 +195,7 @@ fun HomeEntry(
             AppLog.event("nav", "screen", "route" to navController.currentDestination?.route)
             BackTrace.nav(
                 route = navController.currentDestination?.route,
-                depth = navController.currentBackStack.value.count { it.destination.route != null },
                 previous = navController.previousBackStackEntry?.destination?.route,
-                stack = navController.currentBackStack.value.mapNotNull { it.destination.route }.joinToString(">"),
                 state = navController.currentBackStackEntry?.lifecycle?.currentState?.name,
                 hasBackCallbacks = context.findActivity()?.let { (it as? androidx.activity.ComponentActivity)?.onBackPressedDispatcher?.hasEnabledCallbacks() } ?: false,
             )

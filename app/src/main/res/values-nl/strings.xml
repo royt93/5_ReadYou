@@ -429,6 +429,7 @@
     <string name="privacy_policy">Privacybeleid</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">De advertentie is niet klaar of is niet afgerond. Probeer het over een paar minuten opnieuw.</string>
+    <string name="vip_rewarded_grant_failed">De advertentie is bekeken, maar de VIP-beloning kon niet worden toegepast. Probeer het over een paar minuten opnieuw.</string>
     <string name="splash_ad_notice">Let op: deze app kan advertenties tonen</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Ochtendradio-overzicht met 2 presentatoren</string>

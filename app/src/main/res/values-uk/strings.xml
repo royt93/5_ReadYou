@@ -435,6 +435,7 @@
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Реклама не готова або не була завершена. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="vip_rewarded_grant_failed">Рекламу переглянуто, але нагороду VIP застосувати не вдалося. Спробуйте ще раз за кілька хвилин.</string>
     <string name="splash_ad_notice">Зверніть увагу: цей застосунок може показувати рекламу</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Ранковий радіоогляд від двох ведучих</string>

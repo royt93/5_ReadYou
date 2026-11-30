@@ -480,6 +480,7 @@ RSS Bear Hub
     <string name="privacy_policy">隱私政策</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">廣告未備，或未竟。請數分後再試。</string>
+    <string name="vip_rewarded_grant_failed">廣告已觀，然 VIP 之賞未能施行。請數分鐘後復試。</string>
     <string name="splash_ad_notice">謹告：此應用或現廣告</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">二主持晨間電台概覽</string>

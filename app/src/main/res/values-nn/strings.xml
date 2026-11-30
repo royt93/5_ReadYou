@@ -480,6 +480,7 @@ Tillegg
     <string name="privacy_policy">Personvernfråsegn</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Annonsen er ikkje klar eller vart ikkje fullført. Prøv igjen om nokre minutt.</string>
+    <string name="vip_rewarded_grant_failed">Annonsen vart sett, men VIP-belønninga kunne ikkje brukast. Prøv igjen om nokre minutt.</string>
     <string name="splash_ad_notice">Merk: denne appen kan vise reklame</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Morgonradio med to vertar</string>

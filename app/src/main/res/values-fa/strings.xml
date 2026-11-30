@@ -428,6 +428,7 @@
     <string name="privacy_policy">سیاست حریم خصوصی</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">آگهی آماده نیست یا کامل نشد. لطفاً چند دقیقه دیگر دوباره تلاش کنید.</string>
+    <string name="vip_rewarded_grant_failed">تبلیغ مشاهده شد، اما پاداش VIP اعمال نشد. لطفاً چند دقیقه دیگر دوباره تلاش کنید.</string>
     <string name="splash_ad_notice">توجه: این برنامه ممکن است تبلیغ نمایش دهد</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">مرور رادیویی صبحگاهی با دو مجری</string>

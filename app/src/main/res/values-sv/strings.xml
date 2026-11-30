@@ -429,6 +429,7 @@
     <string name="privacy_policy">Integritetspolicy</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Annonsen är inte klar eller slutfördes inte. Försök igen om några minuter.</string>
+    <string name="vip_rewarded_grant_failed">Annonsen visades, men VIP-belöningen kunde inte tillämpas. Försök igen om några minuter.</string>
     <string name="splash_ad_notice">Observera: den här appen kan visa annonser</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Morgonradio med två programledare</string>

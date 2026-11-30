@@ -504,6 +504,7 @@
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Reklama nie jest gotowa lub nie została ukończona. Spróbuj ponownie za kilka minut.</string>
+    <string name="vip_rewarded_grant_failed">Reklama została obejrzana, ale nie udało się zastosować nagrody VIP. Spróbuj ponownie za kilka minut.</string>
     <string name="splash_ad_notice">Uwaga: ta aplikacja może wyświetlać reklamy</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Poranny przegląd radiowy dwóch prowadzących</string>

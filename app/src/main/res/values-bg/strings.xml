@@ -394,6 +394,7 @@
     <string name="privacy_policy">Политика за поверителност</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Рекламата не е готова или не е приключила. Моля, опитайте отново след няколко минути.</string>
+    <string name="vip_rewarded_grant_failed">Рекламата беше гледана, но наградата VIP не можа да бъде приложена. Опитайте отново след няколко минути.</string>
     <string name="splash_ad_notice">Обърнете внимание: това приложение може да показва реклами</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Сутрешно радио с двама водещи</string>

@@ -432,6 +432,7 @@
     <string name="privacy_policy">Политика приватности</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Оглас није спреман или није завршен. Покушајте поново за неколико минута.</string>
+    <string name="vip_rewarded_grant_failed">Реклама је гледана, али награда VIP није могла бити примењена. Покушајте поново за неколико минута.</string>
     <string name="splash_ad_notice">Напомена: ова апликација може да приказује рекламе</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Јутарњи радио преглед са два водитеља</string>

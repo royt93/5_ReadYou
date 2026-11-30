@@ -484,6 +484,7 @@ Dodatek
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Reklama není připravena nebo nebyla dokončena. Zkuste to prosím znovu za několik minut.</string>
+    <string name="vip_rewarded_grant_failed">Reklama byla zhlédnuta, ale odměnu VIP se nepodařilo uplatnit. Zkuste to znovu za několik minut.</string>
     <string name="splash_ad_notice">Upozornění: tato aplikace může zobrazovat reklamy</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Ranní rádiový přehled se 2 moderátory</string>

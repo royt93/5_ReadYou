@@ -427,6 +427,7 @@
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Iklan belum siap atau belum selesai. Silakan coba lagi dalam beberapa menit.</string>
+    <string name="vip_rewarded_grant_failed">Iklan sudah ditonton, tetapi hadiah VIP tidak dapat diterapkan. Silakan coba lagi dalam beberapa menit.</string>
     <string name="splash_ad_notice">Perhatian: aplikasi ini dapat menampilkan iklan</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Ikhtisar Radio Pagi dengan 2 Pembawa Acara</string>

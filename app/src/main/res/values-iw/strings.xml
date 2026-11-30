@@ -486,6 +486,7 @@ RSS Bear Hub
     <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">המודעה אינה מוכנה או שלא הושלמה. נסו שוב בעוד כמה דקות.</string>
+    <string name="vip_rewarded_grant_failed">המודעה נצפתה, אך לא ניתן היה להחיל את פרס ה-VIP. נסו שוב בעוד כמה דקות.</string>
     <string name="splash_ad_notice">שימו לב: האפליקציה עשויה להציג פרסומות</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">סקירת רדיו בוקר בהגשת שני מגישים</string>

@@ -63,6 +63,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -691,7 +694,15 @@ private fun DeepDiveBanner(
     onUnlocked: () -> Unit,
 ) {
     val context = LocalContext.current
-    val isVip = remember { AdManager.isVipByKeyActive() }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    var isVip by remember { mutableStateOf(AdManager.isVipByKeyActive()) }
+    DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) isVip = AdManager.isVipByKeyActive()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     // Warm the next rewarded ad so the first press is not answered with "not ready".
     androidx.compose.runtime.LaunchedEffect(Unit) { RewardedGate.shared.warmUp(context) }
 

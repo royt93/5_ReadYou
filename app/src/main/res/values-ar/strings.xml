@@ -404,6 +404,7 @@
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">الإعلان غير جاهز أو لم يكتمل. يرجى المحاولة مرة أخرى بعد بضع دقائق.</string>
+    <string name="vip_rewarded_grant_failed">تمت مشاهدة الإعلان، لكن تعذر تطبيق مكافأة VIP. يرجى المحاولة مرة أخرى بعد بضع دقائق.</string>
     <string name="splash_ad_notice">يُرجى الانتباه: قد يعرض هذا التطبيق إعلانات</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">نظرة صباحية إذاعية بمقدّمَين</string>

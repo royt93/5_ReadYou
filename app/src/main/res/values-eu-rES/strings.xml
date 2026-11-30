@@ -500,6 +500,7 @@
     <string name="privacy_policy">Pribatutasun-politika</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Iragarkia ez dago prest edo ez da amaitu. Saiatu berriro minutu batzuk barru.</string>
+    <string name="vip_rewarded_grant_failed">Iragarkia ikusi da, baina VIP saria ezin izan da aplikatu. Saiatu berriro minutu batzuk barru.</string>
     <string name="splash_ad_notice">Kontuan izan: aplikazio honek iragarkiak erakutsi ditzake</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Goizeko irratiaren ikuspegi orokorra, 2 aurkezlerekin</string>

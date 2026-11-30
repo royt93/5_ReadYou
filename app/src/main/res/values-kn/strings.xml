@@ -480,6 +480,7 @@ RSS Bear Hub
     <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">ಜಾಹೀರಾತು ಸಿದ್ಧವಾಗಿಲ್ಲ ಅಥವಾ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="vip_rewarded_grant_failed">ಜಾಹೀರಾತನ್ನು ವೀಕ್ಷಿಸಲಾಗಿದೆ, ಆದರೆ VIP ಬಹುಮಾನವನ್ನು ಅನ್ವಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="splash_ad_notice">ಗಮನಿಸಿ: ಈ ಆ್ಯಪ್ ಜಾಹೀರಾತುಗಳನ್ನು ತೋರಿಸಬಹುದು</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">ಇಬ್ಬರು ನಿರೂಪಕರ ಬೆಳಗಿನ ರೇಡಿಯೋ ಸಾರಾಂಶ</string>

@@ -432,6 +432,7 @@
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">O anúncio não está pronto ou não foi concluído. Tente novamente em alguns minutos.</string>
+    <string name="vip_rewarded_grant_failed">O anúncio foi assistido, mas não foi possível aplicar a recompensa VIP. Tente novamente em alguns minutos.</string>
     <string name="splash_ad_notice">Atenção: este app pode exibir anúncios</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Resumo matinal em rádio com 2 apresentadores</string>

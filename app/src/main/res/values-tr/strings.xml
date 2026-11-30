@@ -430,6 +430,7 @@
     <string name="privacy_policy">Gizlilik Politikası</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Reklam hazır değil veya tamamlanmadı. Lütfen birkaç dakika sonra tekrar deneyin.</string>
+    <string name="vip_rewarded_grant_failed">Reklam izlendi, ancak VIP ödülü uygulanamadı. Lütfen birkaç dakika sonra tekrar deneyin.</string>
     <string name="splash_ad_notice">Not: bu uygulama reklam gösterebilir</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">2 Sunuculu Sabah Radyosu Özeti</string>

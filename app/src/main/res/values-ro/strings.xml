@@ -432,6 +432,7 @@
     <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Reclama nu este pregătită sau nu a fost finalizată. Încearcă din nou peste câteva minute.</string>
+    <string name="vip_rewarded_grant_failed">Reclama a fost vizionată, dar recompensa VIP nu a putut fi aplicată. Încearcă din nou peste câteva minute.</string>
     <string name="splash_ad_notice">Atenție: această aplicație poate afișa reclame</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Prezentare radio de dimineață cu 2 prezentatori</string>

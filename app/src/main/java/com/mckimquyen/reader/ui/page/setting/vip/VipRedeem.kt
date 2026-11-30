@@ -26,7 +26,18 @@ interface VipSdk {
     fun expiryMs(): Long
 }
 
+/** The one SDK call a finished rewarded ad makes, as a seam so both answers can be tested without the singleton. */
+fun interface RewardedVipGrant {
+    fun grant(days: Int): Boolean
+}
+
 object VipRedeem {
+
+    /**
+     * A finished rewarded ad is worth [REWARDED_DAYS]. The SDK answers `false` when it refuses the grant (for example a cap or an internal error); the caller must say so,
+     * otherwise the user watches a whole ad and nothing happens, and nothing explains why.
+     */
+    fun grantRewarded(sdk: RewardedVipGrant): Boolean = sdk.grant(REWARDED_DAYS)
 
     /** Number of days the rewarded ad is worth; the single place this number lives. */
     const val REWARDED_DAYS = 3

@@ -429,6 +429,7 @@
     <string name="privacy_policy">Política de privadesa</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">L’anunci no està preparat o no s’ha acabat. Torneu-ho a provar d’aquí a uns minuts.</string>
+    <string name="vip_rewarded_grant_failed">S\'ha vist l\'anunci, però no s\'ha pogut aplicar la recompensa VIP. Torna-ho a provar d\'aquí a uns minuts.</string>
     <string name="splash_ad_notice">Atenció: aquesta aplicació pot mostrar anuncis</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Ràdio matinal amb 2 presentadors</string>

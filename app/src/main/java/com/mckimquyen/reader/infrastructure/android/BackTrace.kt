@@ -8,7 +8,7 @@ import android.os.SystemClock
  * Trace lines for the "Back / swipe-back stops working after background -> resume" report. Read with `adb logcat -s roy93~Flow:D`.
  * Trace only: nothing here handles, consumes or delays a back event.
  *
- * Lines: `back: lifecycle`, `back: key`, `back: nav` (route, stack depth, whether any Compose/Nav back callback is enabled)
+ * Lines: `back: lifecycle`, `back: key`, `back: nav` (route, route below it, top entry lifecycle state, whether any Compose/Nav back callback is enabled)
  * and `back: main-thread-stall` (the main thread did not run for more than [STALL_THRESHOLD_MS], which is what a dead-looking Back is).
  */
 object BackTrace {
@@ -21,13 +21,16 @@ object BackTrace {
     fun key(down: Boolean, hasBackCallbacks: Boolean) =
         AppLog.event("back", "key", "action" to (if (down) "down" else "up"), "backCallbacks" to hasBackCallbacks)
 
-    /** [stack] is the whole back stack bottom to top; [state] the lifecycle state of the top entry (RESUMED once its transition is done). */
-    fun nav(route: String?, depth: Int, previous: String?, hasBackCallbacks: Boolean, stack: String? = null, state: String? = null) =
+    /**
+     * [previous] is the route under the current one (public `previousBackStackEntry`); [state] the lifecycle state of the top entry (RESUMED once its transition is done).
+     * The whole stack is not logged: `NavController.currentBackStack` is a restricted API and lint (`RestrictedApi`) fails the build on it.
+     */
+    fun nav(route: String?, previous: String?, hasBackCallbacks: Boolean, state: String? = null) =
         AppLog.event(
             "back", "nav",
             *listOfNotNull(
-                "route" to route, "depth" to depth, "previous" to previous, "backCallbacks" to hasBackCallbacks,
-                stack?.let { "stack" to it }, state?.let { "state" to it },
+                "route" to route, "previous" to previous, "backCallbacks" to hasBackCallbacks,
+                state?.let { "state" to it },
             ).toTypedArray(),
         )
 

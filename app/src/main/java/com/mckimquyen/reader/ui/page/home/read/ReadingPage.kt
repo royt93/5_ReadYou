@@ -1,6 +1,7 @@
 package com.mckimquyen.reader.ui.page.home.read
 
 import com.mckimquyen.reader.ui.page.common.readingRoute
+import com.mckimquyen.reader.infrastructure.android.AppLog
 import com.mckimquyen.reader.infrastructure.android.AppOpenGuard
 import com.mckimquyen.reader.infrastructure.android.AppOpenGuard.Companion.launchGuarded
 import android.util.Log
@@ -663,7 +664,12 @@ fun ReadingPage(
                                 readingViewModel.initData(readingUiState.nextArticleId, autoTts, readPositionSyncEnabled)
                                 // A natural break (the user asked for the next article); at most one ad per three taps, never on Back or on leaving.
                                 if (InterstitialPacer.shared.onUserAction()) {
-                                    context.findActivity()?.let { AdManager.showInterstitial(it) { } }
+                                    // The callback says whether an ad really showed. A QC tester who sees "no interstitial" can tell "not ready or capped" from "never called".
+                                    context.findActivity()?.let { act ->
+                                        AdManager.showInterstitial(act) { shown ->
+                                            AppLog.event("ad", "interstitial-after-next-article", "shown" to shown)
+                                        }
+                                    }
                                 }
                             }
                         },

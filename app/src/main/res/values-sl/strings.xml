@@ -398,6 +398,7 @@
     <string name="privacy_policy">Politika zasebnosti</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Oglas ni pripravljen ali ni bil dokončan. Poskusite znova čez nekaj minut.</string>
+    <string name="vip_rewarded_grant_failed">Oglas je bil ogledan, vendar nagrade VIP ni bilo mogoče uveljaviti. Poskusite znova čez nekaj minut.</string>
     <string name="splash_ad_notice">Opozorilo: ta aplikacija lahko prikazuje oglase</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Jutranji radijski pregled z dvema voditeljema</string>

@@ -480,6 +480,7 @@ RSS Bear Hub
     <string name="privacy_policy">ကိုယ်ရေးကိုယ်တာမူဝါဒ</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">ကြော်ငြာ အဆင်သင့်မဖြစ်သေးပါ သို့မဟုတ် မပြီးဆုံးသေးပါ။ မိနစ်အနည်းငယ်အကြာတွင် ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="vip_rewarded_grant_failed">ကြော်ငြာကို ကြည့်ပြီးပါပြီ၊ သို့သော် VIP ဆုကို အသုံးမပြုနိုင်ခဲ့ပါ။ မိနစ်အနည်းငယ်အကြာတွင် ထပ်ကြိုးစားပါ။</string>
     <string name="splash_ad_notice">သတိပြုရန် - ဤအက်ပ်တွင် ကြော်ငြာများ ပါနိုင်သည်</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">အစီအစဉ်ဆောင် ၂ ဦးပါ နံနက်ရေဒီယို အနှစ်ချုပ်</string>

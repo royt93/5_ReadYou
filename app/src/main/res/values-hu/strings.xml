@@ -424,6 +424,7 @@
     <string name="privacy_policy">Adatvédelmi irányelvek</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">A hirdetés nem áll készen, vagy nem fejeződött be. Kérjük, próbáld újra néhány perc múlva.</string>
+    <string name="vip_rewarded_grant_failed">A hirdetést megnézte, de a VIP-jutalmat nem sikerült alkalmazni. Próbálja újra néhány perc múlva.</string>
     <string name="splash_ad_notice">Figyelem: az alkalmazás reklámokat jeleníthet meg</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Kétszereplős reggeli rádióáttekintés</string>

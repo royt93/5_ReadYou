@@ -429,6 +429,7 @@
     <string name="privacy_policy">Privatlivspolitik</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">Annoncen er ikke klar eller blev ikke afsluttet. Prøv igen om nogle minutter.</string>
+    <string name="vip_rewarded_grant_failed">Annoncen blev set, men VIP-belønningen kunne ikke anvendes. Prøv igen om et par minutter.</string>
     <string name="splash_ad_notice">Bemærk: Denne app kan vise reklamer</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
     <string name="commute_cast_subtitle">Morgenradio med 2 værter</string>

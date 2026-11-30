@@ -56,6 +56,28 @@ class VipRedeemTest {
     }
 
     @Test
+    fun `a finished rewarded ad asks the SDK for exactly the rewarded days and reports a grant`() {
+        val asked = mutableListOf<Int>()
+        assertTrue(VipRedeem.grantRewarded { days -> asked += days; true })
+        assertEquals(listOf(VipRedeem.REWARDED_DAYS), asked)
+    }
+
+    @Test
+    fun `a refused rewarded grant is reported so the screen can say so`() {
+        assertEquals(false, VipRedeem.grantRewarded { false })
+    }
+
+    @Test
+    fun `the screen shows the failure dialog when the rewarded grant is refused and does not record a grant`() {
+        val src = listOf(java.io.File("src/main/java"), java.io.File("app/src/main/java")).first { it.exists() }
+            .resolve("com/mckimquyen/reader/ui/page/setting/vip/VipManagementPage.kt").readText()
+        val body = src.substringAfter("fun grantRewarded()").substringBefore("fun redeem()")
+        assertTrue("must route through VipRedeem.grantRewarded", body.contains("VipRedeem.grantRewarded"))
+        assertTrue("onGranted only on success", Regex("""if \(ok\) onGranted\(.*\)\s*else dialog = VipDialog\.Failed\(""").containsMatchIn(body))
+        assertTrue("uses its own message", body.contains("R.string.vip_rewarded_grant_failed"))
+    }
+
+    @Test
     fun `the rewarded ad is worth three days`() {
         assertEquals(3, VipRedeem.REWARDED_DAYS)
     }

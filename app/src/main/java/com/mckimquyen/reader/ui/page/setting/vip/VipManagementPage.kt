@@ -147,8 +147,9 @@ fun VipManagementPage(navController: NavHostController) {
 
     fun grantRewarded() {
         // The rewarded ad is a trusted source (the SDK said earned=true), so it uses grantVipDays, not the code path.
-        val ok = AdManager.grantVipDays(context, VipRedeem.REWARDED_DAYS)
+        val ok = VipRedeem.grantRewarded { days -> AdManager.grantVipDays(context, days) }
         if (ok) onGranted(System.currentTimeMillis())
+        else dialog = VipDialog.Failed(context.getString(R.string.vip_rewarded_grant_failed))
     }
 
     fun redeem() {

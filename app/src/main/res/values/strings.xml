@@ -513,6 +513,7 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="ok">OK</string>
     <string name="vip_rewarded_not_earned">The ad is not ready or was not finished. Please try again in a few minutes.</string>
+    <string name="vip_rewarded_grant_failed">The ad was watched, but the VIP reward could not be applied. Please try again in a few minutes.</string>
     <string name="ad_attribution_label" translatable="false">Ad Networks (AdMob / AppLovin MAX)</string>
     <string name="splash_ad_notice">Please note: this app may show ads</string>
     <string name="commute_cast_title">CommuteCast AI DJ</string>
