@@ -18,9 +18,6 @@ class TosContentTranslatedSourceTest {
 
     private fun tos(dir: String): String? = res.resolve("$dir/strings.xml").takeIf { it.exists() }?.let { tosRegex.find(it.readText())?.groupValues?.get(1) }
 
-    /** Older translations that bold the app name one time fewer than English: cosmetic, nothing else differs. Remove a locale here once it is fixed. */
-    private val LACKS_ONE_BOLD_PAIR = setOf("values-de-rDE", "values-sl")
-
     private val locales = res.listFiles { f -> f.name.startsWith("values-") }.orEmpty().map { it.name }.sorted()
 
     @Test fun noLocaleShipsTheEnglishPolicyText() {
@@ -31,17 +28,8 @@ class TosContentTranslatedSourceTest {
 
     @Test fun everyLocaleKeepsTheSameMarkupAsEnglish() {
         val enTags = tags(tos("values")!!)
-        val bad = locales.filter { l -> l !in LACKS_ONE_BOLD_PAIR && tos(l)?.let { tags(it) != enTags } == true }
+        val bad = locales.filter { l -> tos(l)?.let { tags(it) != enTags } == true }
         assertEquals("tos_content markup differs from English in: $bad", emptyList<String>(), bad)
-    }
-
-    @Test fun theKnownBoldGapsAreExactlyOneBoldPairShort() {
-        val enTags = tags(tos("values")!!)
-        LACKS_ONE_BOLD_PAIR.forEach { l ->
-            val t = tags(tos(l)!!)
-            assertEquals("$l: only <b> may be missing", enTags.filter { it != "<b>" && it != "</b>" }, t.filter { it != "<b>" && it != "</b>" })
-            assertEquals("$l: one <b> pair short", enTags.count { it == "<b>" } - 1, t.count { it == "<b>" })
-        }
     }
 
     @Test fun everyLocaleKeepsBothLinks() {
