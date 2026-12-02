@@ -187,7 +187,7 @@
     <string name="refresh">Reîncarcă</string>
     <string name="mark_all_as_read">Marchează tot ca citit</string>
     <string name="export_as_opml">Exportează ca OPML</string>
-    <string name="tos_tips">Vă rugăm să citiți și să fiți de acord cu Termenii și condițiile și Politica de confidențialitate ale Read You pentru a continua.</string>
+    <string name="tos_tips">Citește și acceptă Termenii și condițiile și Politica de confidențialitate ale RSS Cat Hub pentru a continua.</string>
     <string name="clear_all_articles_tips">Ești sigur că vrei să ștergi lista de articole pentru acest cont\?</string>
     <string name="general">General</string>
     <string name="create_new_group">Crează un grup nou</string>
@@ -243,42 +243,43 @@
     <string name="defaults">Implicit</string>
     <string name="go_to">Du-te la</string>
     <string name="tos_content">
-        <h5> Politica de confidențialitate </h5>
-        <br />
-        <p> Vă iau foarte în serios confidențialitatea. </p>
-        <br />
-        <p>
-            <b>Read You</b> nu colectează date despre utilizator și toate informațiile sensibile (parole și alte informații despre cont) sunt stocate în siguranță în baza de date locală a aplicației de pe dispozitivul dumneavoastră. </p>
-        <br />
-        <p>
-            <b>Read You</b> va folosi următoarele permisiuni pentru a vă oferi serviciul. </p>
-        <br />
-        <p> - Permisiune de acces la rețea (pentru a accesa conținutul online așa cum specificați dvs.) </p>
-        <p> - Permisiune obținere a statusului rețelei (pentru a determina dacă dispozitivul are condiții de rețea disponibile în prezent) </p>
-        <p> - Permisiune de serviciu în fundal (pentru a sincroniza automat favoritele dvs. în mod regulat) </p>
-        <br />
-        <br />
-        <h5> Servicii de la terți </h5>
-        <br />
-        <p> Această politică nu se aplică serviciilor terță parte pe care le utilizați cu <b>Read You</b>. Puteți consulta politicile de confidențialitate ale serviciilor terță parte pe care le utilizați pe site-urile lor </p>
-        <br />
-        <br />
-        <h5> Declinări </h5>
-        <br />
-        <p>
-            <b>Read You</b> este doar un instrument de colectare a conținutului. Utilizarea de către dvs. a <b>Read You</b> este supusă legilor și reglementărilor din țara și regiunea dvs., iar orice răspundere care decurge din acțiunile dvs. va fi suportată de dvs. personal. </p>
-        <br />
-        <br />
-        <h5> Licență Open Source </h5>
-        <br />
-        <p>
-            <b>Read You</b> este un proiect open source sub Licența Open Source GNU GPL 3.0[1], care vă permite să utilizați, să faceți referire la și să modificați codul sursă al <b>Read You</b> în mod gratuit , dar nu permite ca codul modificat și derivat să fie distribuit și vândut ca software comercial cu sursă închisă. Pentru detalii, vă rugăm să consultați întreaga Licență Open Source GNU GPL 3.0[2]. </p>
-        <br />
-        <br />
-        <h5> Anexă </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;Politica de confidențialitate&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Îți respect confidențialitatea. RSS Cat Hub nu are server al dezvoltatorului și nu are cont, iar dezvoltatorul nu colectează datele tale de citire.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Ce rămâne pe dispozitivul tău&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Sursele, articolele, setările și istoricul de citire sunt stocate în baza de date a aplicației de pe dispozitivul tău. O parolă WebDAV pe care o introduci este stocată doar pe dispozitiv.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Ce poate părăsi dispozitivul tău&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Reclame: aplicația afișează reclame furnizate de Google AdMob. Cu acordul tău (acolo unde legea îl cere), Google și partenerii săi pot folosi Advertising ID și datele dispozitivului tău pentru a afișa și a măsura reclamele. Îți poți schimba alegerea din Setări &gt; Confidențialitate &amp; securitate &gt; Opțiuni pentru reclame, acolo unde este oferită.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (opțional, dezactivat până când accepți): dacă folosești o funcție AI, textul de care are nevoie este trimis către Google Gemini. Un chestionar trimite doar titlul și o scurtă previzualizare; unele rapoarte trimit până la 6.000 de caractere din articol. Ești întrebat înainte de prima utilizare.&lt;/p&gt;
+&lt;p&gt;- Servere pe care le alegi: sursele tale de fluxuri, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relee Nostr și furnizori DNS-over-HTTPS primesc cererile necesare pentru a face ceea ce ai cerut.&lt;/p&gt;
+&lt;p&gt;- Backup Android: Android poate face backup datelor aplicației, care pot include propria ta cheie Gemini, în contul tău Google.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Permisiuni&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub folosește aceste permisiuni pentru a furniza serviciul:&lt;/p&gt;
+&lt;p&gt;- Internet și starea rețelei (pentru a încărca conținutul pe care îl alegi)&lt;/p&gt;
+&lt;p&gt;- Notificări (alerte opționale pentru cuvinte-cheie și comenzi media)&lt;/p&gt;
+&lt;p&gt;- Serviciu în prim-plan pentru redarea media (citire cu voce tare și podcasturi)&lt;/p&gt;
+&lt;p&gt;- Conectare Bluetooth (opțional, dezactivat implicit, pentru a relua sunetul când se conectează căștile)&lt;/p&gt;
+&lt;p&gt;- Rețea locală și starea Wi-Fi (sincronizare opțională între dispozitive din aceeași rețea)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (reclame, doar după acord, acolo unde este necesar)&lt;/p&gt;
+&lt;p&gt;- Wake lock (menține redarea audio și sincronizarea în funcțiune)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Servicii ale terților&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Această politică nu se aplică serviciilor terților pe care le folosești împreună cu RSS Cat Hub. Poți consulta politicile de confidențialitate ale serviciilor terților pe care le folosești pe site-urile acestora.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Mai multe informații&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Pentru detalii, consultă linkul către politica de confidențialitate din pagina aplicației de pe Google Play.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Declinări de responsabilitate&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub este doar un instrument de colectare a conținutului. Utilizarea RSS Cat Hub este supusă legilor și reglementărilor din țara și regiunea ta, iar orice răspundere care decurge din acțiunile tale va fi suportată personal de tine.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Licență open source&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub este un proiect open source sub GNU GPL 3.0 Open Source License[1], care îți permite să folosești, să consulți și să modifici gratuit codul sursă al RSS Cat Hub, dar nu permite ca codul modificat și derivat să fie distribuit și vândut ca software comercial cu sursă închisă. Pentru detalii, consultă integral GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Anexă&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="clear_articles_group_tips">Ștergeți toate articolele arhivate din grupul „%1$s”</string>
     <string name="open_link_something_wrong">Setarea pentru deschiderea linkului a fost ignorată deoarece ceva a mers prost.</string>

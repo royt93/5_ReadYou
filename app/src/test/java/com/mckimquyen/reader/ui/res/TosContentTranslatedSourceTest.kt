@@ -22,7 +22,7 @@ class TosContentTranslatedSourceTest {
 
     @Test fun noLocaleShipsTheEnglishPolicyText() {
         val en = tos("values")!!
-        val same = locales.filter { tos(it)?.let { t -> t.contains("I take your privacy very seriously") || t.trim() == en.trim() } == true }
+        val same = locales.filter { tos(it)?.let { t -> t.contains("I take your privacy seriously") || t.trim() == en.trim() } == true }
         assertEquals("tos_content still English in: $same", emptyList<String>(), same)
     }
 
@@ -37,6 +37,30 @@ class TosContentTranslatedSourceTest {
             tos(l)?.let { !it.contains("https://github.com/Ashinch/ReadYou") || !it.contains("https://www.gnu.org/licenses/gpl-3.0.html") } == true
         }
         assertEquals("tos_content lost a link in: $bad", emptyList<String>(), bad)
+    }
+
+    @Test fun theOldBrandAndTheNoDataClaimAreGoneEverywhere() {
+        val all = (listOf("values") + locales).mapNotNull { dir -> res.resolve("$dir/strings.xml").takeIf { it.exists() }?.readText()?.let { dir to it } }
+        val oldBrand = all.filter { (_, x) -> x.contains("Bear Hub") }.map { it.first }
+        assertEquals("the old name 'RSS Bear Hub' is still in: $oldBrand", emptyList<String>(), oldBrand)
+        val englishClaim = all.filter { (_, x) -> x.contains("does not collect any user data") }.map { it.first }
+        assertEquals("the 'does not collect any user data' claim is still in: $englishClaim", emptyList<String>(), englishClaim)
+    }
+
+    @Test fun everyLocaleNamesTheRealAppAndKeepsTheAdAndGeminiNames() {
+        val bad = (listOf("values") + locales).filter { dir ->
+            tos(dir)?.let { t -> !(t.contains("RSS Cat Hub") && t.contains("AdMob") && t.contains("Gemini") && t.contains("Advertising ID")) } == true
+        }
+        assertEquals("tos_content must name RSS Cat Hub, AdMob, Advertising ID and Gemini; missing in: $bad", emptyList<String>(), bad)
+    }
+
+    @Test fun tosTipsUsesTheSameAppNameAsTheTerms() {
+        val bad = (listOf("values") + locales).filter { dir ->
+            res.resolve("$dir/strings.xml").takeIf { it.exists() }?.readText()?.let { x ->
+                Regex("""<string name="tos_tips"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL).find(x)?.groupValues?.get(1)?.contains("RSS Cat Hub") != true
+            } == true
+        }
+        assertEquals("tos_tips must say RSS Cat Hub; not in: $bad", emptyList<String>(), bad)
     }
 
     @Test fun theMatcherSeesEnglishMarkup() {

@@ -1068,3 +1068,10 @@ Mô tả icon (`a11y_country`, `a11y_navigate`, `a11y_rss_source`, `a11y_url`, `
 - Plural `all_desc`/`unread_desc`/`starred_desc`: `pl-rPL` thiếu `other` (thêm, dùng cùng dạng với `many`); `iw` có `other` rỗng (điền cùng chuỗi với `many`).
 - Test chặn tái phát: `PluralsHaveOtherSourceTest`, `TosContentTranslatedSourceTest`. `de-rDE` và `sl` từng thiếu một cặp `<b>` quanh tên app ở đoạn giấy phép nguồn mở (chỉ khác in đậm); đã thêm ngày 2026-11-30, bỏ danh sách ngoại lệ khỏi test.
 - `vip_rewarded_grant_failed` (mới, 38 file gồm `values`): hộp thoại khi quảng cáo thưởng xem xong nhưng SDK từ chối cấp VIP. Dịch máy 37 locale, chưa ai kiểm. Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `fa`, `iw`.
+
+## Đợt 15 (2026-12-02): viết lại `tos_content` và `tos_tips` ở cả 38 locale
+
+- Văn bản mới nêu quảng cáo (Google AdMob, Advertising ID sau khi đồng ý), Google Gemini (tùy chọn), máy chủ do người dùng chọn, sao lưu Android và các quyền (mạng, thông báo, dịch vụ nền phát media, Bluetooth, mạng nội bộ, Advertising ID, giữ máy thức). Tên app đổi từ "RSS Bear Hub" sang "RSS Cat Hub".
+- Tiếng Anh và tiếng Việt là bản gốc. 36 locale còn lại tôi dịch bằng AI từ `en`, giữ thẻ HTML, hai liên kết và tên AdMob/Gemini/Advertising ID. **Chưa người bản ngữ nào duyệt.**
+- Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `fa`, `iw`. Đây là văn bản pháp lý: cần người bản ngữ duyệt trước khi phát hành Production.
+- Test: `TosContentTranslatedSourceTest` 7/7 (đổi tên app sai thì đỏ 4/7), `StringResourcesHealthTest` 13/13. JVM 4401 test, 0 lỗi; lint 0 lỗi.

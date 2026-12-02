@@ -3,42 +3,43 @@
     <string name="use_device_languages">Gebruik apparaattaal</string>
     <string name="wallpaper_colors">Achtergrond kleuren</string>
     <string name="tos_content">
-        <h5> Privacybeleid </h5>
-        <br />
-        <p> Ik neem uw privacy zeer serieus. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> verzamelt geen gebruikersgegevens en alle gevoelige informatie (wachtwoorden en andere accountinformatie) wordt veilig opgeslagen in de lokale applicatiedatabase op uw apparaat. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> gebruikt de volgende toestemmingen om u de dienst te leveren. </p>
-        <br />
-        <p> - Toestemming voor toegang tot het netwerk (voor toegang tot online inhoud zoals u opgeeft) </p>
-        <p> - Toestemming voor het verkrijgen van de netwerkstatus (voor het verkrijgen of het apparaat momenteel over een beschikbaar netwerk beschikt) </p>
-        <p> - Toestemming voor achtergronddiensten (om uw favorieten regelmatig automatisch voor u te synchroniseren) </p>
-        <br />
-        <br />
-        <h5> Diensten van derden </h5>
-        <br />
-        <p> Dit beleid is niet van toepassing op diensten van derden die u gebruikt met <b>RSS Bear Hub</b>. U kunt het privacybeleid van de diensten van derden die u gebruikt nalezen op hun websites </p>
-        <br />
-        <br />
-        <h5> Disclaimers </h5>
-        <br />
-        <p>
-            <b> RSS Bear Hub</b> is uitsluitend een hulpmiddel voor het verzamelen van inhoud. Uw gebruik van <b>RSS Bear Hub</b> is onderworpen aan de wetten en voorschriften van uw land en regio, en elke aansprakelijkheid die uit uw handelingen voortvloeit, wordt door u persoonlijk gedragen. </p>
-        <br />
-        <br />
-        <h5> Open Source Licentie </h5>
-        <br />
-        <p>
-            <b> RSS Bear Hub</b> is een open source project onder de GNU GPL 3.0 Open Source Licentie[1], die u toestaat de broncode van <b>RSS Bear Hub</b> gratis te gebruiken, er naar te verwijzen en te wijzigen, maar niet toestaat dat de gewijzigde en afgeleide code wordt verspreid en verkocht als closed-source commerciële software. Zie voor details de volledige GNU GPL 3.0 Open Source License[2]. </p>
-        <br />
-        <br />
-        <h5> Bijlage </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;Privacybeleid&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Ik neem je privacy serieus. RSS Cat Hub heeft geen ontwikkelaarsserver en geen account, en de ontwikkelaar verzamelt je leesgegevens niet.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Wat op je apparaat blijft&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Je bronnen, artikelen, instellingen en leesgeschiedenis worden opgeslagen in de appdatabase op je apparaat. Een WebDAV-wachtwoord dat je invoert, wordt alleen op het apparaat opgeslagen.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Wat je apparaat kan verlaten&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Advertenties: de app toont advertenties van Google AdMob. Met jouw toestemming (waar de wet daarom vraagt) kunnen Google en zijn partners je Advertising ID en apparaatgegevens gebruiken om advertenties te tonen en te meten. Je kunt je keuze wijzigen via Instellingen &gt; Privacy &amp; beveiliging &gt; Advertentiekeuzes, waar dit wordt aangeboden.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (optioneel, uit totdat je akkoord gaat): als je een AI-functie gebruikt, wordt de tekst die ervoor nodig is naar Google Gemini gestuurd. Een quiz stuurt alleen de titel en een korte voorvertoning; sommige rapporten sturen tot 6.000 tekens van het artikel. Je wordt gevraagd voordat je het voor het eerst gebruikt.&lt;/p&gt;
+&lt;p&gt;- Servers die je kiest: je feedbronnen, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr-relays en DNS-over-HTTPS-aanbieders ontvangen de verzoeken die nodig zijn om te doen wat je hebt gevraagd.&lt;/p&gt;
+&lt;p&gt;- Android-back-up: Android kan een back-up van de appgegevens maken, waaronder mogelijk je eigen Gemini-sleutel, naar je Google-account.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Machtigingen&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub gebruikt deze machtigingen om de dienst te leveren:&lt;/p&gt;
+&lt;p&gt;- Internet en netwerkstatus (om content te laden die je kiest)&lt;/p&gt;
+&lt;p&gt;- Meldingen (optionele trefwoordmeldingen en mediabediening)&lt;/p&gt;
+&lt;p&gt;- Voorgrondservice voor mediaweergave (voorlezen en podcasts)&lt;/p&gt;
+&lt;p&gt;- Bluetooth-verbinding (optioneel, standaard uit, om audio te hervatten wanneer een koptelefoon verbinding maakt)&lt;/p&gt;
+&lt;p&gt;- Lokaal netwerk en Wi-Fi-status (optionele synchronisatie tussen apparaten op hetzelfde netwerk)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (advertenties, alleen na toestemming waar vereist)&lt;/p&gt;
+&lt;p&gt;- Wake lock (houdt audioweergave en synchronisatie draaiende)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Diensten van derden&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Dit beleid is niet van toepassing op diensten van derden die je samen met RSS Cat Hub gebruikt. Je kunt het privacybeleid van de diensten van derden die je gebruikt, op hun websites bekijken.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Meer informatie&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Zie voor details de link naar het privacybeleid op de Google Play-vermelding van de app.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Disclaimers&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub is uitsluitend een hulpmiddel voor het verzamelen van content. Je gebruik van RSS Cat Hub is onderworpen aan de wet- en regelgeving van je land en regio, en alle aansprakelijkheid die voortvloeit uit je handelingen is voor je eigen rekening.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Opensourcelicentie&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub is een opensourceproject onder de GNU GPL 3.0 Open Source License[1], waarmee je de broncode van RSS Cat Hub gratis mag gebruiken, raadplegen en aanpassen, maar die niet toestaat dat de aangepaste en afgeleide code als closed-source commerciële software wordt verspreid en verkocht. Zie voor details de volledige GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Bijlage&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="other">Andere</string>
     <string name="amoled_dark_theme">AMOLED donker thema</string>
@@ -107,7 +108,7 @@
     <string name="color_and_style_desc">Thema, kleurstijl, lettergrootte</string>
     <string name="interaction">Interactie</string>
     <string name="welcome">Welkom</string>
-    <string name="tos_tips">Lees en ga akkoord met de Servicevoorwaarden en het Privacybeleid van RSS Bear Hub om door te gaan.</string>
+    <string name="tos_tips">Lees en accepteer de Servicevoorwaarden en het Privacybeleid van RSS Cat Hub om door te gaan.</string>
     <string name="browse_tos_tips">Blader door de <i>
             <u>Servicevoorwaarden en privacybeleid</u>
         </i>

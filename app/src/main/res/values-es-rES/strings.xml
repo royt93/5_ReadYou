@@ -100,47 +100,48 @@
     <string name="use_device_languages">Usar idioma del dispositivo</string>
     <string name="tips_and_support">Consejos y ayuda</string>
     <string name="welcome">Bienvenido</string>
-    <string name="tos_tips">Para continuar, lee y acepta las Condiciones del servicio y la Política de privacidad de RSS Bear Hub.</string>
+    <string name="tos_tips">Lee y acepta las Condiciones del servicio y la Política de privacidad de RSS Cat Hub para continuar.</string>
     <string name="browse_tos_tips">Navegue por los &lt;i&gt;&lt;u&gt;Términos de Servicio y la Política de Privacidad&lt;/u&gt;&lt;/i&gt;
     </string>
     <string name="terms_of_service">Términos de Servicio</string>
     <string name="tos_content">
-        <h5> Política de Privacidad </h5>
-        <br />
-        <p> Me tomo muy en serio tú privacidad. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> no recopila ningún dato del usuario, y toda la información confidencial (contraseñas y otra información de la cuenta) se almacena de forma segura en la base de datos local de la aplicación en tú dispositivo. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> utilizará los siguientes permisos para prestar el servicio. </p>
-        <br />
-        <p> - Permiso de acceso a la red (para acceder a los contenidos en línea que específicas) </p>
-        <p> - Obtener el permiso del estado de la red (para determinar si el dispositivo tiene actualmente opciones de redes disponibles) </p>
-        <p> - Permiso de funcionamiento en segundo plano (para sincronizar automáticamente tus favoritos de forma regular)) </p>
-        <br />
-        <br />
-        <h5> Servicios de terceros </h5>
-        <br />
-        <p> Esta política no se aplica a los servicios de terceros que utilice con <b>RSS Bear Hub</b>. Puedes consultar las políticas de privacidad de los servicios de terceros que utilices en tus páginas web </p>
-        <br />
-        <br />
-        <h5> Disclaimers </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> es sólo una herramienta de recopilación de contenidos. El uso de <b>RSS Bear Hub</b> está sujeto a las leyes y normativas de tú país y región, y cualquiera responsabilidad derivada de tus acciones correrá por tú cuenta. </p>
-        <br />
-        <br />
-        <h5> Licencia de código abierto </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> es un proyecto de código abierto bajo GNU GPL 3.0 Open Source License[1], que permite utilizar, referenciar y modificar el código fuente de <b>RSS Bear Hub</b> de forma gratuita, pero no permite que el código modificado y derivado se distribuya y venda como software comercial y de código cerrado. Para más detalles, consulte la licencia completa de código abierto GNU GPL 3.0[2]. </p>
-        <br />
-        <br />
-        <h5> Anexo </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;Política de privacidad&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Me tomo en serio tu privacidad. RSS Cat Hub no tiene servidor del desarrollador ni cuenta, y el desarrollador no recopila tus datos de lectura.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Qué se queda en tu dispositivo&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Tus fuentes, artículos, ajustes e historial de lectura se almacenan en la base de datos de la aplicación en tu dispositivo. Una contraseña de WebDAV que introduzcas se almacena solo en el dispositivo.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Qué puede salir de tu dispositivo&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Anuncios: la aplicación muestra anuncios servidos por Google AdMob. Con tu consentimiento (donde la ley lo exige), Google y sus socios pueden usar tu Advertising ID y datos del dispositivo para mostrar y medir anuncios. Puedes cambiar tu elección en Ajustes &gt; Privacidad &amp; Seguridad &gt; Opciones de anuncios, donde se ofrezca.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (opcional, desactivado hasta que aceptes): si usas una función de IA, el texto que necesita se envía a Google Gemini. Un cuestionario envía solo el título y una vista previa breve; algunos informes envían hasta 6000 caracteres del artículo. Se te pregunta antes del primer uso.&lt;/p&gt;
+&lt;p&gt;- Servidores que elijas: tus fuentes de noticias, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relays de Nostr y proveedores de DNS-over-HTTPS reciben las solicitudes necesarias para hacer lo que has pedido.&lt;/p&gt;
+&lt;p&gt;- Copia de seguridad de Android: Android puede hacer una copia de seguridad de los datos de la aplicación, que pueden incluir tu propia clave de Gemini, en tu cuenta de Google.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Permisos&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub usa estos permisos para prestar el servicio:&lt;/p&gt;
+&lt;p&gt;- Internet y estado de la red (para cargar el contenido que elijas)&lt;/p&gt;
+&lt;p&gt;- Notificaciones (alertas de palabras clave opcionales y controles multimedia)&lt;/p&gt;
+&lt;p&gt;- Servicio en primer plano para la reproducción multimedia (lectura en voz alta y pódcast)&lt;/p&gt;
+&lt;p&gt;- Conexión Bluetooth (opcional, desactivada por defecto, para reanudar el audio al conectar auriculares)&lt;/p&gt;
+&lt;p&gt;- Red local y estado de Wi-Fi (sincronización opcional entre dispositivos de la misma red)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (anuncios, solo tras el consentimiento donde se exija)&lt;/p&gt;
+&lt;p&gt;- Bloqueo de activación (mantiene en marcha la reproducción de audio y la sincronización)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Servicios de terceros&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Esta política no se aplica a los servicios de terceros que uses con RSS Cat Hub. Puedes consultar las políticas de privacidad de los servicios de terceros que uses en sus sitios web.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Más información&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Para más detalles, consulta el enlace a la política de privacidad en la ficha de la aplicación en Google Play.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Descargos de responsabilidad&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub es únicamente una herramienta de recopilación de contenido. Tu uso de RSS Cat Hub está sujeto a las leyes y normativas de tu país y región, y cualquier responsabilidad derivada de tus acciones correrá a tu cargo personalmente.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Licencia de código abierto&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub es un proyecto de código abierto bajo la GNU GPL 3.0 Open Source License[1], que te permite usar, consultar y modificar gratuitamente el código fuente de RSS Cat Hub, pero no permite distribuir ni vender el código modificado y derivado como software comercial de código cerrado. Para más detalles, consulta el texto completo de la GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Apéndice&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="agree">De acuerdo</string>
     <string name="wallpaper_colors">Colores del fondo de pantalla</string>

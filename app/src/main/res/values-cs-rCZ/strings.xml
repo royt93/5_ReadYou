@@ -103,98 +103,47 @@
     <string name="use_device_languages">Použít jazyk zařízení</string>
     <string name="tips_and_support">Tipy a podpora</string>
     <string name="welcome">Vítejte</string>
-    <string name="tos_tips">Než budete moci pokračovat, musíte souhlasit s podmínkami služby a zásadami ochrany osobních údajů aplikace RSS Bear Hub.</string>
+    <string name="tos_tips">Chcete-li pokračovat, přečtěte si Podmínky služby a Zásady ochrany osobních údajů RSS Cat Hub a vyjádřete s nimi souhlas.</string>
     <string name="browse_tos_tips">Podívejte se na &lt;i&gt;&lt;u&gt;podmínky služby a zásady ochrany osobních údajů&lt;/u&gt;&lt;/i&gt;</string>
     <string name="terms_of_service">Podmínky služby</string>
     <string name="tos_content">
-&lt;h5&gt;
-Zásady ochrany osobních údajů
-&lt;/h5&gt;
+&lt;h5&gt;Zásady ochrany osobních údajů&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Beru vaše soukromí vážně. RSS Cat Hub nemá žádný server vývojáře ani účet a vývojář neshromažďuje vaše údaje o čtení.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-Ochranu soukromí beru velmi vážně.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Co zůstává ve vašem zařízení&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Vaše zdroje, články, nastavení a historie čtení jsou uloženy v databázi aplikace ve vašem zařízení. Heslo k WebDAV, které zadáte, je uloženo pouze v zařízení.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-neshromažďuje žádná uživatelská data a všechny citlivé informace (hesla a další údaje o účtu) jsou bezpečně uloženy v místní databázi aplikace ve vašem zařízení.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Co může opustit vaše zařízení&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Reklamy: aplikace zobrazuje reklamy poskytované službou Google AdMob. S vaším souhlasem (kde to zákon vyžaduje) mohou Google a jeho partneři používat vaše Advertising ID a údaje o zařízení k zobrazování a měření reklam. Svou volbu můžete změnit v Nastavení &gt; Soukromí &amp; Zabezpečení &gt; Možnosti reklam, kde je nabízena.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (volitelné, vypnuto, dokud nesouhlasíte): pokud použijete funkci umělé inteligence, text, který potřebuje, se odešle do Google Gemini. Kvíz odešle pouze název a krátký náhled; některé přehledy odešlou až 6 000 znaků článku. Před prvním použitím se vás aplikace zeptá.&lt;/p&gt;
+&lt;p&gt;- Servery, které si vyberete: vaše zdroje kanálů, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relé Nostr a poskytovatelé DNS-over-HTTPS přijímají požadavky potřebné k provedení toho, oč jste požádali.&lt;/p&gt;
+&lt;p&gt;- Zálohování Androidu: Android může zálohovat data aplikace, která mohou zahrnovat váš vlastní klíč Gemini, do vašeho účtu Google.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-bude k poskytování služby používat následující oprávnění.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Oprávnění&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub používá tato oprávnění k poskytování služby:&lt;/p&gt;
+&lt;p&gt;- Internet a stav sítě (k načítání obsahu, který si vyberete)&lt;/p&gt;
+&lt;p&gt;- Oznámení (volitelná upozornění na klíčová slova a ovládání médií)&lt;/p&gt;
+&lt;p&gt;- Služba popředí pro přehrávání médií (čtení nahlas a podcasty)&lt;/p&gt;
+&lt;p&gt;- Připojení přes Bluetooth (volitelné, ve výchozím stavu vypnuté, k obnovení zvuku po připojení sluchátek)&lt;/p&gt;
+&lt;p&gt;- Místní síť a stav Wi-Fi (volitelná synchronizace mezi zařízeními ve stejné síti)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (reklamy, pouze po souhlasu tam, kde je vyžadován)&lt;/p&gt;
+&lt;p&gt;- Zámek buzení (udržuje přehrávání zvuku a synchronizaci v chodu)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Služby třetích stran&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Tyto zásady se nevztahují na služby třetích stran, které používáte s RSS Cat Hub. Zásady ochrany osobních údajů služeb třetích stran, které používáte, si můžete přečíst na jejich webových stránkách.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-- Oprávnění k přístupu k síti (pro přístup k online obsahu, který určíte)
-&lt;/p&gt;
-&lt;p&gt;
-- Oprávnění ke zjištění stavu sítě (pro zjištění, zda má zařízení k dispozici síťové připojení)
-&lt;/p&gt;
-&lt;p&gt;
-- Oprávnění služby na pozadí (pro pravidelnou automatickou synchronizaci vašich oblíbených položek)
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Služby třetích stran
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-Tyto zásady se nevztahují na služby třetích stran, které používáte s aplikací
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-. Zásady ochrany osobních údajů služeb třetích stran, které používáte, si můžete prohlédnout na jejich webových stránkách
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Vyloučení odpovědnosti
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-je pouze nástroj pro sběr obsahu. Vaše používání aplikace
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-podléhá zákonům a předpisům vaší země a regionu a veškerou odpovědnost vyplývající z vašeho jednání nesete osobně vy.
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Open source licence
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-je open source projekt pod licencí GNU GPL 3.0[1], která vám umožňuje zdrojový kód aplikace
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-zdarma používat, odkazovat se na něj a upravovat jej, ale nedovoluje distribuovat a prodávat upravený a odvozený kód jako uzavřený komerční software. Podrobnosti naleznete v úplném znění licence GNU GPL 3.0[2].
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Dodatek
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-- [1] https://github.com/Ashinch/ReadYou
-&lt;/p&gt;
-&lt;p&gt;
-- [2] https://www.gnu.org/licenses/gpl-3.0.html
-&lt;/p&gt;
+&lt;h5&gt;Další informace&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Podrobnosti najdete v odkazu na zásady ochrany osobních údajů na stránce aplikace v Google Play.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Prohlášení o vyloučení odpovědnosti&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub je pouze nástroj ke sběru obsahu. Vaše používání RSS Cat Hub podléhá zákonům a předpisům vaší země a regionu a veškerou odpovědnost vyplývající z vašeho jednání ponesete osobně vy.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Licence open source&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub je open source projekt pod GNU GPL 3.0 Open Source License[1], která vám umožňuje zdarma používat, odkazovat na a upravovat zdrojový kód RSS Cat Hub, ale nepovoluje distribuovat a prodávat upravený a odvozený kód jako komerční software s uzavřeným zdrojovým kódem. Podrobnosti naleznete v úplném znění GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Dodatek&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="agree">Souhlasím</string>
     <string name="wallpaper_colors">Barvy pozadí</string>

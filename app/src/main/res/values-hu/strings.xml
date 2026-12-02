@@ -81,7 +81,7 @@
     <string name="group_option_tips">A következő beállítások az összes hírforrásra vonatkoznak ebben a csoportban</string>
     <string name="get_new_updates_desc">Új %1$s verzió érhető el</string>
     <string name="interaction_desc">Kezdőoldal, haptikus visszajelzés</string>
-    <string name="tos_tips">Olvassa át és fogadja el a RSS Bear Hub használati feltételeit és adatvédelmi irányelveit a folytatáshoz.</string>
+    <string name="tos_tips">A folytatáshoz kérjük, olvasd el és fogadd el az RSS Cat Hub Szolgáltatási feltételeit és Adatvédelmi irányelveit.</string>
     <string name="delete_account_toast">Fiók törölve</string>
     <string name="always_expand">Kinyitás mindig</string>
     <string name="top">Fent</string>
@@ -148,38 +148,43 @@
     <string name="article_date_sticky_header">Ragadós közzétételi dátum fejléc (kísérleti)</string>
     <string name="article_list">Cikklista</string>
     <string name="tos_content">
-        <h5> Adatvédelmi irányelvek </h5>
-        <br />
-        <p> Nagyon komolyan veszem a magánéletét. </p>
-        <br />
-        <p> A <b>RSS Bear Hub</b> nem gyűjt semmilyen felhasználói adatot, és minden érzékeny információ (jelszavak és egyéb fiókinformációk) biztonságosan van tárolva az alkalmazás helyi adatbázisában az Ön eszközén. </p>
-        <br />
-        <p> A <b>RSS Bear Hub</b> a következő engedélyeket használja a szolgáltatás nyújtásához: </p>
-        <br />
-        <p> – Hálózati hozzáférés engedély (az Ön által megadott internetes tartalmak eléréséhez). </p>
-        <p> – Hálózatállapot lekérése engedély (annak meghatározásához, hogy az eszköz jelenleg rendelkezik-e elérhető hálózati feltételekkel). </p>
-        <p> – Háttérszolgáltatási engedély (a kedvencek automatikus, rendszeres szinkronizálásához). </p>
-        <br />
-        <br />
-        <h5> Harmadik féltől származó szolgáltatások </h5>
-        <br />
-        <p> Ez az irányelv nem vonatkozik azokra a harmadik féltől származó szolgáltatásokra, amelyeket a <b>RSS Bear Hub</b> szolgáltatással együtt használ. Az Ön által használt harmadik féltől származó szolgáltatások adatvédelmi irányelveit azok weboldalán tekintheti meg. </p>
-        <br />
-        <br />
-        <h5> Felelősségi nyilatkozatok </h5>
-        <br />
-        <p> A <b>RSS Bear Hub</b> csak egy tartalomgyűjtő eszköz. A <b>RSS Bear Hub</b> használata az Ön országának és régiójának törvényei és szabályai szerint történik, és az Ön tevékenységéből eredő felelősséget Ön személyesen viseli. </p>
-        <br />
-        <br />
-        <h5> Nyílt forráskódú licenc </h5>
-        <br />
-        <p> A <b>RSS Bear Hub</b> egy nyílt forráskódú projekt a GNU GPL 3.0 nyílt forráskódú licenc[1] szerint, amely lehetővé teszi a <b>RSS Bear Hub</b> forráskódjának ingyenes használatát, hivatkozását és módosítását, de nem engedélyezi a módosított és származtatott kód zárt forráskódú kereskedelmi szoftverként való terjesztését és értékesítését. A részleteket nézze meg a teljes GNU GPL 3.0 nyílt forráskódú licencet[2]. </p>
-        <br />
-        <br />
-        <h5> Függelék </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;Adatvédelmi irányelvek&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Komolyan veszem az adatvédelmedet. Az RSS Cat Hubnak nincs fejlesztői szervere és nincs fiókja, és a fejlesztő nem gyűjti az olvasási adataidat.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Ami az eszközödön marad&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;A forrásaid, cikkeid, beállításaid és olvasási előzményeid az eszközödön, az alkalmazás adatbázisában tárolódnak. Az általad megadott WebDAV-jelszó csak az eszközön tárolódik.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Ami elhagyhatja az eszközödet&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Hirdetések: az alkalmazás a Google AdMob által kiszolgált hirdetéseket jelenít meg. A hozzájárulásoddal (ahol a jog előírja), a Google és partnerei felhasználhatják az Advertising ID-t és az eszközadatokat a hirdetések megjelenítéséhez és méréséhez. A döntésedet a Beállítások &gt; Adatvédelem &amp; biztonság &gt; Hirdetési lehetőségek menüpontban módosíthatod, ahol ez elérhető.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (opcionális, a hozzájárulásodig kikapcsolva): ha mesterséges intelligencia funkciót használsz, a hozzá szükséges szöveg a Google Geminihez kerül elküldésre. Egy kvíz csak a címet és egy rövid előnézetet küldi el; egyes jelentések a cikk legfeljebb 6000 karakterét küldik el. Az első használat előtt rákérdezünk.&lt;/p&gt;
+&lt;p&gt;- Általad választott szerverek: a hírforrásaid, a FreshRSS, a Miniflux, a Nextcloud/WebDAV, a Bluesky, a Nostr-relék és a DNS-over-HTTPS-szolgáltatók megkapják azokat a kéréseket, amelyek az általad kért művelethez szükségesek.&lt;/p&gt;
+&lt;p&gt;- Android biztonsági mentés: az Android biztonsági mentést készíthet az alkalmazás adatairól a Google-fiókodba, ami tartalmazhatja a saját Gemini-kulcsodat is.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Engedélyek&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Az RSS Cat Hub ezeket az engedélyeket használja a szolgáltatás nyújtásához:&lt;/p&gt;
+&lt;p&gt;- Internet és hálózati állapot (az általad választott tartalom betöltéséhez)&lt;/p&gt;
+&lt;p&gt;- Értesítések (opcionális kulcsszóriasztások és médiavezérlők)&lt;/p&gt;
+&lt;p&gt;- Előtérben futó szolgáltatás médialejátszáshoz (felolvasás és podcastok)&lt;/p&gt;
+&lt;p&gt;- Bluetooth-csatlakozás (opcionális, alapértelmezés szerint kikapcsolva, a hang folytatásához fejhallgató csatlakoztatásakor)&lt;/p&gt;
+&lt;p&gt;- Helyi hálózat és Wi-Fi állapota (opcionális eszközök közötti szinkronizálás ugyanazon a hálózaton)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (hirdetések, csak hozzájárulás után, ahol az szükséges)&lt;/p&gt;
+&lt;p&gt;- Wake lock (a hanglejátszást és a szinkronizálást futva tartja)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Harmadik felek szolgáltatásai&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Ezek az irányelvek nem vonatkoznak azokra a harmadik felek által nyújtott szolgáltatásokra, amelyeket az RSS Cat Hubbal együtt használsz. A használt harmadik felek adatvédelmi irányelveit a weboldalaikon tekintheted meg.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;További információ&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;A részletekért lásd az adatvédelmi irányelvekre mutató hivatkozást az alkalmazás Google Play-oldalán.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Felelősségkizárás&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Az RSS Cat Hub kizárólag tartalomgyűjtő eszköz. Az RSS Cat Hub használatára az országod és régiód törvényei és szabályai vonatkoznak, és a cselekedeteidből eredő bármilyen felelősséget te személyesen viselsz.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Nyílt forráskódú licenc&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Az RSS Cat Hub egy nyílt forráskódú projekt a GNU GPL 3.0 Open Source License[1] alatt, amely lehetővé teszi, hogy az RSS Cat Hub forráskódját ingyenesen használd, hivatkozz rá és módosítsd, de nem engedi, hogy a módosított és származtatott kódot zárt forráskódú kereskedelmi szoftverként terjeszd és add el. A részletekért kérjük, olvasd el a teljes GNU GPL 3.0 Open Source License[2] szövegét.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Függelék&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="agree">Elfogadás</string>
     <string name="wallpaper_colors">Háttérszínek</string>

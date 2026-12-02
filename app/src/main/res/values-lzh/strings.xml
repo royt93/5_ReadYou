@@ -183,98 +183,47 @@
     <string name="burmese" translatable="false">မြန်မာ</string>
     <string name="tips_and_support">提示與支援</string>
     <string name="welcome">歡迎</string>
-    <string name="tos_tips">請閱並同意 RSS Bear Hub 之服務條款與隱私政策，方可繼續。</string>
+    <string name="tos_tips">請閱讀並同意 RSS Cat Hub 服務條款及隱私政策，方可繼續。</string>
     <string name="browse_tos_tips">閱覽&lt;i&gt;&lt;u&gt;服務條款與隱私政策&lt;/u&gt;&lt;/i&gt;</string>
     <string name="terms_of_service">服務條款</string>
     <string name="tos_content">
-&lt;h5&gt;
-隱私之政
-&lt;/h5&gt;
+&lt;h5&gt;隱私政策&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;吾重汝隱私。RSS Cat Hub 無開發者伺服器，亦無帳戶；開發者不收集汝之閱讀資料。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-吾甚重汝之隱私。
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;留於汝器者&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;汝之來源、文章、設定及閱讀紀錄，存於器上應用資料庫。所輸入 WebDAV 密碼，僅存於本器。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-不集用者之數據，凡機密之訊（密碼及他賬之訊）皆安存於汝裝置本地之應用資料庫。
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;或離汝器者&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- 廣告：應用顯示 Google AdMob 所供廣告。經汝同意（法律要求之處），Google 及其夥伴或用汝之 Advertising ID 與器上資料，以顯示及衡量廣告。可於設定 &gt; 隱私與安全 &gt; 廣告選項更改選擇，若此項可用。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（可選，未同意前停用）：若用 AI 功能，所需文字將送至 Google Gemini。測驗僅送標題及短預覽；部分報告送文章至多 6,000 字。初用前必先詢問汝。&lt;/p&gt;
+&lt;p&gt;- 汝所選伺服器：汝之資訊來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼及 DNS-over-HTTPS 供應者，接收完成汝所請之事所需請求。&lt;/p&gt;
+&lt;p&gt;- Android 備份：Android 或將應用資料備份至汝之 Google 帳戶，其中或含汝自有 Gemini 金鑰。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-將用下列權限以供汝服務。
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;權限&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub 用以下權限提供服務：&lt;/p&gt;
+&lt;p&gt;- 網際網路與網路狀態（載入汝所選內容）&lt;/p&gt;
+&lt;p&gt;- 通知（可選關鍵詞提示及媒體控制）&lt;/p&gt;
+&lt;p&gt;- 媒體播放之前景服務（朗讀及播客）&lt;/p&gt;
+&lt;p&gt;- Bluetooth 連線（可選，預設關閉，耳機連接時續播音訊）&lt;/p&gt;
+&lt;p&gt;- 區域網路與 Wi-Fi 狀態（同網之器間可選同步）&lt;/p&gt;
+&lt;p&gt;- Advertising ID（廣告，僅於需同意之處同意後使用）&lt;/p&gt;
+&lt;p&gt;- Wake lock（維持音訊播放及同步）&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;第三方服務&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;本政策不適用於汝與 RSS Cat Hub 併用之第三方服務。汝可於其網站查閱所用第三方服務之隱私政策。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-- 訪網權限（以訪汝所指之線上內容）
-&lt;/p&gt;
-&lt;p&gt;
-- 取網況權限（以察裝置今有網路否）
-&lt;/p&gt;
-&lt;p&gt;
-- 背景服務權限（以時時自動同步汝之所藏）
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-第三方之服務
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-此政不適用於汝與
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-並用之第三方服務。汝可於其網站閱所用第三方服務之隱私之政。
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-免責
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-惟集內容之具。汝用
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-須守汝國與地之法令，因汝所為而生之責，皆汝自負。
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-開源之許可
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-乃開源之項目，循 GNU GPL 3.0 開源許可 [1]，許汝用、引、改
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-之源碼，無償，然不許以所改及衍生之碼作閉源商業軟件而散布售賣。詳見 GNU GPL 3.0 開源許可全文 [2]。
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-附錄
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-- [1] https://github.com/Ashinch/ReadYou
-&lt;/p&gt;
-&lt;p&gt;
-- [2] https://www.gnu.org/licenses/gpl-3.0.html
-&lt;/p&gt;
+&lt;h5&gt;更多資訊&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;詳情請閱應用 Google Play 頁面之隱私政策連結。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;免責聲明&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub 僅為內容彙集工具。汝使用 RSS Cat Hub 須遵守所在國及地區法律規章；汝行為所生責任，悉由汝個人承擔。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;開源授權&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub 為 GNU GPL 3.0 Open Source License[1] 下之開源專案。此授權允汝免費使用、參照及修改 RSS Cat Hub 原始碼，惟不許將修改及衍生程式碼作閉源商業軟體散布及販售。詳情請閱 GNU GPL 3.0 Open Source License[2] 全文。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;附錄&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="agree">許</string>
     <string name="wallpaper_colors">壁紙色</string>

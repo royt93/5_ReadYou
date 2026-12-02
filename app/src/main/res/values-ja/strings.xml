@@ -126,7 +126,7 @@
     <string name="tips_and_support">ヒントとサポート</string>
     <string name="color_and_style">色とスタイル</string>
     <string name="use_device_languages">デバイスの言語を使用する</string>
-    <string name="tos_tips">RSS Bear Hub の利用規約とプライバシーポリシーをお読みになり、同意される場合は、[同意する]をタップしてください。</string>
+    <string name="tos_tips">続行するには、RSS Cat Hubの利用規約とプライバシーポリシーをお読みのうえ、同意してください。</string>
     <string name="browse_tos_tips">
         <i>
             <u>利用規約とプライバシー ポリシー</u>
@@ -136,42 +136,43 @@
     <string name="reading_page">閲覧ページ</string>
     <string name="primary_color_hint">例: #666666 や 666666 など</string>
     <string name="tos_content">
-        <h5> プライバシー ポリシー </h5>
-        <br />
-        <p> 私はあなたのプライバシーを非常に真剣に受け止めています。 </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> はユーザーデータを収集せず、すべての重要情報 (パスワードやその他のアカウント情報) はデバイスのローカルのアプリケーションデータベースに安全に保存されます。 </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> は、サービスを提供するために、次の権限を必要とします。 </p>
-        <br />
-        <p> - ネットワークアクセスの権限 (指定したオンラインコンテンツにアクセスするため) </p>
-        <p> - ネットワークの状態を取得する権限 (現在デバイスが利用可能なネットワーク状況かどうかを取得するため) </p>
-        <p> - バックグラウンドサービスの権限 (定期的にコンテンツを同期するため) </p>
-        <br />
-        <br />
-        <h5> サード パーティ サービス </h5>
-        <br />
-        <p> このポリシーは、<b>RSS Bear Hub</b> で使用するサードパーティ サービスには適用されません。ご利用のサードパーティ サービスのプライバシー ポリシーは、各サービスのウェブサイトでご確認いただけます。 </p>
-        <br />
-        <br />
-        <h5> 免責事項 </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> はあくまで情報収集ツールです。 <b>RSS Bear Hub</b> の使用は、あなたの国と地域の法律と規制の対象となり、あなたの行為から生じる責任は、あなたが個人的に負うものとします。 </p>
-        <br />
-        <br />
-        <h5> オープンソース ライセンス </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> は、GNU GPL 3.0 オープンソース ライセンス[1]に基づくオープン ソース プロジェクトです。 <b>RSS Bear Hub</b> のソース コードを無料で使用、参照、および変更することはできますが、変更および派生したコードをクローズドソースの商用ソフトウェアとして配布および販売することはできません。詳細については、完全な GNU GPL 3.0 オープン ソース ライセンス[2]全文をご覧ください。 </p>
-        <br />
-        <br />
-        <h5> 付録 </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;プライバシーポリシー&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;お客様のプライバシーを大切にしています。RSS Cat Hubには開発者のサーバーもアカウントもなく、開発者がお客様の閲覧データを収集することはありません。&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;端末に保存される情報&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ソース、記事、設定、閲覧履歴は端末上のアプリデータベースに保存されます。入力したWebDAVパスワードは端末内にのみ保存されます。&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;端末外に送信される可能性がある情報&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- 広告：アプリはGoogle AdMobが配信する広告を表示します。お客様の同意がある場合（法律で求められる場合）、Googleとそのパートナーは広告の表示と測定にAdvertising IDおよび端末データを使用することがあります。利用可能な場合、設定 &gt; プライバシーとセキュリティ &gt; 広告の選択肢で選択を変更できます。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（任意、同意するまでオフ）：AI機能を使用すると、その機能に必要なテキストがGoogle Geminiに送信されます。クイズで送信されるのはタイトルと短いプレビューのみです。一部のレポートでは記事の最大6,000文字が送信されます。初回利用前に確認します。&lt;/p&gt;
+&lt;p&gt;- お客様が選択したサーバー：フィードソース、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostrリレー、DNS-over-HTTPSプロバイダーは、お客様の依頼を実行するために必要なリクエストを受け取ります。&lt;/p&gt;
+&lt;p&gt;- Androidバックアップ：AndroidはアプリデータをGoogleアカウントにバックアップする場合があります。これにはお客様自身のGeminiキーが含まれることがあります。&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;権限&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hubはサービス提供のために次の権限を使用します：&lt;/p&gt;
+&lt;p&gt;- インターネットとネットワーク状態（選択したコンテンツの読み込み）&lt;/p&gt;
+&lt;p&gt;- 通知（任意のキーワード通知とメディア操作）&lt;/p&gt;
+&lt;p&gt;- メディア再生のフォアグラウンドサービス（読み上げとポッドキャスト）&lt;/p&gt;
+&lt;p&gt;- Bluetooth接続（任意、既定でオフ。ヘッドホン接続時に音声を再開）&lt;/p&gt;
+&lt;p&gt;- ローカルネットワークとWi-Fi状態（同一ネットワーク上での任意の端末間同期）&lt;/p&gt;
+&lt;p&gt;- Advertising ID（広告、必要な場合は同意後のみ）&lt;/p&gt;
+&lt;p&gt;- Wake lock（音声再生と同期を継続）&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;サードパーティサービス&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;このポリシーは、RSS Cat Hubと併用するサードパーティサービスには適用されません。利用するサードパーティサービスのプライバシーポリシーは各ウェブサイトで確認できます。&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;詳細情報&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;詳細については、Google Playのアプリ掲載ページにあるプライバシーポリシーのリンクをご覧ください。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;免責事項&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hubはコンテンツ収集ツールのみを提供します。RSS Cat Hubの利用にはお客様の国および地域の法令が適用され、お客様の行為から生じる責任はお客様個人が負うものとします。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;オープンソースライセンス&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat HubはGNU GPL 3.0 Open Source License[1]に基づくオープンソースプロジェクトです。このライセンスにより、RSS Cat Hubのソースコードを無料で使用、参照、変更できますが、変更または派生したコードをクローズドソースの商用ソフトウェアとして配布、販売することはできません。詳細はGNU GPL 3.0 Open Source License[2]全文をご覧ください。&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;付録&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="appearance">外観</string>
     <string name="use_device_theme">デバイスのテーマを使用する</string>

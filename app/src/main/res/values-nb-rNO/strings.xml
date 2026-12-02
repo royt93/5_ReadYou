@@ -158,7 +158,7 @@
     <string name="unsubscribe_tips">Opphev abonnement på «%1$s» og slett alle arkiverte artikler i den.</string>
     <string name="group_option_tips">Følgende alternativer vil bli brukt for alle informasjonskanaler i gruppen.</string>
     <string name="mark_as_unstar">Opphev stjernemerking</string>
-    <string name="tos_tips">Les og samtykk til RSS Bear Hub sine tjenestevilkår og personvernspraksis for å fortsette.</string>
+    <string name="tos_tips">Les og godta vilkårene for bruk og personvernerklæringen til RSS Cat Hub for å fortsette.</string>
     <string name="browse_tos_tips">Utforsk <i>
             <u>tjenestevilkår og personvernspraksis</u>
         </i>
@@ -236,42 +236,43 @@
     <string name="delete_account_toast">Konto slettet</string>
     <string name="synchronous_tips">Start programmet på ny for å bruke de nye innstillingene.</string>
     <string name="tos_content">
-        <h5> Personvernspraksis</h5>
-        <br />
-        <p> Jeg tar personvernet ditt på alvor. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> henter ikke inn brukerdata, og all sensitiv info (passord og annen kontoinfo) lagres på enheten i lokalt og sikret programdata. </p>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> bruker følgende tilganger. </p>
-        <br />
-        <p> - Tilgang til nettverk (for å laste ned innholdet du ber om) </p>
-        <p> -Innhenting av nettverksstatus (for å finne ut om du er tilknyttet Internett) </p>
-        <p> - Bakgrunnstjenestetilgang (for å synkronisere favorittene dine regelmessig) </p>
-        <br />
-        <br />
-        <h5> Tredjepartstjenester </h5>
-        <br />
-        <p> Denne praksisen har ikke innvirkning på tredjepartstjenester du bruker med <b>RSS Bear Hub</b>. Du kan vurdere personvernspraksisen for tredjeparter på deres respektive nettsider </p>
-        <br />
-        <br />
-        <h5> Ansvarsfraskrivelser </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> er kun et verktøy for å levere innhold. Bruk av <b>RSS Bear Hub</b> er underlagt lokale lover og reguleringer, og alt ansvaret for dette bærer du. </p>
-        <br />
-        <br />
-        <h5> Gemenfrihetslig lisens </h5>
-        <br />
-        <p>
-            <b>RSS Bear Hub</b> er lisensiert GPLv3+[1], som lar alle studere og endre kildekoden til <b>RSS Bear Hub</b>, men tillater ikke å lukke endrede og utledet kode. Flere detaljer er å finne i den fullstendige GPLv3+-lisensen[2]. </p>
-        <br />
-        <br />
-        <h5> Sammendrag </h5>
-        <br />
-        <p> - [1] https://github.com/Ashinch/ReadYou </p>
-        <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p>
+&lt;h5&gt;Personvernerklæring&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Jeg tar personvernet ditt på alvor. RSS Cat Hub har ingen utviklerserver og ingen konto, og utvikleren samler ikke inn lesedataene dine.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Hva som blir på enheten din&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Kildene, artiklene, innstillingene og leseloggen din lagres i appdatabasen på enheten din. Et WebDAV-passord du skriver inn, lagres kun på enheten.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Hva som kan forlate enheten din&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Annonser: Appen viser annonser levert av Google AdMob. Med ditt samtykke (der loven krever det) kan Google og samarbeidspartnerne deres bruke Advertising ID og enhetsdata til å vise og måle annonser. Du kan endre valget ditt under Innstillinger &gt; Personvern &amp; sikkerhet &gt; Annonsevalg, der det tilbys.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (valgfritt, av til du samtykker): Hvis du bruker en AI-funksjon, sendes teksten den trenger til Google Gemini. En quiz sender bare tittelen og en kort forhåndsvisning. Noen rapporter sender opptil 6 000 tegn av artikkelen. Du blir spurt før første gangs bruk.&lt;/p&gt;
+&lt;p&gt;- Servere du velger: Kildene dine, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr-reléer og DNS-over-HTTPS-leverandører mottar forespørslene som trengs for å gjøre det du har bedt om.&lt;/p&gt;
+&lt;p&gt;- Android-sikkerhetskopi: Android kan sikkerhetskopiere appdata, som kan inkludere din egen Gemini-nøkkel, til Google-kontoen din.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Tillatelser&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub bruker disse tillatelsene for å levere tjenesten:&lt;/p&gt;
+&lt;p&gt;- Internett og nettverksstatus (for å laste innhold du velger)&lt;/p&gt;
+&lt;p&gt;- Varsler (valgfrie nøkkelordvarsler og mediekontroller)&lt;/p&gt;
+&lt;p&gt;- Forgrunnstjeneste for medieavspilling (opplesing og podkaster)&lt;/p&gt;
+&lt;p&gt;- Bluetooth-tilkobling (valgfritt, av som standard, for å gjenoppta lyd når hodetelefoner kobles til)&lt;/p&gt;
+&lt;p&gt;- Lokalt nettverk og Wi-Fi-status (valgfri synkronisering mellom enheter på samme nettverk)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (annonser, bare etter samtykke der det kreves)&lt;/p&gt;
+&lt;p&gt;- Wake lock (holder lydavspilling og synkronisering i gang)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Tredjepartstjenester&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Denne erklæringen gjelder ikke tredjepartstjenester som du bruker sammen med RSS Cat Hub. Du kan lese personvernerklæringene til tredjepartstjenestene du bruker, på nettsidene deres.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Mer informasjon&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Se lenken til personvernerklæringen i appens oppføring på Google Play for detaljer.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Ansvarsfraskrivelser&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub er bare et verktøy for innholdsinnsamling. Din bruk av RSS Cat Hub er underlagt lovene og forskriftene i landet og regionen din, og alt ansvar som følger av handlingene dine, bærer du personlig.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Åpen kildekode-lisens&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub er et åpen kildekode-prosjekt under GNU GPL 3.0 Open Source License[1], som lar deg bruke, referere til og endre kildekoden til RSS Cat Hub gratis, men som ikke tillater at den endrede og avledede koden distribueres og selges som kommersiell programvare med lukket kildekode. For detaljer, se hele GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Vedlegg&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="switch_account">Bytt konto</string>
     <string name="add">Legg til</string>

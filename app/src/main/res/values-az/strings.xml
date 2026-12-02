@@ -176,98 +176,47 @@
     <string name="burmese" translatable="false">မြန်မာ</string>
     <string name="tips_and_support">İpucları &amp; dəstək</string>
     <string name="welcome">Xoş gəldiniz</string>
-    <string name="tos_tips">Davam etmək üçün RSS Bear Hub-ın İstifadə Şərtləri və Məxfilik Siyasəti ilə tanış olub razılaşın.</string>
+    <string name="tos_tips">Davam etmək üçün RSS Cat Hub-ın İstifadə Şərtləri və Məxfilik Siyasəti ilə tanış olun və razılaşın.</string>
     <string name="browse_tos_tips">&lt;i&gt;&lt;u&gt;Xidmət şərtləri və Məxfilik siyasəti&lt;/u&gt;&lt;/i&gt; ilə tanış olun</string>
     <string name="terms_of_service">İstifadə Şərtləri</string>
     <string name="tos_content">
-&lt;h5&gt;
-Məxfilik Siyasəti
-&lt;/h5&gt;
+&lt;h5&gt;Məxfilik Siyasəti&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Məxfiliyinizi ciddi qəbul edirəm. RSS Cat Hub-ın tərtibatçı serveri və hesabı yoxdur, tərtibatçı isə oxu məlumatlarınızı toplamır.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-Mən məxfiliyinizə çox ciddi yanaşıram.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Cihazınızda qalanlar&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Mənbələriniz, məqalələriniz, parametrləriniz və oxu tarixçəniz cihazınızdakı tətbiq verilənlər bazasında saxlanılır. Daxil etdiyiniz WebDAV parolu yalnız cihazda saxlanılır.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-heç bir istifadəçi məlumatını toplamır və bütün həssas məlumatlar (parollar və digər hesab məlumatları) cihazınızdakı yerli tətbiq verilənlər bazasında təhlükəsiz saxlanılır.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Cihazınızdan çıxa biləcəklər&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Reklamlar: tətbiq Google AdMob tərəfindən təqdim edilən reklamlar göstərir. Razılığınızla (qanunun tələb etdiyi yerlərdə) Google və tərəfdaşları reklamları göstərmək və ölçmək üçün Advertising ID və cihaz məlumatlarınızdan istifadə edə bilər. Seçiminizi Parametrlər &gt; Məxfilik &amp; Təhlükəsizlik &gt; Reklam seçimləri bölməsində dəyişə bilərsiniz (təklif olunduğu yerlərdə).&lt;/p&gt;
+&lt;p&gt;- Google Gemini (könüllü, razılaşana qədər söndürülü): süni intellekt funksiyasından istifadə etsəniz, onun ehtiyac duyduğu mətn Google Gemini-yə göndərilir. Viktorina yalnız başlığı və qısa önizləməni göndərir; bəzi hesabatlar məqalənin 6 000 simvoluna qədərini göndərir. İlk istifadədən əvvəl sizdən soruşulur.&lt;/p&gt;
+&lt;p&gt;- Seçdiyiniz serverlər: xəbər lent mənbələriniz, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr relay-ləri və DNS-over-HTTPS provayderləri istədiyiniz işi görmək üçün lazım olan sorğuları alır.&lt;/p&gt;
+&lt;p&gt;- Android ehtiyat nüsxəsi: Android tətbiq məlumatlarının, o cümlədən öz Gemini açarınızın ehtiyat nüsxəsini Google hesabınıza saxlaya bilər.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-xidməti sizə təqdim etmək üçün aşağıdakı icazələrdən istifadə edəcək.
-&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;İcazələr&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub xidməti göstərmək üçün bu icazələrdən istifadə edir:&lt;/p&gt;
+&lt;p&gt;- İnternet və şəbəkə vəziyyəti (seçdiyiniz məzmunu yükləmək üçün)&lt;/p&gt;
+&lt;p&gt;- Bildirişlər (könüllü açar söz xəbərdarlıqları və media idarəetməsi)&lt;/p&gt;
+&lt;p&gt;- Media oxutma üçün ön plan xidməti (səsli oxuma və podkastlar)&lt;/p&gt;
+&lt;p&gt;- Bluetooth bağlantısı (könüllü, standart olaraq söndürülü, qulaqlıq qoşulanda səsi davam etdirmək üçün)&lt;/p&gt;
+&lt;p&gt;- Yerli şəbəkə və Wi-Fi vəziyyəti (eyni şəbəkədə cihazlar arası könüllü sinxronlaşdırma)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (reklamlar üçün, yalnız tələb olunan yerlərdə razılıqdan sonra)&lt;/p&gt;
+&lt;p&gt;- Oyaq saxlama kilidi (səs oxutmanın və sinxronlaşdırmanın davam etməsini təmin edir)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Üçüncü tərəf xidmətləri&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Bu siyasət RSS Cat Hub ilə birlikdə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil olunmur. İstifadə etdiyiniz üçüncü tərəf xidmətlərinin məxfilik siyasətlərini onların saytlarında nəzərdən keçirə bilərsiniz.&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;
-- Şəbəkəyə giriş icazəsi (göstərdiyiniz onlayn məzmuna daxil olmaq üçün)
-&lt;/p&gt;
-&lt;p&gt;
-- Şəbəkə vəziyyətini öyrənmə icazəsi (cihazda şəbəkə qoşulmasının mövcud olub-olmadığını müəyyən etmək üçün)
-&lt;/p&gt;
-&lt;p&gt;
-- Arxa fon xidməti icazəsi (sevimlilərinizi müntəzəm olaraq avtomatik sinxronlaşdırmaq üçün)
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Üçüncü tərəf xidmətləri
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-Bu siyasət sizin bu tətbiqlə birlikdə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil edilmir:
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-. İstifadə etdiyiniz üçüncü tərəf xidmətlərinin məxfilik siyasətlərini onların vebsaytlarında nəzərdən keçirə bilərsiniz
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Məsuliyyətdən imtina
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-yalnız məzmun toplama alətidir. İstifadə etdiyiniz tətbiq:
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-ölkənizin və regionunuzun qanun və qaydalarına tabedir və hərəkətlərinizdən yaranan hər hansı məsuliyyəti şəxsən siz daşıyırsınız.
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Açıq mənbə lisenziyası
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-GNU GPL 3.0 Açıq Mənbə Lisenziyası[1] əsasında açıq mənbəli layihədir və sizə aşağıdakı tətbiqin mənbə kodunu:
-&lt;b&gt;
-RSS Bear Hub
-&lt;/b&gt;
-pulsuz istifadə etməyə, istinad etməyə və dəyişdirməyə icazə verir, lakin dəyişdirilmiş və törəmə kodun qapalı mənbəli kommersiya proqramı kimi yayılmasına və satılmasına icazə vermir. Ətraflı məlumat üçün tam GNU GPL 3.0 Açıq Mənbə Lisenziyasına[2] baxın.
-&lt;/p&gt;
-&lt;br/&gt;
-&lt;br/&gt;
-&lt;h5&gt;
-Əlavə
-&lt;/h5&gt;
-&lt;br/&gt;
-&lt;p&gt;
-- [1] https://github.com/Ashinch/ReadYou
-&lt;/p&gt;
-&lt;p&gt;
-- [2] https://www.gnu.org/licenses/gpl-3.0.html
-&lt;/p&gt;
+&lt;h5&gt;Əlavə məlumat&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Ətraflı məlumat üçün tətbiqin Google Play səhifəsindəki məxfilik siyasəti keçidinə baxın.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Məsuliyyətdən imtina&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub yalnız məzmun toplama alətidir. RSS Cat Hub-dan istifadəniz ölkənizin və regionunuzun qanun və qaydalarına tabedir, hərəkətlərinizdən yaranan hər hansı məsuliyyəti şəxsən siz daşıyacaqsınız.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Açıq mənbə lisenziyası&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub GNU GPL 3.0 Open Source License[1] əsasında açıq mənbəli layihədir; bu lisenziya RSS Cat Hub-ın mənbə kodundan pulsuz istifadə etməyə, ona istinad etməyə və onu dəyişdirməyə icazə verir, lakin dəyişdirilmiş və törəmə kodun qapalı mənbəli kommersiya proqramı kimi yayılmasına və satılmasına icazə vermir. Ətraflı məlumat üçün GNU GPL 3.0 Open Source License[2] mətninin tam versiyasına baxın.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Əlavə&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
     </string>
     <string name="agree">Razıyam</string>
     <string name="wallpaper_colors">Divar kağızı rəngləri</string>

@@ -87,7 +87,7 @@
     <string name="use_device_languages">Dùng ngôn ngữ thiết bị</string>
     <string name="tips_and_support">Mẹo &amp; hỗ trợ</string>
     <string name="welcome">Chào mừng</string>
-    <string name="tos_tips">Đọc và đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của RSS Bear Hub để tiếp tục.</string>
+    <string name="tos_tips">Đọc và đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của RSS Cat Hub để tiếp tục.</string>
     <string name="browse_tos_tips">Đọc <i><u>Điều khoản Dịch vụ và Chính sách Bảo mật</u></i></string>
     <string name="terms_of_service">Điều khoản Dịch vụ</string>
     <string name="agree">Đồng ý</string>
@@ -192,7 +192,45 @@
     <string name="auto_hide_toolbars">Tự động ẩn thanh công cụ</string>
     <string name="alignment">Căn</string>
     <string name="rearrange_buttons">Xếp lại các nút</string>
-    <string name="tos_content"><h5> Chính sách Bảo mật </h5> <br /> <p> Tôi rất coi trọng quyền riêng tư của bạn. </p> <br /> <p> <b>RSS Bear Hub</b> không thu thập bất kỳ dữ liệu người dùng nào và tất cả thông tin nhạy cảm (mật khẩu và thông tin tài khoản khác) được lưu trữ an toàn trong cơ sở dữ liệu ứng dụng cục bộ trên thiết bị của bạn. </p> <br /> <p> <b>RSS Bear Hub</b> sẽ sử dụng các quyền sau để cung cấp dịch vụ cho bạn. </p> <br /> <p> - Quyền truy cập Mạng (để truy cập nội dung trực tuyến như bạn chỉ định) </p> <p> - Quyền xem trạng thái Mạng (để biết thiết bị hiện có các điều kiện mạng khả dụng hay không) </p> <p> - Quyền dịch vụ nền (để tự động đồng bộ hóa các mục yêu thích cho bạn một cách thường xuyên) </p> <br /> <br /> <h5> Dịch vụ của bên thứ ba </h5> <br /> <p> Chính sách này không áp dụng cho các dịch vụ của bên thứ ba mà bạn sử dụng với <b>RSS Bear Hub</b>. Bạn có thể xem lại chính sách bảo mật của các dịch vụ của bên thứ ba mà bạn sử dụng trên trang web của họ </p> <br /> <br /> <h5> Tuyên bố từ chối trách nhiệm </h5> <br /> <p> <b>RSS Bear Hub</b> chỉ là một công cụ thu thập nội dung. Việc bạn sử dụng <b>RSS Bear Hub</b> tuân theo luật pháp và quy định của quốc gia và khu vực của bạn, và mọi trách nhiệm pháp lý phát sinh từ hành động của bạn sẽ do cá nhân bạn chịu. </p> <br /> <br /> <h5> Giấy phép mã nguồn mở </h5> <br /> <p> <b>RSS Bear Hub</b> là một dự án nguồn mở theo Giấy phép Nguồn mở GNU GPL 3.0[1], cho phép bạn sử dụng, tham khảo và sửa đổi mã nguồn của <b>RSS Bear Hub</b> tự do, nhưng không cho phép phân phối và bán mã nguồn đã sửa đổi và bán dưới dạng phần mềm thương mại mã nguồn đóng. Để biết chi tiết, vui lòng xem Toàn bộ Giấy phép Nguồn mở GNU GPL 3.0 [2]. </p> <br /> <br /> <h5> Phụ lục </h5> <br /> <p> - [1] https://github.com/Ashinch/ReadYou </p> <p> - [2] https://www.gnu.org/licenses/gpl-3.0.html </p></string>
+    <string name="tos_content">
+&lt;h5&gt;Chính sách Bảo mật&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Tôi coi trọng quyền riêng tư của bạn. RSS Cat Hub không có máy chủ của nhà phát triển, không có tài khoản, và nhà phát triển không thu thập dữ liệu đọc của bạn.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Dữ liệu ở lại trên thiết bị&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;Nguồn tin, bài viết, cài đặt và lịch sử đọc của bạn được lưu trong cơ sở dữ liệu ứng dụng trên thiết bị. Mật khẩu WebDAV bạn nhập chỉ được lưu trên thiết bị.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Dữ liệu có thể rời khỏi thiết bị&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- Quảng cáo: ứng dụng hiển thị quảng cáo do Google AdMob cung cấp. Khi bạn đồng ý (ở nơi luật yêu cầu), Google và đối tác có thể dùng Advertising ID và dữ liệu thiết bị của bạn để hiển thị và đo lường quảng cáo. Bạn có thể đổi lựa chọn tại Cài đặt &gt; Quyền riêng tư &amp; Bảo mật &gt; Tùy chọn quảng cáo, ở nơi mục này được cung cấp.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (tùy chọn, tắt cho đến khi bạn đồng ý): nếu bạn dùng tính năng AI, phần văn bản cần thiết sẽ được gửi tới Google Gemini. Trắc nghiệm chỉ gửi tiêu đề và đoạn xem trước ngắn; một số báo cáo gửi tối đa 6.000 ký tự của bài. Ứng dụng hỏi bạn trước lần dùng đầu tiên.&lt;/p&gt;
+&lt;p&gt;- Máy chủ do bạn chọn: nguồn tin, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relay Nostr và nhà cung cấp DNS-over-HTTPS nhận các yêu cầu cần thiết để làm việc bạn yêu cầu.&lt;/p&gt;
+&lt;p&gt;- Sao lưu Android: Android có thể sao lưu dữ liệu ứng dụng, trong đó có thể có khóa Gemini riêng của bạn, lên tài khoản Google của bạn.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;Quyền truy cập&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub dùng các quyền sau để cung cấp dịch vụ:&lt;/p&gt;
+&lt;p&gt;- Internet và trạng thái mạng (để tải nội dung bạn chọn)&lt;/p&gt;
+&lt;p&gt;- Thông báo (cảnh báo từ khóa tùy chọn và nút điều khiển phát nhạc)&lt;/p&gt;
+&lt;p&gt;- Dịch vụ nền phát media (đọc to và podcast)&lt;/p&gt;
+&lt;p&gt;- Kết nối Bluetooth (tùy chọn, mặc định tắt, để phát lại âm thanh khi nối tai nghe)&lt;/p&gt;
+&lt;p&gt;- Mạng nội bộ và trạng thái Wi-Fi (đồng bộ giữa hai thiết bị trong cùng mạng, tùy chọn)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (quảng cáo, chỉ sau khi đồng ý ở nơi luật yêu cầu)&lt;/p&gt;
+&lt;p&gt;- Giữ máy thức (giữ âm thanh và đồng bộ chạy tiếp)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Dịch vụ của bên thứ ba&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Chính sách này không áp dụng cho các dịch vụ của bên thứ ba mà bạn dùng cùng RSS Cat Hub. Bạn có thể xem chính sách bảo mật của các dịch vụ đó trên trang web của họ.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Thông tin thêm&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;Để biết chi tiết, hãy xem liên kết chính sách quyền riêng tư trên trang Google Play của ứng dụng.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Tuyên bố từ chối trách nhiệm&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub chỉ là một công cụ thu thập nội dung. Việc bạn sử dụng RSS Cat Hub tuân theo luật pháp và quy định của quốc gia và khu vực của bạn, và mọi trách nhiệm pháp lý phát sinh từ hành động của bạn sẽ do cá nhân bạn chịu.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Giấy phép mã nguồn mở&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub là một dự án mã nguồn mở theo Giấy phép Nguồn mở GNU GPL 3.0[1], cho phép bạn sử dụng, tham khảo và sửa đổi mã nguồn của RSS Cat Hub miễn phí, nhưng không cho phép phân phối và bán mã đã sửa đổi và mã phái sinh dưới dạng phần mềm thương mại mã nguồn đóng. Để biết chi tiết, vui lòng xem toàn bộ Giấy phép Nguồn mở GNU GPL 3.0[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;Phụ lục&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
+    </string>
     <string name="filter_bar">Thanh dưới</string>
     <string name="switch_account">Chuyển đổi</string>
     <string name="add">Thêm</string>

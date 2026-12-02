@@ -98,7 +98,7 @@
     <string name="interaction">التفاعل</string>
     <string name="languages">اللغات</string>
     <string name="accounts">الحسابات</string>
-    <string name="tos_tips">اقرأ ووافِق على شروط خدمة وسياسة خصوصيَّة RSS Bear Hub للتتابع.</string>
+    <string name="tos_tips">يُرجى قراءة شروط الخدمة وسياسة الخصوصية الخاصة بـ RSS Cat Hub والموافقة عليهما للمتابعة.</string>
     <string name="one_day">يوم</string>
     <string name="seven_days">7 أيَّام</string>
     <string name="coming_soon">سيتوفَّر قريبًا</string>
@@ -255,7 +255,45 @@
     <string name="for_1_month">شهر</string>
     <string name="only_when_charging">حين الشحن فقط</string>
     <string name="only_on_wifi">حين الاتصال بواي-فاي فقط</string>
-    <string name="tos_content">&lt;h5&gt; سياسة الخصوصية &lt;/h5&gt; &lt;br/&gt; &lt;p&gt; أنا آخذ خصوصيتك على محمل الجد. &lt;/p&gt; &lt;br/&gt; &lt;p&gt; &lt;b&gt; لا يجمع RSS Bear Hub&lt;/b&gt; أي بيانات مستخدم ، ويتم تخزين جميع المعلومات الحساسة (كلمات المرور ومعلومات الحساب الأخرى) بشكل آمن في قاعدة بيانات التطبيقات المحلية على جهازك. &lt;/p&gt; &lt;br/&gt; &lt;p&gt; &lt;b&gt; ستستخدم RSS Bear Hub&lt;/b&gt; الأذونات التالية لتزويدك بالخدمة. &lt;/p&gt; &lt;br/&gt; &lt;p&gt; - إذن الوصول إلى الشبكة (للوصول إلى المحتوى عبر الإنترنت كما تحدده) &lt;/p&gt; &lt;p&gt; - الحصول على إذن حالة الشبكة (لتحديد ما إذا كان الجهاز يحتوي حاليا على ظروف الشبكة المتاحة) &lt;/p&gt; &lt;p&gt; - إذن خدمة الخلفية (لمزامنة المفضلة تلقائيا لك على أساس منتظم) &lt;/p&gt; &lt;br/&gt; &lt;br/&gt; &lt;h5&gt; خدمات الجهات الخارجية &lt;/h5&gt; &lt;br/&gt; &lt;p&gt; لا تنطبق هذه السياسة على خدمات الجهات الخارجية التي تستخدمها مع &lt;b&gt;اقرأ لك&lt;/b&gt;. يمكنك مراجعة سياسات الخصوصية الخاصة بخدمات الجهات الخارجية التي تستخدمها على مواقع الويب الخاصة بها &lt;/p&gt; &lt;br/&gt; &lt;br/&gt; &lt;h5&gt; إخلاء المسؤولية &lt;/h5&gt; &lt;br/&gt; &lt;p&gt; &lt;b&gt;RSS Bear Hub&lt;/b&gt; هي أداة جمع محتوى فقط. يخضع استخدامك ل &lt;b&gt;RSS Bear Hub&lt;/b&gt; لقوانين ولوائح بلدك ومنطقتك، وأي مسؤولية تنشأ عن أفعالك ستتحملها أنت شخصيا. &lt;/p&gt; &lt;br/&gt; &lt;br/&gt; &lt;h5&gt; ترخيص مفتوح المصدر &lt;/h5&gt; &lt;br/&gt; &lt;p&gt; &lt;b&gt;RSS Bear Hub&lt;/b&gt; هو مشروع مفتوح المصدر بموجب رخصة GNU GPL 3.0 مفتوحة المصدر[1]، والذي يسمح لك باستخدام الكود المصدري ل&lt;b&gt;RSS Bear Hub&lt;/b&gt; والرجوع إليه وتعديله مجانا، ولكنه لا يسمح بتوزيع الكود المعدل والمشتق وبيعه كبرنامج تجاري مغلق المصدر. لمزيد من التفاصيل، يرجى الاطلاع على رخصة جنو GPL 3.0 مفتوحة المصدر الكاملة[2]. &lt;/p&gt; &lt;br/&gt; &lt;br/&gt; &lt;h5&gt; الملحق &lt;/h5&gt; &lt;br/&gt; &lt;p&gt; - [1] https://github.com/Ashinch/ReadYou &lt;/p&gt; &lt;p&gt; - [2] https://www.gnu.org/licenses/gpl-3.0.html &lt;/p&gt;</string>
+    <string name="tos_content">
+&lt;h5&gt;سياسة الخصوصية&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;آخذ خصوصيتك على محمل الجد. لا يملك RSS Cat Hub خادمًا للمطوّر ولا حسابًا، ولا يجمع المطوّر بيانات القراءة الخاصة بك.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;ما يبقى على جهازك&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;تُخزَّن مصادرك ومقالاتك وإعداداتك وسجل قراءتك في قاعدة بيانات التطبيق على جهازك. وتُخزَّن كلمة مرور WebDAV التي تدخلها على الجهاز فقط.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;ما قد يغادر جهازك&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- الإعلانات: يعرض التطبيق إعلانات تقدمها Google AdMob. وبموافقتك (حيثما يطلب القانون ذلك)، قد تستخدم Google وشركاؤها Advertising ID وبيانات جهازك لعرض الإعلانات وقياسها. يمكنك تغيير اختيارك من الإعدادات &gt; الخصوصية &amp; الأمان &gt; خيارات الإعلانات، حيثما يتوفر ذلك.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (اختياري، ومعطّل إلى أن توافق): إذا استخدمت ميزة ذكاء اصطناعي، فسيُرسَل النص الذي تحتاجه إلى Google Gemini. يرسل الاختبار القصير العنوان ومعاينة قصيرة فقط؛ وترسل بعض التقارير ما يصل إلى ٦٬٠٠٠ حرف من المقال. سيُطلب رأيك قبل أول استخدام.&lt;/p&gt;
+&lt;p&gt;- الخوادم التي تختارها: مصادر الخلاصات لديك وFreshRSS وMiniflux وNextcloud/WebDAV وBluesky ومرحّلات Nostr ومزوّدو DNS-over-HTTPS تتلقى الطلبات اللازمة لتنفيذ ما طلبته.&lt;/p&gt;
+&lt;p&gt;- النسخ الاحتياطي لنظام Android: قد يحتفظ Android بنسخة احتياطية من بيانات التطبيق، وقد تتضمن مفتاح Gemini الخاص بك، في حسابك على Google.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;&lt;b&gt;الأذونات&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;يستخدم RSS Cat Hub هذه الأذونات لتقديم الخدمة:&lt;/p&gt;
+&lt;p&gt;- الإنترنت وحالة الشبكة (لتحميل المحتوى الذي تختاره)&lt;/p&gt;
+&lt;p&gt;- الإشعارات (تنبيهات الكلمات المفتاحية الاختيارية وأدوات التحكم في الوسائط)&lt;/p&gt;
+&lt;p&gt;- خدمة تعمل في المقدمة لتشغيل الوسائط (القراءة بصوت عالٍ والبودكاست)&lt;/p&gt;
+&lt;p&gt;- اتصال Bluetooth (اختياري، ومعطّل افتراضيًا، لاستئناف الصوت عند توصيل سماعات الرأس)&lt;/p&gt;
+&lt;p&gt;- الشبكة المحلية وحالة Wi-Fi (مزامنة اختيارية بين الأجهزة على الشبكة نفسها)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (للإعلانات، وبعد الموافقة فقط حيثما يلزم ذلك)&lt;/p&gt;
+&lt;p&gt;- قفل التنبيه (للإبقاء على تشغيل الصوت والمزامنة)&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;خدمات الأطراف الثالثة&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;لا تنطبق هذه السياسة على خدمات الأطراف الثالثة التي تستخدمها مع RSS Cat Hub. يمكنك مراجعة سياسات الخصوصية الخاصة بخدمات الأطراف الثالثة التي تستخدمها على مواقعها الإلكترونية.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;مزيد من المعلومات&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;للاطلاع على التفاصيل، راجع رابط سياسة الخصوصية في صفحة التطبيق على Google Play.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;إخلاء المسؤولية&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub أداة لجمع المحتوى فقط. ويخضع استخدامك لـ RSS Cat Hub لقوانين ولوائح بلدك ومنطقتك، وتقع على عاتقك شخصيًا أي مسؤولية تنشأ عن تصرفاتك.&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;ترخيص المصدر المفتوح&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub مشروع مفتوح المصدر بموجب GNU GPL 3.0 Open Source License[1]، وهو يتيح لك استخدام الشيفرة المصدرية لـ RSS Cat Hub والرجوع إليها وتعديلها مجانًا، لكنه لا يسمح بتوزيع الشيفرة المعدَّلة والمشتقة وبيعها بوصفها برنامجًا تجاريًا مغلق المصدر. للتفاصيل، يُرجى الاطلاع على النص الكامل لـ GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;br/&gt;&lt;br/&gt;
+&lt;h5&gt;ملحق&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
+&lt;p&gt;- [2] https://www.gnu.org/licenses/gpl-3.0.html&lt;/p&gt;
+    </string>
     <string name="system_default">النظام</string>
     <string name="custom_tabs">فرض علامات التبويب المخصصة</string>
     <string name="open_link_specific_browser">المتصفح</string>
