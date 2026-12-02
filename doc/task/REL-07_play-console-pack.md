@@ -1,6 +1,6 @@
 # [REL-07] Gói nội dung cho Play Console (bản nháp để owner dán và xác nhận)
 
-Soạn 2026-11-28 từ mã tại `bc9fcffd`; đối chiếu lại 2026-11-30 với manifest của AAB `20261133` (đối chiếu trước đó: `20261132`, `20261131`) (cùng tập quyền, cùng 3 dịch vụ `mediaPlayback`, không đổi nội dung khai) và `REL-03_data-safety-audit.md`. **Tôi không có quyền vào Play Console và không thấy biểu mẫu đã nộp**; đây là nội dung đề xuất, từng ô cần owner đối chiếu với câu hỏi thật hiện trên màn hình. Không có gì ở đây đã được nộp.
+Soạn 2026-11-28 từ mã tại `bc9fcffd`; đối chiếu lại 2026-11-30 với manifest của AAB `20261134` (đối chiếu trước đó: `20261133`, `20261132`, `20261131`) (cùng tập quyền, cùng 3 dịch vụ `mediaPlayback`, không đổi nội dung khai) và `REL-03_data-safety-audit.md`. **Tôi không có quyền vào Play Console và không thấy biểu mẫu đã nộp**; đây là nội dung đề xuất, từng ô cần owner đối chiếu với câu hỏi thật hiện trên màn hình. Không có gì ở đây đã được nộp.
 
 ## 1. Khai báo Foreground service (loại Media playback)
 
@@ -40,7 +40,7 @@ Mô tả gợi ý: "Âm thanh chỉ phát khi người dùng bấm phát. Dịch
 
 ## 4. Đưa lên Internal testing
 
-1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261133` (`2026.11.33`), SHA-256 `12d6ae52a8c9407f673614bea9c7b4b9d966b8d69c6ebddd092c700309608662`, dựng từ commit `c1725f00` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
+1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261134` (`2026.11.34`), SHA-256 `4ff83eeee3d5f76cc0c22b85c2ba14e22280028455b3f769e16379cd199ba318`, dựng từ commit `587db207` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
 2. Tạo bản phát hành Internal testing, tải AAB, thêm người thử.
 3. Lần cài đầu từ Play: kiểm logcat có `This request is sent from a test device` (nếu máy chưa có hash test-device cho chứng chỉ release, quảng cáo thật sẽ phục vụ; hash đã có cho A50s, Pixel 7 Pro, Tecno KJ7).
 4. Thử trial 1 ngày (chỉ chạy được khi cài từ Play, qua Install Referrer) và nâng cấp từ bản đã có trên Play (nếu có).

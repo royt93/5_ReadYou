@@ -140,3 +140,12 @@ Mỗi sửa lỗi theo thứ tự: viết test đỏ, sửa, xanh, phá lại (m
 - Manifest (bundletool): versionCode 20261133, versionName 2026.11.33, không `debuggable`. `APPLICATION_ID` không phải id mẫu.
 - Dex: 0 id mẫu Google, 5 id `ca-app-pub` thật trong `classes2.dex`. 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
 - Bản `20261132` (SHA-256 `e133dfad8cc0fca42aafbecd0bef31043466876c4fd0bbb859c04387e292cdc1`) đã cài và test back 16/16 trên Tecno và Pixel; `20261133` khác nó chỉ ở version và chuỗi tos_content của de/sl, chưa cài lên máy.
+
+## AAB 20261134 (2026-12-02): thay 20261133, ToS viết lại ở cả 38 locale
+- Nguồn: `dev` tại `587db207` (commit ToS `1f3e5c04` + commit nâng `versionCode`). `bundleProdRelease`, không `-PallowTestAdIds`; 51.561.429 byte, mtime 23:06.
+- SHA-256 `4ff83eeee3d5f76cc0c22b85c2ba14e22280028455b3f769e16379cd199ba318`.
+- `jarsigner -verify`: "jar verified"; chứng chỉ SHA-256 `67:B2:E6:CD:...:8B:03:82`, hạn 2049-05-26. `unzip -t`: không lỗi.
+- Manifest (bundletool): versionCode 20261134, versionName 2026.11.34, minSdk 26, targetSdk 37, không `debuggable`; có `AD_ID`, `BLUETOOTH_CONNECT`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`. `APPLICATION_ID` là id thật `ca-app-pub-3004713799155145~...`, không phải id mẫu.
+- Dex: 4 ad unit thật, mỗi id 1 lần; 0 id mẫu Google; 1 chuỗi `ca-app-pub-0000000000000000~0000000000` (hằng giữ chỗ, chưa xác định nguồn). 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
+- `resources.arsc` của `universal.apk` (bundletool): 0 lần "Bear Hub", 0 lần "does not collect any user data"; có AdMob, Gemini, Advertising ID.
+- **Chưa cài lên máy nào, chưa chạy lại test back/ad.** Chỉ đổi version và chuỗi `tos_content`/`tos_tips`. 36 locale là dịch máy (xem `i18n-machine-translation-doubts.md` đợt 15), chưa người bản ngữ duyệt; REL-06 vẫn nói Internal testing được, Production chưa.
