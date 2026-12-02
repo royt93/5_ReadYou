@@ -132,3 +132,11 @@ Mỗi sửa lỗi theo thứ tự: viết test đỏ, sửa, xanh, phá lại (m
 - Dex: 0 id mẫu Google (`3940256099942544`), 5 id `ca-app-pub` thật trong `classes2.dex`; `APPLICATION_ID` trong manifest không phải id mẫu.
 - 16 KB: 4 thư viện native arm64 đều có mọi `PT_LOAD` căn `0x4000`.
 - Chưa làm: cài bản này lên máy (Pixel đang chạy prodDebug; Tecno chưa cắm), trial 1 ngày, nâng cấp từ bản store, nộp lên Play Console (việc của owner).
+
+## AAB 20261133 (2026-12-02): thay 20261132, thêm sửa chữ in đậm de/sl
+- Nguồn: `dev` tại `836d89dd` cộng commit nâng `versionCode` lên `20261133` / `2026.11.33`. `bundleProdRelease`, không `-PallowTestAdIds`; đã xoá AAB cũ trước khi build, 51.541.223 byte, mtime 21:35:13 khớp lúc build.
+- SHA-256 `12d6ae52a8c9407f673614bea9c7b4b9d966b8d69c6ebddd092c700309608662`.
+- `jarsigner -verify`: "jar verified"; chứng chỉ SHA-256 `67:B2:E6:CD:...:8B:03:82`. `unzip -t`: không lỗi.
+- Manifest (bundletool): versionCode 20261133, versionName 2026.11.33, không `debuggable`. `APPLICATION_ID` không phải id mẫu.
+- Dex: 0 id mẫu Google, 5 id `ca-app-pub` thật trong `classes2.dex`. 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
+- Bản `20261132` (SHA-256 `e133dfad8cc0fca42aafbecd0bef31043466876c4fd0bbb859c04387e292cdc1`) đã cài và test back 16/16 trên Tecno và Pixel; `20261133` khác nó chỉ ở version và chuỗi tos_content của de/sl, chưa cài lên máy.
