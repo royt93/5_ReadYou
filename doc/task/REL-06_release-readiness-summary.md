@@ -149,3 +149,15 @@ Mỗi sửa lỗi theo thứ tự: viết test đỏ, sửa, xanh, phá lại (m
 - Dex: 4 ad unit thật, mỗi id 1 lần; 0 id mẫu Google; 1 chuỗi `ca-app-pub-0000000000000000~0000000000` (hằng giữ chỗ, chưa xác định nguồn). 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
 - `resources.arsc` của `universal.apk` (bundletool): 0 lần "Bear Hub", 0 lần "does not collect any user data"; có AdMob, Gemini, Advertising ID.
 - **Chưa cài lên máy nào, chưa chạy lại test back/ad.** Chỉ đổi version và chuỗi `tos_content`/`tos_tips`. 36 locale là dịch máy (xem `i18n-machine-translation-doubts.md` đợt 15), chưa người bản ngữ duyệt; REL-06 vẫn nói Internal testing được, Production chưa.
+
+## AAB 20261135 (2026-12-03)
+
+Thay `20261134`: bỏ `TrustManager` tin tất cả (`abdaf72f`), host tự ký người dùng cho phép nay đi qua `HostTrustManager` cho đúng một host. Không đổi quyền hay dịch vụ.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.567.325 byte, SHA-256 `f39bdb5a2198d3cbeaca68f214afd177085d374ad0e8c9d2634ac22580e9067f`.
+- JVM `testDevDebugUnitTest --rerun-tasks`: 4403 test, 0 lỗi, 0 bỏ qua. Lint `lintDevDebug`: BUILD SUCCESSFUL, 0 `severity="Error"`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest (bundletool): `versionCode=20261135`, không `debuggable`, 3 service `foregroundServiceType=mediaPlayback`, có `AD_ID`, `BLUETOOTH_CONNECT`, `ACCESS_LOCAL_NETWORK`, `POST_NOTIFICATIONS`.
+- dex: 4 ad unit thật + chuỗi ví dụ `ca-app-pub-0000…~0000` (câu báo lỗi của UMP SDK), 0 id mẫu Google; không còn lớp `TrustAll*`, chỉ `HostTrustManager`.
+- 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
+- Chưa chạy: cài và thử bản này trên máy (máy Tecno đang giữ `20261134`); nâng cấp DB v6→v22 trên máy thật (owner chọn bỏ qua, 2026-12-03); bản dịch máy ToS chưa người duyệt.

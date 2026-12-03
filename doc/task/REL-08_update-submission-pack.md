@@ -1,12 +1,12 @@
-# [REL-08] Gói nộp bản update 20261134 lên Play (app đã có trên store)
+# [REL-08] Gói nộp bản update 20261135 lên Play (app đã có trên store)
 
 Soạn 2026-12-03. Tôi không vào được Play Console; mọi ô dưới đây là đề xuất để owner đối chiếu với màn hình thật. Không có gì đã được nộp.
 
 ## 1. Khác biệt so với bản đang live (theo git, owner xác nhận lại versionCode live)
 
-Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261134`.
+Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261135`.
 
-| Quyền / thành phần | Bản `20260906` | Bản `20261134` | Play xử lý |
+| Quyền / thành phần | Bản `20260906` | Bản `20261135` | Play xử lý |
 |---|---|---|---|
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `POST_NOTIFICATIONS` | có | có | không đổi |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` + 3 service `mediaPlayback` | không | có | **bắt buộc khai FGS + video** |
@@ -22,7 +22,7 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 | 1 | **Chưa khai Foreground service** (Media playback) hoặc thiếu video | Cao | Khai trước khi tải AAB, mục 3 |
 | 2 | **Data safety không khớp** app (Advertising ID, Gemini, IP/diagnostics AdMob) | Cao | Điền theo `REL-07` mục 2 |
 | 3 | **Privacy policy trên web** khác văn bản trong app (URL nằm ở `app.properties`, tôi không đọc nội dung web) | Cao | Cập nhật trang web cho khớp văn bản mới trong app |
-| 4 | **Cảnh báo "unsafe TrustManager"**: `OkHttpClientModule.kt:125-137` còn một `X509TrustManager` rỗng (`trustAllCerts`) và `hostnameVerifier { true }`, dùng cho host tự ký người dùng cho phép. Kiểm tra tĩnh của Play bắt theo mẫu code, không theo việc chạy thật. **Đây là suy đoán của tôi về cách Play quét, chưa gặp cảnh báo thật.** | Trung bình | Nếu Play Console hiện cảnh báo: thay bằng `HostTrust.kt` (đã có, uỷ quyền cho trust hệ thống). Cần owner đồng ý vì đổi hành vi |
+| 4 | **ĐÃ SỬA ở 20261135.** Cảnh báo "unsafe TrustManager": `OkHttpClientModule.kt:125-137` còn một `X509TrustManager` rỗng (`trustAllCerts`) và `hostnameVerifier { true }`, dùng cho host tự ký người dùng cho phép. Kiểm tra tĩnh của Play bắt theo mẫu code, không theo việc chạy thật. **Đây là suy đoán của tôi về cách Play quét, chưa gặp cảnh báo thật.** | Trung bình | Nếu Play Console hiện cảnh báo: thay bằng `HostTrust.kt` (đã có, uỷ quyền cho trust hệ thống). Cần owner đồng ý vì đổi hành vi |
 | 5 | **`BLUETOOTH_CONNECT`** bị soi nội dung khai | Trung bình | Dùng lý do trong `play-console-permission-declaration.md`; phương án A: bỏ receiver và công tắc |
 | 6 | **Tên app** trong app là "RSS Cat Hub"; tên trên store có thể khác | Thấp-TB | Owner kiểm tên/ảnh trên store khớp tên trong app |
 | 7 | **Nâng cấp DB v6→v22 trên máy thật chưa thử** (chỉ có unit test) | Kỹ thuật, không phải reject | Thử qua Internal testing, mục 4 |
@@ -40,10 +40,10 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 4. Thứ tự đưa lên (khuyến nghị)
 
-1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261134 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
+1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261135 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
 2. Kiểm: mở app, dữ liệu cũ còn nguyên (feed, bài đã đọc), Welcome/UMP hiện, tag `Ads` có "test device", Back.
 3. Sau đó tạo bản **Production, staged rollout 10-20%**, theo dõi crash 48 giờ rồi tăng.
-4. `versionCode` phải lớn hơn bản live (20261134 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
+4. `versionCode` phải lớn hơn bản live (20261135 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
 
 ## 5. Nội dung "What's new" (≤ 500 ký tự)
 
@@ -63,7 +63,7 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 7. Bằng chứng kỹ thuật của AAB
 
-SHA-256 `4ff83eeee3d5f76cc0c22b85c2ba14e22280028455b3f769e16379cd199ba318`, 51.561.429 byte, commit `587db207`; JVM 4401 pass, lint 0 lỗi, 16 KB ok, chữ ký ok. Chi tiết: `REL-06_release-readiness-summary.md`.
+SHA-256 `f39bdb5a2198d3cbeaca68f214afd177085d374ad0e8c9d2634ac22580e9067f`, 51.567.325 byte, commit `abdaf72f`; JVM 4403 pass, lint 0 lỗi, 16 KB ok, chữ ký ok. Chi tiết: `REL-06_release-readiness-summary.md`.
 
 ## 8. Cài thử AAB trên máy thật (2026-12-03, chỉ Tecno KJ7)
 
