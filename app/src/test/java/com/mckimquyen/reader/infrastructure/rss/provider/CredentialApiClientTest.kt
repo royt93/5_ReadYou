@@ -48,7 +48,7 @@ class CredentialApiClientTest {
 
     @Test
     fun theAllowedCredentialClientAcceptsIt() {
-        assertEquals("ok", get(credentialApiClient(trustSelfSigned = true)))
+        assertEquals("ok", get(credentialApiClient(trustSelfSigned = true, serverUrl = url)))
     }
 
     @Test

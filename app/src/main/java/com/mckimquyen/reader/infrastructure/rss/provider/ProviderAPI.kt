@@ -19,9 +19,9 @@ abstract class ProviderAPI(
         gson.fromJson(jsonStr, T::class.java)!!
 }
 
-/** The shared client is trust-all (public feeds); a client that carries a password verifies TLS unless [trustSelfSigned] was switched on for that server. */
-fun credentialApiClient(trustSelfSigned: Boolean): OkHttpClient =
-    credentialHttpClientFrom(cachingHttpClient(), trustSelfSigned)
+/** A client that carries a password verifies TLS unless [trustSelfSigned] was switched on for [serverUrl]. */
+fun credentialApiClient(trustSelfSigned: Boolean, serverUrl: String? = null): OkHttpClient =
+    credentialHttpClientFrom(cachingHttpClient(), trustSelfSigned, serverUrl)
         .newBuilder()
         .addNetworkInterceptor(UserAgentInterceptor)
         .build()

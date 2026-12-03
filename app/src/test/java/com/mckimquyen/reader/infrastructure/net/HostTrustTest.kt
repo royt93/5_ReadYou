@@ -87,7 +87,7 @@ class HostTrustTest {
         val src = listOf(java.io.File("src/main/java"), java.io.File("app/src/main/java")).first { it.exists() }
             .resolve("com/mckimquyen/reader/infrastructure/di/OkHttpClientModule.kt").readText()
         val provider = src.substringAfter("fun provideOkHttpClient(").substringBefore("fun provideSecureHttpClient")
-        assertTrue("the shared client must pass trustAllCerts = false", "trustAllCerts = false" in provider)
+        assertTrue("the shared client must not use trustAllCerts", "trustAllCerts" !in provider)
         assertTrue("and go through hostTrustingClientFrom", "hostTrustingClientFrom(" in provider)
     }
 

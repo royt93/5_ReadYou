@@ -75,8 +75,8 @@ android {
         minSdk 26
         //noinspection EditedTargetSdkVersion,OldTargetApi
         targetSdk 37
-        versionCode 20261134
-        versionName "2026.11.34"
+        versionCode 20261135
+        versionName "2026.11.35"
 
         testInstrumentationRunner providers.gradleProperty("testRunner").getOrElse("androidx.test.runner.AndroidJUnitRunner")
         vectorDrawables {

@@ -47,19 +47,30 @@ class CredentialHttpClientTest {
         assertEquals("must be a TLS failure, not only a connection failure: $e ${e.suppressed.toList()}", true, tlsFailure)
     }
 
-    @Test fun theSharedTrustAllClientWouldHaveAcceptedIt_whichIsWhyItMustNotCarryPasswords() {
-        val trustAll = cachingHttpClient()
-        assertEquals("ok", get(trustAll))
+    @Test fun theBareCachingClientNoLongerAcceptsASelfSignedCertificate() {
+        val e = assertThrows(Exception::class.java) { get(cachingHttpClient()) }
+        assertEquals(true, (listOf(e, e.cause) + e.suppressed.toList()).any { it is SSLException })
     }
 
     @Test fun aHostTheUserAllowedIsAccepted() {
-        val allowed = credentialHttpClientFrom(OkHttpClient(), trustSelfSigned = true)
+        val allowed = credentialHttpClientFrom(OkHttpClient(), trustSelfSigned = true, serverUrl = url)
         assertEquals("ok", get(allowed))
+    }
+
+    @Test fun theExceptionNamesOneServerAndDoesNotReachAnother() {
+        val other = credentialHttpClientFrom(OkHttpClient(), trustSelfSigned = true, serverUrl = "https://somewhere.else/")
+        val e = assertThrows(Exception::class.java) { get(other) }
+        assertEquals(true, (listOf(e, e.cause) + e.suppressed.toList()).any { it is SSLException })
+    }
+
+    @Test fun anExceptionWithoutAServerUrlStaysStrict() {
+        val e = assertThrows(Exception::class.java) { get(credentialHttpClientFrom(OkHttpClient(), trustSelfSigned = true)) }
+        assertEquals(true, (listOf(e, e.cause) + e.suppressed.toList()).any { it is SSLException })
     }
 
     @Test fun theStrictClientKeepsTheTimeoutsOfItsBase() {
         val base = OkHttpClient.Builder().readTimeout(41, java.util.concurrent.TimeUnit.SECONDS).build()
         assertEquals(41_000, credentialHttpClientFrom(base, false).readTimeoutMillis)
-        assertEquals(41_000, credentialHttpClientFrom(base, true).readTimeoutMillis)
+        assertEquals(41_000, credentialHttpClientFrom(base, true, url).readTimeoutMillis)
     }
 }

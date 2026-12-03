@@ -2,7 +2,6 @@ package com.mckimquyen.reader.infrastructure.di
 
 import com.mckimquyen.reader.infrastructure.net.SelfSignedTrust
 import com.mckimquyen.reader.infrastructure.net.hostTrustingClientFrom
-import android.annotation.SuppressLint
 import android.content.Context
 import dagger.Module
 import dagger.Provides
@@ -18,9 +17,6 @@ import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import java.io.File
-import java.security.KeyManagementException
-import java.security.NoSuchAlgorithmException
-import java.security.cert.X509Certificate
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 import javax.net.ssl.SSLContext
@@ -52,8 +48,6 @@ object OkHttpClientModule {
         base = cachingHttpClient(
             cacheDirectory = context.cacheDir.resolve(HTTP_CACHE_DIRECTORY),
             cacheSize = HTTP_CACHE_SIZE_BYTES,
-            // Feeds, images, Bluesky and Nostr verify certificates like a browser; a server the user allowed is the only exception (see SelfSignedTrust).
-            trustAllCerts = false,
         ).newBuilder()
             .dns(appDns)
             // Force stale validation so OkHttp attaches cached ETag/Last-Modified validators.
@@ -91,7 +85,6 @@ fun secureHttpClientFrom(base: OkHttpClient): OkHttpClient {
 fun cachingHttpClient(
     cacheDirectory: File? = null,
     cacheSize: Long = 10L * 1024L * 1024L,
-    trustAllCerts: Boolean = true,
     connectTimeoutSecs: Long = 30L,
     readTimeoutSecs: Long = 30L,
 ): OkHttpClient {
@@ -106,46 +99,21 @@ fun cachingHttpClient(
         .readTimeout(readTimeoutSecs, TimeUnit.SECONDS)
         .followRedirects(true)
 
-    if (trustAllCerts) {
-        builder.trustAllCerts()
-    }
-
     return builder.build()
 }
 
 /**
  * The HTTP client for a server the user logs in to (Fever, Google Reader, WebDAV). It verifies the certificate and host name like a browser, unless [trustSelfSigned] is
- * true, which the caller sets only for a host the user has explicitly allowed (see SelfSignedTrust).
+ * true and [serverUrl] names the one server the user has explicitly allowed (see SelfSignedTrust); the exception never reaches another host.
  */
-fun credentialHttpClientFrom(base: OkHttpClient, trustSelfSigned: Boolean): OkHttpClient =
-    if (trustSelfSigned) base.newBuilder().apply { trustAllCerts() }.build() else secureHttpClientFrom(base)
-
-fun OkHttpClient.Builder.trustAllCerts() {
-    try {
-        val trustManager = @SuppressLint("CustomX509TrustManager")
-        object : X509TrustManager {
-            @SuppressLint("TrustAllX509TrustManager")
-            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) {
-            }
-
-            @SuppressLint("TrustAllX509TrustManager")
-            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
-            }
-
-            override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-        }
-
-        val sslContext = SSLContext.getInstance("TLS")
-        sslContext.init(null, arrayOf<TrustManager>(trustManager), null)
-        val sslSocketFactory = sslContext.socketFactory
-
-        sslSocketFactory(sslSocketFactory, trustManager)
-            .hostnameVerifier { _, _ -> true }
-    } catch (e: NoSuchAlgorithmException) {
-        e.printStackTrace()
-    } catch (e: KeyManagementException) {
-        e.printStackTrace()
-    }
+fun credentialHttpClientFrom(base: OkHttpClient, trustSelfSigned: Boolean, serverUrl: String? = null): OkHttpClient {
+    val key = if (trustSelfSigned) SelfSignedTrust.keyOf(serverUrl) else null
+    if (key == null) return secureHttpClientFrom(base)
+    val onlyThisServer = SelfSignedTrust(object : SelfSignedTrust.Store {
+        override fun read(): Set<String> = setOf(key)
+        override fun write(hosts: Set<String>) = Unit
+    })
+    return hostTrustingClientFrom(base, onlyThisServer)
 }
 
 object ConditionalCacheInterceptor : Interceptor {

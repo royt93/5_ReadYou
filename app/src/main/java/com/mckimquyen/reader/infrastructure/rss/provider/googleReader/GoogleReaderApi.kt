@@ -169,7 +169,7 @@ class GoogleReaderApi private constructor(
 
         fun getInstance(serverUrl: String, username: String, password: String, trustSelfSigned: Boolean = false): GoogleReaderApi =
             instances.getOrPut("$serverUrl$username$trustSelfSigned") {
-                GoogleReaderApi(serverUrl, username, password, credentialApiClient(trustSelfSigned))
+                GoogleReaderApi(serverUrl, username, password, credentialApiClient(trustSelfSigned, serverUrl))
             }
 
         /** Visible for testing: same caching semantics as [getInstance] but with an injectable [OkHttpClient]. */

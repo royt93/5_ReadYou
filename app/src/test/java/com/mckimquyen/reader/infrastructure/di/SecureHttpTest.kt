@@ -15,14 +15,25 @@ import javax.net.ssl.X509TrustManager
  * now take the @SecureHttp client instead.
  */
 class SecureHttpTest {
-    private val trustAll = OkHttpClient.Builder().apply { trustAllCerts() }.build()
+    private val trustAll = OkHttpClient.Builder()
+        .sslSocketFactory(
+            javax.net.ssl.SSLContext.getInstance("TLS").apply { init(null, arrayOf<javax.net.ssl.TrustManager>(NoCheck), null) }.socketFactory,
+            NoCheck,
+        )
+        .hostnameVerifier { _, _ -> true }
+        .build()
+
+    private object NoCheck : X509TrustManager {
+        override fun checkClientTrusted(chain: Array<out java.security.cert.X509Certificate>?, authType: String?) = Unit
+        override fun checkServerTrusted(chain: Array<out java.security.cert.X509Certificate>?, authType: String?) = Unit
+        override fun getAcceptedIssuers(): Array<java.security.cert.X509Certificate> = emptyArray()
+    }
 
     @Test
-    fun theSharedClientReallyTrustsEverything() {
-        // Documents why the second client exists: if this ever turns false, the split is no longer needed.
-        val tm = trustAll.x509TrustManager
-        assertTrue(tm != null && tm.acceptedIssuers.isEmpty())
-        assertTrue(trustAll.hostnameVerifier.verify("example.com", null))
+    fun noProductionCodeBuildsATrustEverythingManager() {
+        val root = listOf(File("src/main/java/com/mckimquyen/reader"), File("app/src/main/java/com/mckimquyen/reader")).first { it.exists() }
+        val offenders = root.walkTopDown().filter { it.extension == "kt" && ("TrustAllX509TrustManager" in it.readText() || "hostnameVerifier { _, _ -> true }" in it.readText()) }.map { it.name }.toList()
+        assertEquals("a trust-everything manager is back in: $offenders", emptyList<String>(), offenders)
     }
 
     @Test
