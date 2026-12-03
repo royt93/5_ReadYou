@@ -57,9 +57,9 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 6. Lời nhắn cho reviewer (ô "Notes", nếu có)
 
-> The app is an RSS reader. Foreground services (mediaPlayback) run only after the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. BLUETOOTH_CONNECT is used only to resume audio the user queued when a headset connects (optional toggle). ACCESS_LOCAL_NETWORK is used only for user-started Wi-Fi sync between the user's own devices. Ads use AdMob with UMP consent.
+> The app is an RSS reader. Foreground services (mediaPlayback) run only after the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. BLUETOOTH_CONNECT is used only to resume audio the user queued when a headset connects (optional toggle, off by default; the permission is requested only when the user turns it on in Settings > Privacy). ACCESS_LOCAL_NETWORK is used only for user-started Wi-Fi sync between the user's own devices. Ads use AdMob with UMP consent.
 
-(Nếu công tắc Bluetooth mặc định tắt, thêm "off by default" vào câu; tôi chưa xác minh giá trị mặc định.)
+(Đã xác minh trong code: `commuteAutoPlayOnHeadset ?: false` ở `ExtDataStore.kt:177`, quyền xin khi bật công tắc ở `PrivacySettingsPage.kt:75-85`.)
 
 ## 7. Bằng chứng kỹ thuật của AAB
 
