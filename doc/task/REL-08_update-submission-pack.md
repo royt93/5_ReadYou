@@ -105,3 +105,19 @@ Theo lựa chọn của owner: gỡ cài `com.mckimquyen.reader` (xoá hết d�
 - **Agree** → vào thẳng Feeds, không treo, không crash. Ra nền rồi quay lại: không `FATAL`, không `Use RequestConfiguration`.
 - Quảng cáo: logcat `This request is sent from a test device.` (3 lần ở lần mở đầu).
 - **Chưa thấy form UMP**: Tecno không ở EEA nên không mong đợi form; luồng EEA đã xem ở Pixel ngày 2026-11-23 (`evidence/consent-eea-pixel-20261123`), chưa xem lại trên bản này.
+
+## 12. Thử nâng cấp DB v6 → v22 trên Tecno: HUỶ, không có kết quả (2026-12-03)
+
+**Kết luận: migration v6→v22 vẫn chưa được thử trên thiết bị.** Chỉ có `RoomUpgradeFromV6ToV22Test` (JVM). Owner đã chọn huỷ phép thử.
+
+Cách làm: dựng debug từ commit cũ `e4d90a31` (`2026.09.06`, DB v6, sẵn trong git), ký lại bằng keystore release để cài đè được bản release, cài lên Tecno, mở app để tạo dữ liệu, rồi cài đè AAB `20261135`.
+
+Vì sao dừng:
+- Mở bản cũ trên Tecno thì app **hiện quảng cáo toàn màn hình của AppLovin** (`AppLovinFullscreenActivity`, nội dung bán dung lượng lưu trữ). Chưa bấm vào quảng cáo, đã `force-stop` ngay khi thấy.
+- **Không chắc đó là quảng cáo thật, nhưng phải coi là thật:** log không có dấu hiệu test (`This request is sent from a test device.`); mã bản cũ dùng AppLovin làm nhà cung cấp chính với ID thật và có sẵn ID AdMob thật `ca-app-pub-3612191981543807/…`, chưa có cơ chế test-device hiện tại. Quy tắc của owner: thấy quảng cáo thật thì dừng.
+- Hệ quả: một lần hiện quảng cáo thật trên máy test, có thể bị tính là lưu lượng không hợp lệ cho tài khoản quảng cáo. Nguyên nhân là tôi cài bản cũ chưa kiểm ID quảng cáo của nó trước khi chạy; lẽ ra phải đọc `app/build.gradle` của commit đó trước khi cài.
+- Dữ liệu DB v6 không được tạo đủ để kiểm: lần mở đầu chỉ thấy `databases/Reader`, và khi kiểm lại trước lúc cài đè thì không còn file; không đọc được `user_version` (máy không có `sqlite3`).
+
+Việc đã dọn: gỡ git worktree tạm, xoá APK cũ đã ký lại và file mật khẩu tạm. Tecno hiện giữ `20261135` (cài đè), app đã `force-stop`, ở launcher; dữ liệu app trên Tecno không đáng tin vì đi qua bản cũ.
+
+**Việc owner nên làm:** thử nâng cấp thật qua Internal testing (bản live từ Play lên bản mới), hoặc chấp nhận rủi ro đã nêu ở mục 2 (rủi ro 7). Nếu cần kiểm hai ID AdMob thật `…3612191981543807/…` có còn là app khác hay đã bỏ, kiểm trong AdMob Console.
