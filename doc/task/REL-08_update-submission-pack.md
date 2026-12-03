@@ -83,3 +83,13 @@ Cài đè bằng `bundletool install-apks` từ đúng AAB `f39bdb5a…e9067f` (
   - Không `FATAL`, không `NetworkOnMainThreadException` khi bật/tắt công tắc.
 - Dọn xong: tắt máy chủ, `adb reverse --remove-all`, xoá khoá tạm. Công tắc đã trả về tắt. Dữ liệu thử (URL `localhost`, user `probe`) còn trong ô nhập của trang WebDAV và có thể còn trong tuỳ chọn của app; Tecno là máy test.
 - **Chưa thử:** 16 kịch bản Back (chưa bấm Agree ở màn Welcome), nâng cấp từ bản cũ, Fever/Google Reader với host tự ký (cùng đường code `credentialHttpClientFrom`, đã có test JVM chạy handshake thật).
+
+## 10. Kịch bản Back trên Tecno, bản release 20261135 (2026-12-03, chỉ Tecno KJ7)
+
+Script `adb` + `uiautomator dump` (bản release không còn dòng log `roy93~Flow` vì R8 xoá `Log.d`, nên màn hình được nhận diện bằng chữ trên cây UI). Chạy 19 kiểm tra (S1 đến S16, kèm S1b, S2b, S3b). Gate OK trước khi chạy; test ad tự đóng bằng nút "Continue to app". Script nằm ở `/tmp`, không lưu vào repo.
+
+- **18 trên 19 đạt.** Gồm Back cứng, vuốt cạnh, nút mũi tên, sau khi ra nền rồi quay lại, Back sau 0,3 giây, hai Back nhanh, ở Privacy, Accounts và Settings. Back ở Settings luôn về Feeds, không ra Home.
+- **S15 không đạt:** ở Privacy vuốt cạnh hai lần liên tiếp, không nghỉ, chỉ về Settings (đúng ra về Feeds).
+- **Tái hiện riêng:** vuốt hai lần không nghỉ: sai 4 trên 4 lần. Vuốt có nghỉ 0,5 s hoặc 1 s hoặc 2,5 s: đúng. Hai lần phím Back không nghỉ, nghỉ 0,1 s, nghỉ 0,5 s: đúng (3 trên 3, cộng S11 và S14).
+- **Nguyên nhân chưa chứng minh.** Chỉ vuốt mới dính, phím Back thì không, nên nghi lần vuốt thứ hai bắt đầu khi hoạt ảnh lùi của lần đầu còn chạy và hệ thống bỏ qua. Tôi chưa xác nhận điều này và chưa thử trên bản debug. S13 đến S16 là kịch bản mới thêm hôm nay, nên không có kết quả cũ để so.
+- Chưa thử: vuốt tay thật (adb `swipe` kéo 250 ms, khác ngón tay người), Fever/Google Reader, nâng cấp từ bản cũ.
