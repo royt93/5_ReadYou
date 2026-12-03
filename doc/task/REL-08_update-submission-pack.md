@@ -71,3 +71,15 @@ SHA-256 `f39bdb5a2198d3cbeaca68f214afd177085d374ad0e8c9d2634ac22580e9067f`, 51.5
 - `versionCode=20261134`, `versionName=2026.11.34` đã cài.
 - Lần chạy đầu: logcat tag `Ads` có `This request is sent from a test device.`, không có `Use RequestConfiguration`, không crash. Màn Welcome ghi "RSS Cat Hub". Mở "Terms of Service and Privacy Policy" thấy văn bản mới (quảng cáo AdMob, Advertising ID, Gemini tuỳ chọn).
 - **Chưa làm:** bấm Agree, thử UMP, chạy lại 16 kịch bản Back, nâng cấp từ bản cũ (cần bản cài từ Play). Không có bản dịch nào ngoài tiếng Anh được xem trên máy.
+
+## 9. Thử bản 20261135 trên Tecno (2026-12-03, chỉ Tecno KJ7)
+
+Cài đè bằng `bundletool install-apks` từ đúng AAB `f39bdb5a…e9067f` (gate OK; dữ liệu giữ nguyên vì cùng chữ ký). `versionCode=20261135`.
+
+- **Quảng cáo:** logcat `This request is sent from a test device.` (3 lần), không có `Use RequestConfiguration`; quảng cáo hiện nhãn "Test Ad". Đã đóng bằng nút "Continue to app" sau đếm ngược, không bấm vào nội dung quảng cáo.
+- **TLS, máy chủ tự ký `https://localhost:8443` (Python, qua `adb reverse`), trang WebDAV, bấm Backup Now:**
+  - Công tắc "Trust a self-signed certificate" **tắt**: app từ chối, toast `CertPathValidatorException: Trust anchor for…`, **máy chủ không nhận request nào**.
+  - Công tắc **bật**: kết nối thành công, máy chủ trả `501` vì không phải WebDAV thật, app báo `WebDAV PUT failed with HTTP code 501`. Tức TLS qua được cho đúng host đã cho phép.
+  - Không `FATAL`, không `NetworkOnMainThreadException` khi bật/tắt công tắc.
+- Dọn xong: tắt máy chủ, `adb reverse --remove-all`, xoá khoá tạm. Công tắc đã trả về tắt. Dữ liệu thử (URL `localhost`, user `probe`) còn trong ô nhập của trang WebDAV và có thể còn trong tuỳ chọn của app; Tecno là máy test.
+- **Chưa thử:** 16 kịch bản Back (chưa bấm Agree ở màn Welcome), nâng cấp từ bản cũ, Fever/Google Reader với host tự ký (cùng đường code `credentialHttpClientFrom`, đã có test JVM chạy handshake thật).
