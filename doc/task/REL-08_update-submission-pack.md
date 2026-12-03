@@ -1,0 +1,66 @@
+# [REL-08] Gói nộp bản update 20261134 lên Play (app đã có trên store)
+
+Soạn 2026-12-03. Tôi không vào được Play Console; mọi ô dưới đây là đề xuất để owner đối chiếu với màn hình thật. Không có gì đã được nộp.
+
+## 1. Khác biệt so với bản đang live (theo git, owner xác nhận lại versionCode live)
+
+Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261134`.
+
+| Quyền / thành phần | Bản `20260906` | Bản `20261134` | Play xử lý |
+|---|---|---|---|
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `POST_NOTIFICATIONS` | có | có | không đổi |
+| `FOREGROUND_SERVICE_MEDIA_PLAYBACK` + 3 service `mediaPlayback` | không | có | **bắt buộc khai FGS + video** |
+| `BLUETOOTH_CONNECT` | không | có | quyền nhạy cảm, hay bị hỏi |
+| `ACCESS_LOCAL_NETWORK` | không | có | Android 17, khai lý do |
+| `FOREGROUND_SERVICE`, `WAKE_LOCK` | không | có | quyền thường, không cần khai |
+| Văn bản Terms/Privacy trong app | sai (nói không thu dữ liệu) | đã viết lại, 38 ngôn ngữ | phải khớp Data safety |
+
+## 2. Rủi ro bị reject, xếp theo khả năng
+
+| # | Rủi ro | Mức | Việc cần làm |
+|---|---|---|---|
+| 1 | **Chưa khai Foreground service** (Media playback) hoặc thiếu video | Cao | Khai trước khi tải AAB, mục 3 |
+| 2 | **Data safety không khớp** app (Advertising ID, Gemini, IP/diagnostics AdMob) | Cao | Điền theo `REL-07` mục 2 |
+| 3 | **Privacy policy trên web** khác văn bản trong app (URL nằm ở `app.properties`, tôi không đọc nội dung web) | Cao | Cập nhật trang web cho khớp văn bản mới trong app |
+| 4 | **Cảnh báo "unsafe TrustManager"**: `OkHttpClientModule.kt:125-137` còn một `X509TrustManager` rỗng (`trustAllCerts`) và `hostnameVerifier { true }`, dùng cho host tự ký người dùng cho phép. Kiểm tra tĩnh của Play bắt theo mẫu code, không theo việc chạy thật. **Đây là suy đoán của tôi về cách Play quét, chưa gặp cảnh báo thật.** | Trung bình | Nếu Play Console hiện cảnh báo: thay bằng `HostTrust.kt` (đã có, uỷ quyền cho trust hệ thống). Cần owner đồng ý vì đổi hành vi |
+| 5 | **`BLUETOOTH_CONNECT`** bị soi nội dung khai | Trung bình | Dùng lý do trong `play-console-permission-declaration.md`; phương án A: bỏ receiver và công tắc |
+| 6 | **Tên app** trong app là "RSS Cat Hub"; tên trên store có thể khác | Thấp-TB | Owner kiểm tên/ảnh trên store khớp tên trong app |
+| 7 | **Nâng cấp DB v6→v22 trên máy thật chưa thử** (chỉ có unit test) | Kỹ thuật, không phải reject | Thử qua Internal testing, mục 4 |
+| 8 | `usesCleartextTraffic="true"` | Thấp | Không khai "mã hoá khi truyền cho mọi dữ liệu" |
+| 9 | Bản dịch máy ToS (36 ngôn ngữ) chưa người duyệt | Thấp với Play, cao với người dùng | Ghi trong `i18n-machine-translation-doubts.md` |
+
+## 3. Chuẩn bị trước khi tải AAB (owner làm trong Play Console)
+
+1. **App content > Foreground service permissions:** loại Media playback. Dán nội dung từ `play-console-permission-declaration.md` (mỗi ô ≤ 300 ký tự). Video demo: `myKeyStore/com.mckimquyen.reader/evidence/fgs_media_playback_demo.mp4` (7,1 MB). Play cần **link video** (YouTube không công khai), tải lên rồi dán link.
+2. **App content > Data safety:** điền theo `REL-07` mục 2; xác nhận mọi dòng trên màn hình thật.
+3. **Sensitive permissions** (nếu Console hỏi `BLUETOOTH_CONNECT`): dùng văn bản trong declaration.
+4. **Privacy policy URL:** mở trang, đối chiếu với văn bản mới (quảng cáo, Advertising ID, Gemini, quyền).
+5. **Ads declaration = Yes.** Target audience: không phải trẻ em.
+6. AdMob: publish UMP (EEA đã publish; US states chưa kiểm), `app-ads.txt` trên domain developer.
+
+## 4. Thứ tự đưa lên (khuyến nghị)
+
+1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261134 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
+2. Kiểm: mở app, dữ liệu cũ còn nguyên (feed, bài đã đọc), Welcome/UMP hiện, tag `Ads` có "test device", Back.
+3. Sau đó tạo bản **Production, staged rollout 10-20%**, theo dõi crash 48 giờ rồi tăng.
+4. `versionCode` phải lớn hơn bản live (20261134 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
+
+## 5. Nội dung "What's new" (≤ 500 ký tự)
+
+**English**
+> New: Zen reading, Commute audio (text-to-speech, podcasts, headset auto-play), local Wi-Fi sync between your devices, keyword watchdog alerts, optional AI summaries (your own Gemini key), home-screen widget, 38 languages. Terms and Privacy text updated to describe ads, permissions and AI use. Bug fixes for the Back gesture and layouts.
+
+**Tiếng Việt**
+> Mới: đọc Zen, nghe khi đi đường (đọc bài, podcast, tự phát khi cắm tai nghe), đồng bộ Wi-Fi nội bộ giữa các máy, cảnh báo theo từ khoá, tóm tắt AI tuỳ chọn (dùng khoá Gemini của bạn), widget màn hình chính, 38 ngôn ngữ. Cập nhật điều khoản và chính sách riêng tư mô tả quảng cáo, quyền và AI. Sửa lỗi cử chỉ Back và bố cục.
+
+(Chỉ giữ ý đúng với tính năng thật trong bản live; owner sửa theo changelog mong muốn.)
+
+## 6. Lời nhắn cho reviewer (ô "Notes", nếu có)
+
+> The app is an RSS reader. Foreground services (mediaPlayback) run only after the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. BLUETOOTH_CONNECT is used only to resume audio the user queued when a headset connects (optional toggle). ACCESS_LOCAL_NETWORK is used only for user-started Wi-Fi sync between the user's own devices. Ads use AdMob with UMP consent.
+
+(Nếu công tắc Bluetooth mặc định tắt, thêm "off by default" vào câu; tôi chưa xác minh giá trị mặc định.)
+
+## 7. Bằng chứng kỹ thuật của AAB
+
+SHA-256 `4ff83eeee3d5f76cc0c22b85c2ba14e22280028455b3f769e16379cd199ba318`, 51.561.429 byte, commit `587db207`; JVM 4401 pass, lint 0 lỗi, 16 KB ok, chữ ký ok. Chi tiết: `REL-06_release-readiness-summary.md`.
