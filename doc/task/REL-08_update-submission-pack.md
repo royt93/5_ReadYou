@@ -96,3 +96,12 @@ Script `adb` + `uiautomator dump` (bản release không còn dòng log `roy93~Fl
 - Chưa thử: vuốt tay thật (adb `swipe` kéo 250 ms, khác ngón tay người), Fever/Google Reader, nâng cấp từ bản cũ.
 
 Script đã lưu vào repo: `tools/device/back_scenarios.py <serial>` (test: `tools/device/test_back_scenarios.py`). Chạy gate trước. Trên Tecno bản release `20261135` cho **19/19 đạt**, trong đó S15 là hai lần vuốt **có nghỉ 2,5 giây** (hai lần vuốt không nghỉ bị lớp cử chỉ hệ thống bỏ qua, xem trên).
+
+## 11. Cài sạch và luồng Welcome → Agree trên Tecno (2026-12-03, chỉ Tecno KJ7)
+
+Theo lựa chọn của owner: gỡ cài `com.mckimquyen.reader` (xoá hết dữ liệu app trên Tecno, chỉ có dữ liệu thử) rồi cài sạch bằng `bundletool` từ AAB `f39bdb5a…e9067f` (hash kiểm lại trước khi cài), `versionCode=20261135`.
+
+- Mở lần đầu: màn **Welcome** ghi "RSS Cat Hub"; link "Terms of Service and Privacy Policy" mở hộp ToS, **cuộn tới cuối** thấy đủ Disclaimers, Open Source License, Appendix.
+- **Agree** → vào thẳng Feeds, không treo, không crash. Ra nền rồi quay lại: không `FATAL`, không `Use RequestConfiguration`.
+- Quảng cáo: logcat `This request is sent from a test device.` (3 lần ở lần mở đầu).
+- **Chưa thấy form UMP**: Tecno không ở EEA nên không mong đợi form; luồng EEA đã xem ở Pixel ngày 2026-11-23 (`evidence/consent-eea-pixel-20261123`), chưa xem lại trên bản này.
