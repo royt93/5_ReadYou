@@ -64,3 +64,10 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 ## 7. Bằng chứng kỹ thuật của AAB
 
 SHA-256 `4ff83eeee3d5f76cc0c22b85c2ba14e22280028455b3f769e16379cd199ba318`, 51.561.429 byte, commit `587db207`; JVM 4401 pass, lint 0 lỗi, 16 KB ok, chữ ký ok. Chi tiết: `REL-06_release-readiness-summary.md`.
+
+## 8. Cài thử AAB trên máy thật (2026-12-03, chỉ Tecno KJ7)
+
+- `bundletool build-apks --connected-device` từ đúng AAB `4ff83eee…99ba318`, ký bằng keystore trong myKeyStore, `install-apks` lên Tecno `115333744A005844` (gate OK trước khi cài; máy chưa có bản chính nên không có dữ liệu cần backup).
+- `versionCode=20261134`, `versionName=2026.11.34` đã cài.
+- Lần chạy đầu: logcat tag `Ads` có `This request is sent from a test device.`, không có `Use RequestConfiguration`, không crash. Màn Welcome ghi "RSS Cat Hub". Mở "Terms of Service and Privacy Policy" thấy văn bản mới (quảng cáo AdMob, Advertising ID, Gemini tuỳ chọn).
+- **Chưa làm:** bấm Agree, thử UMP, chạy lại 16 kịch bản Back, nâng cấp từ bản cũ (cần bản cài từ Play). Không có bản dịch nào ngoài tiếng Anh được xem trên máy.
