@@ -907,17 +907,22 @@ interface ArticleDao {
     suspend fun queryLinksWithQuery(accountId: Int, feedId: String): List<String>
 
     @Transaction
-    suspend fun insertListIfNotExist(articles: List<Article>): List<Article> {
+    suspend fun insertListIfNotExist(articles: List<Article>, cleanTrackingUrls: Boolean = true): List<Article> {
         // A feed that lists the same link twice gave two rows with different ids: only the DB was checked, never the batch itself.
         val unseen = articles.distinctBy { Triple(it.accountId, it.feedId, it.link) }.filter {
             queryArticleByLink(link = it.link, feedId = it.feedId, accountId = it.accountId) == null
         }
         // Older builds stored the link as the feed gave it, with utm_* and click ids. The incoming link is now cleaned, so a stored article with tracking
         // parameters would not match and the newest article of every feed would be inserted again after an update.
-        val storedCleaned = unseen.groupBy { it.accountId to it.feedId }.flatMap { (key, _) ->
+        val storedCleaned = if (cleanTrackingUrls) unseen.groupBy { it.accountId to it.feedId }.flatMap { (key, _) ->
             queryLinksWithQuery(key.first, key.second).map { stored -> Triple(key.first, key.second, UrlTrackingCleaner.clean(stored)) }
-        }.toSet()
-        return unseen.filter { Triple(it.accountId, it.feedId, it.link) !in storedCleaned }.also {
+        }.toSet() else emptySet()
+        val toInsert = if (cleanTrackingUrls) {
+            unseen.filter { Triple(it.accountId, it.feedId, it.link) !in storedCleaned }
+        } else {
+            unseen
+        }
+        return toInsert.also {
             insertList(it)
         }
     }

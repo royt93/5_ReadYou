@@ -61,6 +61,7 @@ class ReadingViewModelBountyTest {
         every { android.util.Log.w(any(), any<String>(), any()) } returns 0
         every { android.util.Log.i(any(), any()) } returns 0
         every { rssService.get() } returns repo
+        coEvery { summaryService.readingConsent() } returns true
         every { ttsManager.ttsState } returns MutableStateFlow(TtsState.IDLE)
         every { zenAudioManager.isPlaying } returns MutableStateFlow(false)
     }
@@ -196,4 +197,98 @@ class ReadingViewModelBountyTest {
         assertEquals(BountyAiState.Ready("context"), vm.bountyInvestigationState.value.ai)
         coVerify(exactly = 1) { summaryService.summarizeBountyContext("DeepSeek", emptyList()) }
     }
+    private suspend fun openAiInvestigation(): ReadingViewModel {
+        coEvery { repo.findArticleById("cur") } returns loaded()
+        coEvery { articleDao.queryRelatedArticleListWithFeed(any(), any(), any(), any()) } returns emptyList()
+        every { summaryService.hasCustomApiKey() } returns true
+        return createViewModel().also { vm ->
+            vm.initData("cur")
+        }
+    }
+
+    @Test
+    fun anOwnKeyDoesNotReplaceConsent() = runTest(dispatcher) {
+        coEvery { summaryService.readingConsent() } returns null
+        val vm = openAiInvestigation()
+        advanceUntilIdle()
+        vm.openBountyInvestigation("DeepSeek")
+        advanceUntilIdle()
+        vm.requestBountyAiContext()
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { summaryService.summarizeBountyContext(any(), any()) }
+        assertEquals(BountyAiState.AwaitingConsent, vm.bountyInvestigationState.value.ai)
+    }
+
+    @Test
+    fun declinedConsentNeverSendsBountyResults() = runTest(dispatcher) {
+        coEvery { summaryService.readingConsent() } returns false
+        val vm = openAiInvestigation()
+        advanceUntilIdle()
+        vm.openBountyInvestigation("DeepSeek")
+        advanceUntilIdle()
+        vm.requestBountyAiContext()
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { summaryService.summarizeBountyContext(any(), any()) }
+        assertEquals(BountyAiState.ConsentDeclined, vm.bountyInvestigationState.value.ai)
+    }
+
+    @Test
+    fun agreeingResumesOnlyTheWaitingBountyRequest() = runTest(dispatcher) {
+        var consent: Boolean? = null
+        coEvery { summaryService.readingConsent() } answers { consent }
+        coEvery { summaryService.setReadingConsent(any()) } coAnswers { consent = firstArg() }
+        coEvery { summaryService.summarizeBountyContext(any(), any()) } returns "context"
+        val vm = openAiInvestigation()
+        advanceUntilIdle()
+        vm.openBountyInvestigation("DeepSeek")
+        advanceUntilIdle()
+        vm.requestBountyAiContext()
+        advanceUntilIdle()
+        vm.onReadingConsent(true)
+        advanceUntilIdle()
+
+        assertEquals(BountyAiState.Ready("context"), vm.bountyInvestigationState.value.ai)
+        coVerify(exactly = 1) { summaryService.summarizeBountyContext("DeepSeek", emptyList()) }
+        coVerify(exactly = 0) { summaryService.extractHighlights(any(), any(), any()) }
+    }
+
+    @Test
+    fun dismissingBountyCancelsTheWaitingConsentRequest() = runTest(dispatcher) {
+        var consent: Boolean? = null
+        coEvery { summaryService.readingConsent() } answers { consent }
+        coEvery { summaryService.setReadingConsent(any()) } coAnswers { consent = firstArg() }
+        val vm = openAiInvestigation()
+        advanceUntilIdle()
+        vm.openBountyInvestigation("DeepSeek")
+        advanceUntilIdle()
+        vm.requestBountyAiContext()
+        advanceUntilIdle()
+        vm.dismissBountyInvestigation()
+        vm.onReadingConsent(true)
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { summaryService.summarizeBountyContext(any(), any()) }
+        assertFalse(vm.readingUiState.value.showBountySheet)
+        assertEquals(BountyAiState.Idle, vm.bountyInvestigationState.value.ai)
+    }
+
+    @Test
+    fun openingANewArticleCancelsAnAwaitingBountyConsent() = runTest(dispatcher) {
+        var consent: Boolean? = null
+        coEvery { summaryService.readingConsent() } answers { consent }
+        coEvery { summaryService.setReadingConsent(any()) } coAnswers { consent = firstArg() }
+        coEvery { repo.findArticleById("cur") } returns loaded()
+        coEvery { articleDao.queryRelatedArticleListWithFeed(any(), any(), any(), any()) } returns emptyList()
+        every { summaryService.hasCustomApiKey() } returns true
+        val vm=createViewModel(); vm.initData("cur"); advanceUntilIdle()
+        vm.openBountyInvestigation("DeepSeek"); advanceUntilIdle(); vm.requestBountyAiContext(); advanceUntilIdle()
+        assertEquals(BountyAiState.AwaitingConsent,vm.bountyInvestigationState.value.ai)
+        coEvery { repo.findArticleById("next") } returns loaded().copy(article=loaded().article.copy(id="next"))
+        vm.initData("next"); advanceUntilIdle(); vm.onReadingConsent(true); advanceUntilIdle()
+        coVerify(exactly=0) { summaryService.summarizeBountyContext(any(), any()) }
+        assertFalse(vm.readingUiState.value.showBountySheet)
+    }
+
 }

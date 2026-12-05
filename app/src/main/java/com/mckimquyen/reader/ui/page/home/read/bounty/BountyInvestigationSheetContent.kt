@@ -301,17 +301,24 @@ private fun AiContextSection(ai: BountyAiState, onRequestAiContext: () -> Unit) 
                 .testTag(BOUNTY_AI_BUTTON_TAG),
         ) { Text("✨ " + stringResource(R.string.bounty_ai_context_action)) }
 
+        BountyAiState.AwaitingConsent -> Unit
+        BountyAiState.ConsentDeclined -> Text(stringResource(R.string.reading_ai_declined_message))
+
         BountyAiState.Loading -> Text(
             text = stringResource(R.string.bounty_ai_context_loading),
             style = MaterialTheme.typography.bodyMedium,
         )
 
         is BountyAiState.Ready -> Column {
-            Text(
-                text = stringResource(R.string.bounty_ai_context_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-            )
+            androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.bounty_ai_context_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+                com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton()
+            }
             Text(text = ai.text, style = MaterialTheme.typography.bodyMedium)
         }
 

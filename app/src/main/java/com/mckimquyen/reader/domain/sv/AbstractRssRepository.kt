@@ -26,6 +26,7 @@ import com.mckimquyen.reader.infrastructure.pref.SyncIntervalPref
 import com.mckimquyen.reader.infrastructure.rss.RssHelper
 import com.mckimquyen.reader.infrastructure.watchdog.WatchdogManager
 import com.mckimquyen.reader.ui.ext.currentAccountId
+import com.mckimquyen.reader.ui.ext.urlTrackingCleanEnabled
 import com.mckimquyen.reader.ui.ext.spacerDollar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -102,7 +103,7 @@ abstract class AbstractRssRepository(
                         .filterNotNull()
                         .forEach {
                             val filteredArticles = smartFilterManager.applyRules(it.articles)
-                            val insertedArticles = articleDao.insertListIfNotExist(filteredArticles)
+                            val insertedArticles = articleDao.insertListIfNotExist(filteredArticles, context.urlTrackingCleanEnabled)
                             retractionRadar.recordBaselines(insertedArticles)
                             watchdogManager.checkAndNotify(insertedArticles, it.feed)
                             if (it.feed.isNotification && !shouldSilenceNotification()) {
@@ -249,7 +250,7 @@ abstract class AbstractRssRepository(
             return RssCut.onlyNotOlderThanStored(feed, latest, queryFeedArticles(feed, latestLink))
         }
         val full = queryFeedArticles(feed, null)
-        retractionRadar.processFetched(feed, full)
+        retractionRadar.processFetched(feed, full, context.urlTrackingCleanEnabled)
         return RssCut.onlyNotOlderThanStored(feed, latest, full)
     }
 
@@ -258,7 +259,7 @@ abstract class AbstractRssRepository(
     suspend fun retryFeedSync(feed: Feed): Boolean {
         val result = syncSingleFeed(feed) ?: return false
         val filtered = smartFilterManager.applyRules(result.articles)
-        retractionRadar.recordBaselines(articleDao.insertListIfNotExist(filtered))
+        retractionRadar.recordBaselines(articleDao.insertListIfNotExist(filtered, context.urlTrackingCleanEnabled))
         return true
     }
 

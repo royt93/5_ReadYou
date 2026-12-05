@@ -48,6 +48,11 @@ class BrainQuizHostTest {
         }
     }
 
+    @Test fun readyQuizHasAnAiReportAction() {
+        show(QuizUiState.Ready(quiz))
+        rule.onNodeWithTag(com.mckimquyen.reader.ui.page.home.read.REPORT_AI_TAG).assertIsDisplayed()
+    }
+
     @Test fun hidden_drawsNothing() {
         show(QuizUiState.Hidden)
 

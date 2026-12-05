@@ -66,6 +66,13 @@ class ArticleUpdateDuplicateLinkTest {
     }
 
     @Test
+    fun disablingUrlCleanDoesNotMergeTwoDistinctTrackingLinks() = runBlocking {
+        val dao = seed("https://x/post?utm_source=first")
+        val inserted = dao.insertListIfNotExist(listOf(article("second", "https://x/post?utm_source=second")), cleanTrackingUrls = false)
+        assertEquals(listOf("second"), inserted.map { it.id })
+    }
+
+    @Test
     fun theSameCleanedLinkInAnotherFeedIsStillInserted() = runBlocking {
         val dao = seed("https://x/post?utm_source=rss")
         val inserted = dao.insertListIfNotExist(listOf(article("other-feed", "https://x/post", feedId = "f2")))

@@ -240,6 +240,9 @@ private fun ReadySheet(
             HeaderRow(title = ready.episode.title, onDismiss = onDismiss)
             Spacer(modifier = Modifier.height(8.dp))
             BadgesRow(voiceMode = playerState.voiceMode, source = ready.source)
+            if (ready.source == PodcastScriptSource.GEMINI) {
+                com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton()
+            }
             Spacer(modifier = Modifier.height(12.dp))
 
             val waveformDesc = if (isPlaying) {

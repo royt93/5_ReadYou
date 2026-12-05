@@ -137,6 +137,19 @@ class RetractionRadarServiceTest {
     }
 
     @Test
+    fun processFetched_cleanedTrackingLinkKeepsAnOldRawArticlePresent() = runBlocking {
+        val old = article("tracked", "Old title", "Old body", date = 1_000L).copy(link = "https://e.com/article?utm_source=mail")
+        db.articleDao().insertOnConflictIgnore(old)
+        val feed = Feed(id = "f", name = "F", url = "https://e.com/f", groupId = "g", accountId = 1)
+        val fetched = old.copy(link = "https://e.com/article", title = "Updated title")
+
+        repeat(3) { service.processFetched(feed, listOf(fetched), cleanTrackingUrls = true) }
+
+        assertNull(db.articleRadarDao().state("tracked")?.removedAt)
+        assertEquals(0, db.articleRadarDao().state("tracked")?.missedSyncs ?: 0)
+    }
+
+    @Test
     fun recheck_reappearingItemClearsItsMisses() = runBlocking {
         val items = seed(5)
         repeat(2) { recheck(items.take(4)) }

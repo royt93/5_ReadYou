@@ -2,6 +2,7 @@ package com.mckimquyen.reader.ui.page.digest
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -28,6 +30,7 @@ import com.mckimquyen.reader.ui.component.base.BaseScaffold
 import com.mckimquyen.reader.ui.component.base.FeedbackIconButton
 import com.mckimquyen.reader.ui.component.base.settingsPageContainerColor
 import com.mckimquyen.reader.ui.page.home.read.ReadingAiConsentContent
+import com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton
 
 const val DIGEST_TITLE_TAG = "digest_title"
 const val DIGEST_DECLINED_TAG = "digest_declined"
@@ -91,7 +94,10 @@ fun DigestPage(
                         )
                     }
                 }
-                Text(state.digest.headline, style = MaterialTheme.typography.titleLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(state.digest.headline, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    ReportAiAnswerButton()
+                }
                 val content = state.content
                 LazyColumn(modifier = Modifier.weight(1f)) {
                     content.sections.forEachIndexed { sectionIndex, section ->

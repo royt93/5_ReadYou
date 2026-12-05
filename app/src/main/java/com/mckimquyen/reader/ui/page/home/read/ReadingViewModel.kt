@@ -452,6 +452,17 @@ class ReadingViewModel @Inject constructor(
         bountyAiJob?.cancel()
         _bountyInvestigationState.update { it.copy(ai = BountyAiState.Loading) }
         bountyAiJob = viewModelScope.launch {
+            when (summaryService.readingConsent()) {
+                null -> {
+                    _bountyInvestigationState.update { it.copy(ai = BountyAiState.AwaitingConsent) }
+                    return@launch
+                }
+                false -> {
+                    _bountyInvestigationState.update { it.copy(ai = BountyAiState.ConsentDeclined) }
+                    return@launch
+                }
+                true -> Unit
+            }
             val ai = try {
                 BountyAiState.Ready(summaryService.summarizeBountyContext(result.query, result.articles))
             } catch (e: CancellationException) {
@@ -640,7 +651,12 @@ class ReadingViewModel @Inject constructor(
 
     fun dismissSummary() {
         Log.d("roy93~AI", "[VM.dismissSummary]")
-        _readingUiState.update { it.copy(showSummarySheet = false) }
+        _readingUiState.update {
+            it.copy(
+                showSummarySheet = false,
+                summaryState = if (it.summaryState is SummaryState.AwaitingConsent) SummaryState.Idle else it.summaryState,
+            )
+        }
     }
 
     fun requestSummary(forceOffline: Boolean = false) {
@@ -726,7 +742,12 @@ class ReadingViewModel @Inject constructor(
 
     fun dismissMindMap() {
         Log.d("roy93~AI", "[VM.dismissMindMap]")
-        _readingUiState.update { it.copy(showMindMapSheet = false) }
+        _readingUiState.update {
+            it.copy(
+                showMindMapSheet = false,
+                mindMapState = if (it.mindMapState is MindMapState.AwaitingConsent) MindMapState.Idle else it.mindMapState,
+            )
+        }
     }
 
     fun requestMindMap(forceOffline: Boolean = false) {
@@ -847,6 +868,10 @@ class ReadingViewModel @Inject constructor(
         viewModelScope.launch {
             summaryService.setReadingConsent(agreed)
             val now = _readingUiState.value
+            if (now.showBountySheet && _bountyInvestigationState.value.ai is BountyAiState.AwaitingConsent) {
+                if (agreed) requestBountyAiContext()
+                else _bountyInvestigationState.update { it.copy(ai = BountyAiState.ConsentDeclined) }
+            }
             if (now.summaryState is SummaryState.AwaitingConsent) requestSummary()
             if (now.mindMapState is MindMapState.AwaitingConsent) requestMindMap()
             if (now.deepReadState is DeepReadState.AwaitingConsent) {
@@ -872,7 +897,12 @@ class ReadingViewModel @Inject constructor(
 
     fun dismissDeepRead() {
         Log.d("roy93~AI", "[VM.dismissDeepRead]")
-        _readingUiState.update { it.copy(showDeepReadSheet = false) }
+        _readingUiState.update {
+            it.copy(
+                showDeepReadSheet = false,
+                deepReadState = if (it.deepReadState is DeepReadState.AwaitingConsent) DeepReadState.Idle else it.deepReadState,
+            )
+        }
     }
 
     fun clearDeepReadChat() {

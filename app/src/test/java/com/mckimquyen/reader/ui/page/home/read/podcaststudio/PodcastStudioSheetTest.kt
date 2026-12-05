@@ -150,6 +150,16 @@ class PodcastStudioSheetTest {
         compose.onNodeWithText(str(R.string.podcast_studio_badge_source_gemini)).assertIsDisplayed()
     }
 
+    @Test fun aiScriptHasAReportButton() {
+        show(ready(source = PodcastScriptSource.GEMINI))
+        compose.onNodeWithTag(com.mckimquyen.reader.ui.page.home.read.REPORT_AI_TAG).assertIsDisplayed()
+    }
+
+    @Test fun offlineScriptHasNoReportButton() {
+        show(ready(source = PodcastScriptSource.HEURISTIC))
+        compose.onNodeWithTag(com.mckimquyen.reader.ui.page.home.read.REPORT_AI_TAG).assertDoesNotExist()
+    }
+
     @Test fun scriptBadgeSaysOfflineWhenNoAiWasUsed() {
         show(ready(source = PodcastScriptSource.HEURISTIC))
         compose.onNodeWithText(str(R.string.podcast_studio_badge_source_heuristic)).assertIsDisplayed()

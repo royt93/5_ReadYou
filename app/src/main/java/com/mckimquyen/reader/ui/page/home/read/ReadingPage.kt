@@ -430,6 +430,11 @@ fun ReadingPage(
                     },
                     onClose = { readingViewModel.dismissDossier() },
                 )
+            } else if (readingUiState.showBountySheet && bountyState.ai is com.mckimquyen.reader.ui.page.home.read.bounty.BountyAiState.AwaitingConsent) {
+                ReadingAiConsentContent(
+                    onAgree = { readingViewModel.onReadingConsent(true) },
+                    onLater = { readingViewModel.dismissBountyInvestigation() },
+                )
             } else if (readingUiState.showBountySheet) {
                 BountyInvestigationSheetContent(
                     state = bountyState,

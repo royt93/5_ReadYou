@@ -29,7 +29,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -64,7 +63,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mckimquyen.reader.R
-import com.mckimquyen.reader.ui.ext.reportAiAnswer
 import com.mckimquyen.reader.domain.model.article.DeepReadMessage
 import com.mckimquyen.reader.domain.model.article.DeepReadSender
 import com.mckimquyen.reader.domain.model.article.DeepReadSession
@@ -438,18 +436,7 @@ private fun AssistantMessageBubble(
                     Spacer(Modifier.width(4.dp))
 
                     if (!message.isOfflineFallback && message.content.isNotBlank()) {
-                        val reportContext = androidx.compose.ui.platform.LocalContext.current
-                        IconButton(
-                            onClick = { reportContext.reportAiAnswer() },
-                            modifier = Modifier.size(24.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Flag,
-                                contentDescription = stringResource(R.string.report_ai_answer),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp),
-                            )
-                        }
+                        ReportAiAnswerButton()
                     }
 
                     IconButton(

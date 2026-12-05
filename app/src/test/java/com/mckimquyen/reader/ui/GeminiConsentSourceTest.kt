@@ -51,6 +51,15 @@ class GeminiConsentSourceTest {
         }
     }
 
+    @Test fun aPersonalKeyDoesNotBypassBountyConsent() {
+        val body = text("ui/page/home/read/ReadingViewModel.kt")
+            .substringAfter("fun requestBountyAiContext()")
+            .substringBefore("private fun analyzeEchoSignals")
+        assertTrue("Bounty must read shared consent before sending local results", "readingConsent()" in body)
+        assertTrue("Bounty needs an unanswered and declined state", "BountyAiState.AwaitingConsent" in body && "BountyAiState.ConsentDeclined" in body)
+        assertTrue("consent check must precede the cloud call", body.indexOf("readingConsent()") < body.indexOf("summarizeBountyContext("))
+    }
+
     @Test fun theDigestAsksBeforeItWrites() {
         val body = text("ui/page/digest/DigestViewModel.kt").substringAfter("fun generate()").substringBefore("fun onConsent")
         assertTrue("generate() must read the consent first", "aiReadingGeminiConsent" in body && "AwaitingConsent" in body)
@@ -59,9 +68,19 @@ class GeminiConsentSourceTest {
     @Test fun theConsentQuestionAndTheReportButtonAreWiredIntoTheSheets() {
         assertTrue(ReadingAiConsentUsed(text("ui/page/home/read/ReadingPage.kt")))
         assertTrue(ReadingAiConsentUsed(text("ui/page/digest/DigestPage.kt")))
-        listOf("ui/page/home/read/SummarySheet.kt", "ui/page/home/read/MindMapSheet.kt", "ui/page/home/read/DeepReadChatSheet.kt").forEach {
+        listOf(
+            "ui/page/home/read/SummarySheet.kt", "ui/page/home/read/MindMapSheet.kt", "ui/page/home/read/DeepReadChatSheet.kt",
+            "ui/page/digest/DigestPage.kt", "ui/page/home/read/deepdive/DeepDiveSheet.kt",
+            "ui/page/home/read/bounty/BountyInvestigationSheetContent.kt", "ui/component/rpg/BrainQuizHost.kt",
+            "ui/page/home/read/podcaststudio/PodcastStudioSheet.kt",
+        ).forEach {
             assertTrue("$it must offer the AI report button", "reportAiAnswer" in text(it) || "ReportAiAnswerButton" in text(it))
         }
+    }
+
+    @Test fun theConsentQuestionCanScrollAtLargeFontSizes() {
+        val source = text("ui/page/home/read/ReadingAiConsent.kt")
+        assertTrue("consent actions must stay reachable", "verticalScroll(rememberScrollState())" in source)
     }
 
     @Test fun theReportIsAMailThatNeverAttachesTheArticle() {

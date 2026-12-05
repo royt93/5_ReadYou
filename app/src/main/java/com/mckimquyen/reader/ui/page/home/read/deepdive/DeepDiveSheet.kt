@@ -100,6 +100,9 @@ fun DeepDiveSheetContent(
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
             )
+            if (state is DeepDiveUiState.Ready) {
+                com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton()
+            }
             TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET)) {
                 Text(stringResource(R.string.deep_dive_close))
             }

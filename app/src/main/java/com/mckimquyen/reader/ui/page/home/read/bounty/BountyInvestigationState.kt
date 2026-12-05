@@ -7,6 +7,8 @@ enum class BountyInvestigationPhase { SCANNING, RESULTS, ERROR }
 /** Trạng thái phần AI tuỳ chọn (chỉ dùng key Gemini riêng của người dùng). */
 sealed interface BountyAiState {
     data object Idle : BountyAiState
+    data object AwaitingConsent : BountyAiState
+    data object ConsentDeclined : BountyAiState
     data object Loading : BountyAiState
     data class Ready(val text: String) : BountyAiState
     data class Failed(val reason: BountyAiFailure) : BountyAiState

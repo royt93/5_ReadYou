@@ -213,4 +213,42 @@ class ReadingViewModelGeminiConsentTest {
         assertFalse(vm.readingUiState.value.showSummarySheet)
         assertTrue(vm.readingUiState.value.summaryState is SummaryState.Idle)
     }
+    @Test
+    fun dismissingSummaryWhileWaitingDoesNotResumeItWhenMindMapIsAllowed() = runTest(testDispatcher) {
+        var consent: Boolean? = null
+        coEvery { summaryService.readingConsent() } answers { consent }
+        coEvery { summaryService.setReadingConsent(any()) } coAnswers { consent = firstArg() }
+        val vm = openedViewModel()
+        vm.openSummary()
+        advanceUntilIdle()
+        assertTrue(vm.readingUiState.value.summaryState is SummaryState.AwaitingConsent)
+
+        vm.dismissSummary()
+        vm.openMindMap()
+        advanceUntilIdle()
+        vm.onReadingConsent(true)
+        advanceUntilIdle()
+
+        assertTrue(vm.readingUiState.value.summaryState is SummaryState.Idle)
+        assertFalse(vm.readingUiState.value.showSummarySheet)
+        coVerify(exactly = 0) { summaryService.extractHighlights(any(), any(), any()) }
+        coVerify(exactly = 1) { summaryService.generateMindMap(any(), any(), any()) }
+    }
+
+    @Test
+    fun dismissingMindMapAndChatClearsTheirPendingConsent() = runTest(testDispatcher) {
+        coEvery { summaryService.readingConsent() } returns null
+        val vm = openedViewModel()
+        vm.openMindMap()
+        advanceUntilIdle()
+        vm.dismissMindMap()
+        assertTrue(vm.readingUiState.value.mindMapState is MindMapState.Idle)
+
+        vm.openDeepRead()
+        advanceUntilIdle()
+        vm.dismissDeepRead()
+        assertTrue(vm.readingUiState.value.deepReadState is DeepReadState.Idle)
+        assertFalse(vm.readingUiState.value.showDeepReadSheet)
+    }
+
 }

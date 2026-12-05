@@ -7,6 +7,7 @@ import com.mckimquyen.reader.domain.model.feed.Feed
 import com.mckimquyen.reader.domain.radar.RemovalTracker
 import com.mckimquyen.reader.domain.radar.StoredArticleState
 import com.mckimquyen.reader.domain.repository.ArticleRadarDao
+import com.mckimquyen.reader.domain.security.UrlTrackingCleaner
 import com.mckimquyen.reader.ui.ext.retractionRadarEnabled
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -30,10 +31,12 @@ open class RetractionRadarService @Inject constructor(
      * Local RSS: [fetched] is the full current feed. Compares already-stored articles to their last snapshot and
      * advances removal counters. An empty list (failed or empty fetch) never counts as a miss.
      */
-    open suspend fun processFetched(feed: Feed, fetched: List<Article>) = safely("processFetched") {
+    open suspend fun processFetched(feed: Feed, fetched: List<Article>, cleanTrackingUrls: Boolean = true) = safely("processFetched") {
         if (!isEnabled()) return@safely
-        val stored = fetched.mapNotNull { article ->
-            dao.articleIdByLink(article.link, feed.id, feed.accountId)?.let { it to article }
+        val normalizeLink: (String) -> String = if (cleanTrackingUrls) UrlTrackingCleaner::clean else { link -> link }
+        val normalized = fetched.map { article -> article to normalizeLink(article.link) }
+        val stored = normalized.mapNotNull { (article, normalizedLink) ->
+            dao.articleIdByLink(normalizedLink, feed.id, feed.accountId)?.let { it to article }
         }
         stored.forEach { (id, article) -> history.record(id, article.title, article.body()) }
 
@@ -41,9 +44,9 @@ open class RetractionRadarService @Inject constructor(
         val tracked = if (oldest == null) emptyList() else dao.tracked(feed.id, feed.accountId, oldest)
         val updates = RemovalTracker.evaluate(
             fetchValid = fetched.isNotEmpty(),
-            presentLinks = fetched.mapTo(HashSet()) { it.link },
+            presentLinks = normalized.mapTo(HashSet()) { it.second },
             oldestFeedDate = oldest,
-            stored = tracked.map { StoredArticleState(it.id, it.link, it.date, it.missedSyncs, it.removedAt != null) },
+            stored = tracked.map { StoredArticleState(it.id, normalizeLink(it.link), it.date, it.missedSyncs, it.removedAt != null) },
         )
         history.applyRemoval(updates)
     }

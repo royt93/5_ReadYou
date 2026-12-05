@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.Button
@@ -37,6 +39,7 @@ fun ReadingAiConsentContent(onAgree: () -> Unit, onLater: () -> Unit, modifier: 
         modifier = modifier
             .fillMaxWidth()
             .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 8.dp)
             .testTag(READING_AI_CONSENT_TAG),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -58,9 +61,9 @@ const val REPORT_AI_TAG = "report_ai_answer"
 
 /** Opens a pre-filled mail so a reader can report a wrong or harmful AI answer. Shown only on answers that came from Gemini, not on the offline versions. */
 @Composable
-fun ReportAiAnswerButton(modifier: Modifier = Modifier, buttonSize: androidx.compose.ui.unit.Dp = 36.dp) {
+fun ReportAiAnswerButton(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    IconButton(onClick = { context.reportAiAnswer() }, modifier = modifier.size(buttonSize).testTag(REPORT_AI_TAG)) {
+    IconButton(onClick = { context.reportAiAnswer() }, modifier = modifier.size(MIN_TOUCH_TARGET).testTag(REPORT_AI_TAG)) {
         Icon(
             imageVector = Icons.Outlined.Flag,
             contentDescription = stringResource(R.string.report_ai_answer),
