@@ -207,3 +207,16 @@ Thay cho `20261137`; chứa các sửa: nút báo cáo AI trên Oracle và Commu
 - `tools/device/back_scenarios.py`: **19/19 đạt** khi ngôn ngữ app là `en-US` (đặt tạm bằng `cmd locale set-app-locales`, đã trả về mặc định).
 - Lần chạy đầu 4/19 là **lỗi của script, không phải của app**: Pixel để tiếng Việt, script nhận màn hình bằng nhãn tiếng Anh ("Privacy & Security", "Accounts"). Một lần bấm tay đóng ad của tôi cũng xen vào lúc đó. Bài học: chạy script này chỉ khi ngôn ngữ app là tiếng Anh.
 - Chưa xem trên máy: hộp consent Gemini, nút báo cáo AI (cần khoá Gemini và có bài); đã có test JVM và compose.
+
+## AAB 20261139 (2026-12-05)
+
+Thay cho `20261138`; thêm hộp chọn lý do (sai/gây hiểu lầm, xúc phạm/có hại, khác) trong app trước khi mở thư nháp, 5 chuỗi mới ở 38 locale (36 dịch máy, đợt 17). Báo cáo vẫn gửi bằng email, không có backend. Commit `54f3d505`.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.647.403 byte, SHA-256 `04483841917886deb96abde3a458d34f2010debc5f7c2584794e2e957cc981e9`. `bundleProdRelease`, không `-PallowTestAdIds`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest: `versionCode=20261139`, `versionName=2026.11.39`, không `debuggable`/`testOnly`, 17 quyền, 3 service `mediaPlayback`.
+- Dex: chỉ 4 ID AdMob `ca-app-pub-3004713799155145/…` và App ID mẫu `…0000~0000`; không có `TrustAll`; ELF 16KB căn `0x4000` ở 4 thư viện native.
+- JVM đầy đủ: 4455 test, 0 fail, 0 skipped; lint `devDebug` 0 errors, 2367 warnings.
+- Cài đè lên Pixel `2B051FDH3006MU` bằng `bundletool` từ đúng AAB này: `versionCode=20261139`, dữ liệu (feed BBC, 30 bài) giữ nguyên, mở ra Feeds, logcat `This request is sent from a test device`, không `FATAL`, không ID quảng cáo thật.
+- Chưa xem hộp chọn lý do trên máy (nút cờ chỉ hiện khi có kết quả Gemini, cần khoá). Chứng minh bằng `ReportAiDialogTest` 3/3, mutation (nút cờ gửi thẳng) làm 2/3 đỏ.
+- **Audit độc lập 20261138 (SUBMIT) chưa chạy lại cho 20261139.** Diff 20261138→20261139 chỉ có hộp báo cáo, chuỗi và bump version.
