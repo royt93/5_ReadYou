@@ -244,38 +244,40 @@
     <string name="go_to">Du-te la</string>
     <string name="tos_content">
 &lt;h5&gt;Politica de confidențialitate&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Îți respect confidențialitatea. RSS Cat Hub nu are server al dezvoltatorului și nu are cont, iar dezvoltatorul nu colectează datele tale de citire.&lt;/p&gt;
+&lt;p&gt;Îți respect confidențialitatea. RSS Cat Hub nu are server al dezvoltatorului și nu are cont. Dezvoltatorul nu primește datele tale de citire: ce trimite aplicația merge către serviciile enumerate mai jos, niciodată către dezvoltator.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Ce rămâne pe dispozitivul tău&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Sursele, articolele, setările și istoricul de citire sunt stocate în baza de date a aplicației de pe dispozitivul tău. O parolă WebDAV pe care o introduci este stocată doar pe dispozitiv.&lt;/p&gt;
+&lt;p&gt;Sursele, articolele, setările și istoricul de citire sunt stocate în baza de date a aplicației de pe dispozitivul tău. Parolele pentru serverele tale (WebDAV, Fever, FreshRSS) sunt stocate pe dispozitiv și trimise doar către serverul pe care l-ai introdus.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Ce poate părăsi dispozitivul tău&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Reclame: aplicația afișează reclame furnizate de Google AdMob. Cu acordul tău (acolo unde legea îl cere), Google și partenerii săi pot folosi Advertising ID și datele dispozitivului tău pentru a afișa și a măsura reclamele. Îți poți schimba alegerea din Setări &gt; Confidențialitate &amp; securitate &gt; Opțiuni pentru reclame, acolo unde este oferită.&lt;/p&gt;
-&lt;p&gt;- Google Gemini (opțional, dezactivat până când accepți): dacă folosești o funcție AI, textul de care are nevoie este trimis către Google Gemini. Un chestionar trimite doar titlul și o scurtă previzualizare; unele rapoarte trimit până la 6.000 de caractere din articol. Ești întrebat înainte de prima utilizare.&lt;/p&gt;
-&lt;p&gt;- Servere pe care le alegi: sursele tale de fluxuri, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relee Nostr și furnizori DNS-over-HTTPS primesc cererile necesare pentru a face ceea ce ai cerut.&lt;/p&gt;
-&lt;p&gt;- Backup Android: Android poate face backup datelor aplicației, care pot include propria ta cheie Gemini, în contul tău Google.&lt;/p&gt;
+&lt;p&gt;- Reclame: aplicația afișează reclame furnizate de Google AdMob. Google primește adresa ta IP și interacțiunile cu reclamele. Cu acordul tău (acolo unde legea îl cere), Google și partenerii săi pot folosi, de asemenea, Advertising ID și datele dispozitivului tău pentru a afișa și a măsura reclamele. Îți poți schimba alegerea din Setări &gt; Confidențialitate &amp; securitate &gt; Opțiuni pentru reclame, acolo unde este oferită, și poți reseta Advertising ID din setările Android.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (funcții AI, dezactivate până când accepți): prima dată când deschizi un rezumat AI, o hartă mentală, o conversație Deep Read sau un rezumat zilnic, aplicația te întreabă. Dacă accepți, textul articolului este trimis către Google Gemini: până la 12.000 de caractere per articol și, pentru rezumatul zilnic, până la 20 de articole de câte 2.000 de caractere. În Deep Read, întrebările tale și conversația de până atunci sunt trimise și ele. Chestionarele, scripturile de podcast, afirmațiile Oracle și scripturile pentru drum trimit doar titluri și previzualizări scurte de până la 500 de caractere fiecare, iar scripturile Oracle și cele pentru drum pot rula în fundal după ce accepți. Rapoartele Deep Dive trimit titlul și până la 6.000 de caractere. Fiecare dintre acestea își pune propria întrebare. Răspunsurile AI sunt generate de Google și pot fi greșite: folosește steagul de pe un răspuns pentru a-l raporta. Dacă îți setezi propria cheie Gemini, cererile o folosesc mai întâi pe aceasta și revin la cheia partajată a aplicației când a ta este limitată. Google poate păstra acest text conform termenilor săi Gemini. Dacă refuzi, rezumatele și hărțile mentale sunt create pe telefonul tău.&lt;/p&gt;
+&lt;p&gt;- Servere pe care le alegi: sursele tale de fluxuri, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relee Nostr și furnizori DNS-over-HTTPS primesc cererile necesare pentru a face ceea ce ai cerut. Pictograma site-ului fiecărui flux nou este încărcată de la un serviciu Google, care vede numele de domeniu al fluxului. Unele fluxuri și servere folosesc http simplu, care nu este criptat.&lt;/p&gt;
+&lt;p&gt;- Traducere pe dispozitiv: prima dată când traduci un articol, Google ML Kit descarcă un model de limbă de aproximativ 30 MB. ML Kit poate trimite către Google informații despre dispozitiv și statistici de utilizare.&lt;/p&gt;
+&lt;p&gt;- Backup Android: Android poate face backup datelor aplicației în contul tău Google. Aceasta include fluxurile, articolele și istoricul tău de citire, datele de autentificare ale conturilor FreshRSS sau Fever și propria ta cheie Gemini.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Permisiuni&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;RSS Cat Hub folosește aceste permisiuni pentru a furniza serviciul:&lt;/p&gt;
 &lt;p&gt;- Internet și starea rețelei (pentru a încărca conținutul pe care îl alegi)&lt;/p&gt;
 &lt;p&gt;- Notificări (alerte opționale pentru cuvinte-cheie și comenzi media)&lt;/p&gt;
-&lt;p&gt;- Serviciu în prim-plan pentru redarea media (citire cu voce tare și podcasturi)&lt;/p&gt;
-&lt;p&gt;- Conectare Bluetooth (opțional, dezactivat implicit, pentru a relua sunetul când se conectează căștile)&lt;/p&gt;
-&lt;p&gt;- Rețea locală și starea Wi-Fi (sincronizare opțională între dispozitive din aceeași rețea)&lt;/p&gt;
+&lt;p&gt;- Serviciu în prim-plan pentru redarea media (citire cu voce tare și podcasturi, pornite de tine)&lt;/p&gt;
+&lt;p&gt;- Conectare Bluetooth (opțional, dezactivat implicit, pentru a reda rezumatul de azi pentru drum când se conectează căștile)&lt;/p&gt;
+&lt;p&gt;- Rețea locală (sincronizare opțională între dispozitive și Second Screen în aceeași rețea)&lt;/p&gt;
 &lt;p&gt;- Advertising ID (reclame, doar după acord, acolo unde este necesar)&lt;/p&gt;
 &lt;p&gt;- Wake lock (menține redarea audio și sincronizarea în funcțiune)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Starea Wi-Fi este adăugată de o bibliotecă de reclame și nu este folosită de aplicația însăși&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Servicii ale terților&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Această politică nu se aplică serviciilor terților pe care le folosești împreună cu RSS Cat Hub. Poți consulta politicile de confidențialitate ale serviciilor terților pe care le folosești pe site-urile acestora.&lt;/p&gt;
+&lt;p&gt;Această politică nu se aplică serviciilor terților pe care le folosești împreună cu RSS Cat Hub. Google AdMob, Google Gemini și Google ML Kit au propriile politici de confidențialitate. Partenerii de reclame sunt enumerați în formularul de consimțământ AdMob.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Mai multe informații&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Pentru detalii, consultă linkul către politica de confidențialitate din pagina aplicației de pe Google Play.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;Datele tale rămân pe dispozitivul tău, iar dezinstalarea aplicației le șterge; backup-urile păstrate în contul tău Google sunt gestionate de Google. Dezvoltatorul nu deține nicio copie a datelor tale, deci nu există nimic de exportat sau de șters pe un server. Aplicația nu se adresează copiilor. Pentru a pune o întrebare sau a raporta o problemă, scrie la roy.mobile.dev@gmail.com. Politica de confidențialitate completă este legată în pagina aplicației de pe Google Play.&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Declinări de responsabilitate&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;RSS Cat Hub este doar un instrument de colectare a conținutului. Utilizarea RSS Cat Hub este supusă legilor și reglementărilor din țara și regiunea ta, iar orice răspundere care decurge din acțiunile tale va fi suportată personal de tine.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Licență open source&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub este un proiect open source sub GNU GPL 3.0 Open Source License[1], care îți permite să folosești, să consulți și să modifici gratuit codul sursă al RSS Cat Hub, dar nu permite ca codul modificat și derivat să fie distribuit și vândut ca software comercial cu sursă închisă. Pentru detalii, consultă integral GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub este un proiect open source bazat pe Read You sub GNU GPL 3.0 Open Source License[1], care îți permite să folosești, să consulți și să modifici gratuit codul sursă al RSS Cat Hub, dar nu permite ca codul modificat și derivat să fie distribuit și vândut ca software comercial cu sursă închisă. Pentru detalii, consultă GNU GPL 3.0 Open Source License[2] completă.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Anexă&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1333,4 +1335,13 @@
     <string name="commute_fb_outro_sam">Să ai o zi minunată și productivă! Ne vedem la următorul drum.</string>
     <string name="commute_empty_alex">Bună dimineața! Căsuța ta este goală în acest moment.</string>
     <string name="commute_empty_sam">Adaugă câteva dintre sursele tale RSS preferate ca să asculți buletinul de mâine!</string>
+    <string name="reading_ai_title">Rezumat AI, hartă mentală, Deep Read și rezumat zilnic</string>
+    <string name="reading_ai_consent_title">Folosești Google Gemini pentru asta?</string>
+    <string name="reading_ai_consent_message">Pentru a scrie un rezumat AI, o hartă mentală, un răspuns Deep Read sau un rezumat zilnic, textul articolului este trimis către Google Gemini: până la 12.000 de caractere per articol și, pentru rezumatul zilnic, până la 20 de articole de câte 2.000 de caractere. În Deep Read, întrebările tale și conversația de până atunci sunt trimise și ele. Istoricul tău de citire și numele fluxurilor nu sunt trimise. Dacă refuzi, rezumatul și harta mentală folosesc versiunea offline de pe acest telefon, iar Deep Read și rezumatul zilnic rămân dezactivate. Poți schimba acest lucru în Setări, Confidențialitate.</string>
+    <string name="reading_ai_consent_agree">Accept</string>
+    <string name="reading_ai_consent_later">Nu acum</string>
+    <string name="reading_ai_declined_message">AI este dezactivat pentru citire. Activează-l în Setări, Confidențialitate, pentru a scrie un rezumat zilnic.</string>
+    <string name="report_ai_answer">Raportează acest răspuns AI</string>
+    <string name="report_ai_subject">Raportare răspuns AI în RSS Cat Hub</string>
+    <string name="report_ai_body">Descrie ce a fost greșit în răspunsul AI. Nu include informații private.</string>
 </resources>

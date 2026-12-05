@@ -181,38 +181,40 @@
     <string name="terms_of_service">İstifadə Şərtləri</string>
     <string name="tos_content">
 &lt;h5&gt;Məxfilik Siyasəti&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Məxfiliyinizi ciddi qəbul edirəm. RSS Cat Hub-ın tərtibatçı serveri və hesabı yoxdur, tərtibatçı isə oxu məlumatlarınızı toplamır.&lt;/p&gt;
+&lt;p&gt;Məxfiliyinizi ciddi qəbul edirəm. RSS Cat Hub-ın nə developer serveri, nə də hesabı var. Developer oxu məlumatlarınızı almır: tətbiqin göndərdiyi məlumat aşağıda sadalanan xidmətlərə gedir, heç vaxt developerə getmir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Cihazınızda qalanlar&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Mənbələriniz, məqalələriniz, parametrləriniz və oxu tarixçəniz cihazınızdakı tətbiq verilənlər bazasında saxlanılır. Daxil etdiyiniz WebDAV parolu yalnız cihazda saxlanılır.&lt;/p&gt;
+&lt;p&gt;Mənbələriniz, məqalələriniz, parametrləriniz və oxu tarixçəniz cihazınızdakı tətbiq verilənlər bazasında saxlanılır. Öz serverləriniz (WebDAV, Fever, FreshRSS) üçün parolar cihazda saxlanılır və yalnız daxil etdiyiniz serverə göndərilir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Cihazınızdan çıxa biləcəklər&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Reklamlar: tətbiq Google AdMob tərəfindən təqdim edilən reklamlar göstərir. Razılığınızla (qanunun tələb etdiyi yerlərdə) Google və tərəfdaşları reklamları göstərmək və ölçmək üçün Advertising ID və cihaz məlumatlarınızdan istifadə edə bilər. Seçiminizi Parametrlər &gt; Məxfilik &amp; Təhlükəsizlik &gt; Reklam seçimləri bölməsində dəyişə bilərsiniz (təklif olunduğu yerlərdə).&lt;/p&gt;
-&lt;p&gt;- Google Gemini (könüllü, razılaşana qədər söndürülü): süni intellekt funksiyasından istifadə etsəniz, onun ehtiyac duyduğu mətn Google Gemini-yə göndərilir. Viktorina yalnız başlığı və qısa önizləməni göndərir; bəzi hesabatlar məqalənin 6 000 simvoluna qədərini göndərir. İlk istifadədən əvvəl sizdən soruşulur.&lt;/p&gt;
-&lt;p&gt;- Seçdiyiniz serverlər: xəbər lent mənbələriniz, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr relay-ləri və DNS-over-HTTPS provayderləri istədiyiniz işi görmək üçün lazım olan sorğuları alır.&lt;/p&gt;
-&lt;p&gt;- Android ehtiyat nüsxəsi: Android tətbiq məlumatlarının, o cümlədən öz Gemini açarınızın ehtiyat nüsxəsini Google hesabınıza saxlaya bilər.&lt;/p&gt;
+&lt;p&gt;- Reklamlar: tətbiq Google AdMob tərəfindən təqdim olunan reklamlar göstərir. Google IP ünvanınızı və reklamlarla qarşılıqlı əlaqənizi alır. Razılığınızla (qanunun tələb etdiyi yerlərdə) Google və tərəfdaşları reklamları göstərmək və ölçmək üçün Advertising ID və cihaz məlumatlarınızdan da istifadə edə bilər. Seçiminizi, təklif olunduğu yerdə, Parametrlər &gt; Məxfilik &amp; Təhlükəsizlik &gt; Reklam seçimləri bölməsində dəyişə, Advertising ID-ni isə Android parametrlərində sıfırlaya bilərsiniz.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (AI funksiyaları, siz razılaşana qədər söndürülüb): AI xülasəsini, zehin xəritəsini, Deep Read söhbətini və ya gündəlik icmalı ilk dəfə açanda tətbiq sizdən soruşur. Razılaşsanız, məqalənin mətni Google Gemini-yə göndərilir: hər məqalə üçün 12,000 simvola qədər, gündəlik icmal üçün isə hər biri 2,000 simvol olan 20 məqaləyə qədər. Deep Read-də suallarınız və indiyədək olan söhbət də göndərilir. Viktorinalar, podkast ssenariləri, Oracle iddiaları və yol ssenariləri yalnız başlıqları və hər biri 500 simvola qədər qısa önizləmələri göndərir; Oracle və yol ssenariləri razılaşdıqdan sonra arxa planda işləyə bilər. Deep Dive hesabatları başlığı və 6,000 simvola qədər mətni göndərir. Bunların hər biri öz sualını verir. AI cavabları Google tərəfindən yaradılır və səhv ola bilər: cavabdakı bayraqdan istifadə edib şikayət edin. Öz Gemini açarınızı təyin etsəniz, sorğular əvvəlcə ondan istifadə edir, sizin açarınız məhdudlaşdıqda isə tətbiqin ümumi açarına keçir. Google bu mətni Gemini şərtlərinə uyğun saxlaya bilər. Razılaşmasanız, xülasələr və zehin xəritələri telefonunuzda hazırlanır.&lt;/p&gt;
+&lt;p&gt;- Seçdiyiniz serverlər: xəbər mənbələriniz, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr relay-ləri və DNS-over-HTTPS provayderləri istədiyinizi yerinə yetirmək üçün lazım olan sorğuları alır. Hər yeni lentin sayt ikonu Google xidmətindən yüklənir və bu xidmət lentin domen adını görür. Bəzi lentlər və serverlər şifrələnməyən adi http-dən istifadə edir.&lt;/p&gt;
+&lt;p&gt;- Cihazda tərcümə: məqaləni ilk dəfə tərcümə etdikdə Google ML Kit təxminən 30 MB ölçülü dil modeli yükləyir. ML Kit cihaz məlumatlarını və istifadə statistikasını Google-a göndərə bilər.&lt;/p&gt;
+&lt;p&gt;- Android ehtiyat nüsxəsi: Android tətbiq məlumatlarını Google hesabınıza ehtiyat nüsxə kimi saxlaya bilər. Buraya lentləriniz, məqalələriniz və oxu tarixçəniz, FreshRSS və ya Fever hesablarının giriş məlumatları və öz Gemini açarınız daxildir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;İcazələr&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;RSS Cat Hub xidməti göstərmək üçün bu icazələrdən istifadə edir:&lt;/p&gt;
 &lt;p&gt;- İnternet və şəbəkə vəziyyəti (seçdiyiniz məzmunu yükləmək üçün)&lt;/p&gt;
 &lt;p&gt;- Bildirişlər (könüllü açar söz xəbərdarlıqları və media idarəetməsi)&lt;/p&gt;
-&lt;p&gt;- Media oxutma üçün ön plan xidməti (səsli oxuma və podkastlar)&lt;/p&gt;
-&lt;p&gt;- Bluetooth bağlantısı (könüllü, standart olaraq söndürülü, qulaqlıq qoşulanda səsi davam etdirmək üçün)&lt;/p&gt;
-&lt;p&gt;- Yerli şəbəkə və Wi-Fi vəziyyəti (eyni şəbəkədə cihazlar arası könüllü sinxronlaşdırma)&lt;/p&gt;
-&lt;p&gt;- Advertising ID (reklamlar üçün, yalnız tələb olunan yerlərdə razılıqdan sonra)&lt;/p&gt;
-&lt;p&gt;- Oyaq saxlama kilidi (səs oxutmanın və sinxronlaşdırmanın davam etməsini təmin edir)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Media oxutma üçün ön plan xidməti (səsləndirmə və podkastlar, sizin tərəfinizdən başladılır)&lt;/p&gt;
+&lt;p&gt;- Bluetooth bağlantısı (könüllü, defolt olaraq söndürülüb, qulaqlıq qoşulanda bugünkü yol brifinqini oxutmaq üçün)&lt;/p&gt;
+&lt;p&gt;- Yerli şəbəkə (könüllü, eyni şəbəkədə cihazlararası sinxronlaşdırma və Second Screen)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (reklamlar, tələb olunan yerlərdə yalnız razılıqdan sonra)&lt;/p&gt;
+&lt;p&gt;- Oyatma kilidi (səs oxutmanı və sinxronlaşdırmanı davam etdirir)&lt;/p&gt;
+&lt;p&gt;- Wi-Fi vəziyyəti reklam kitabxanası tərəfindən əlavə edilir və tətbiqin özü tərəfindən istifadə olunmur&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Üçüncü tərəf xidmətləri&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Bu siyasət RSS Cat Hub ilə birlikdə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil olunmur. İstifadə etdiyiniz üçüncü tərəf xidmətlərinin məxfilik siyasətlərini onların saytlarında nəzərdən keçirə bilərsiniz.&lt;/p&gt;
+&lt;p&gt;Bu siyasət RSS Cat Hub ilə birgə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil olunmur. Google AdMob, Google Gemini və Google ML Kit-in öz məxfilik siyasətləri var. Reklam tərəfdaşları AdMob razılıq formasında göstərilir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Əlavə məlumat&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Ətraflı məlumat üçün tətbiqin Google Play səhifəsindəki məxfilik siyasəti keçidinə baxın.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;Məlumatlarınız cihazınızda qalır və tətbiqi sildikdə silinir; Google hesabınızda saxlanılan ehtiyat nüsxələri isə Google idarə edir. Developer məlumatlarınızın heç bir nüsxəsini saxlamır, buna görə serverdə ixrac ediləcək və ya silinəcək heç nə yoxdur. Tətbiq uşaqlara yönəlmir. Sual vermək və ya problem bildirmək üçün roy.mobile.dev@gmail.com ünvanına yazın. Tam məxfilik siyasətinin keçidi tətbiqin Google Play səhifəsindədir.&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Məsuliyyətdən imtina&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub yalnız məzmun toplama alətidir. RSS Cat Hub-dan istifadəniz ölkənizin və regionunuzun qanun və qaydalarına tabedir, hərəkətlərinizdən yaranan hər hansı məsuliyyəti şəxsən siz daşıyacaqsınız.&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub yalnız məzmun toplama alətidir. RSS Cat Hub-dan istifadəniz ölkənizin və regionunuzun qanunlarına və qaydalarına tabedir və hərəkətlərinizdən yaranan hər hansı məsuliyyəti şəxsən siz daşıyırsınız.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Açıq mənbə lisenziyası&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub GNU GPL 3.0 Open Source License[1] əsasında açıq mənbəli layihədir; bu lisenziya RSS Cat Hub-ın mənbə kodundan pulsuz istifadə etməyə, ona istinad etməyə və onu dəyişdirməyə icazə verir, lakin dəyişdirilmiş və törəmə kodun qapalı mənbəli kommersiya proqramı kimi yayılmasına və satılmasına icazə vermir. Ətraflı məlumat üçün GNU GPL 3.0 Open Source License[2] mətninin tam versiyasına baxın.&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub, Read You əsasında GNU GPL 3.0 Açıq Mənbə Lisenziyası[1] altında yaradılmış açıq mənbəli layihədir; bu lisenziya RSS Cat Hub-ın mənbə kodundan pulsuz istifadə etməyə, ona istinad etməyə və onu dəyişdirməyə icazə verir, lakin dəyişdirilmiş və törəmə kodun qapalı mənbəli kommersiya proqramı kimi yayılmasına və satılmasına icazə vermir. Ətraflı məlumat üçün GNU GPL 3.0 Açıq Mənbə Lisenziyasının[2] tam mətninə baxın.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Əlavə&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1320,4 +1322,13 @@
     <string name="commute_fb_outro_sam">Gözəl və məhsuldar gün arzulayırıq! Növbəti yolda görüşərik.</string>
     <string name="commute_empty_alex">Sabahınız xeyir! Gələnlər qutunuz hazırda boşdur.</string>
     <string name="commute_empty_sam">Sabahkı icmalı dinləmək üçün sevimli RSS mənbələrinizdən bir neçəsini əlavə edin!</string>
+    <string name="reading_ai_title">AI xülasəsi, zehin xəritəsi, Deep Read və gündəlik icmal</string>
+    <string name="reading_ai_consent_title">Bunun üçün Google Gemini istifadə edilsin?</string>
+    <string name="reading_ai_consent_message">AI xülasəsi, zehin xəritəsi, Deep Read cavabı və ya gündəlik icmal yazmaq üçün məqalənin mətni Google Gemini-yə göndərilir: hər məqalə üçün 12,000 simvola qədər, gündəlik icmal üçün isə hər biri 2,000 simvol olan 20 məqaləyə qədər. Deep Read-də suallarınız və indiyədək olan söhbət də göndərilir. Oxu tarixçəniz və lent adlarınız göndərilmir. Razılaşmasanız, xülasə və zehin xəritəsi bu telefondakı oflayn versiyadan istifadə edir, Deep Read və gündəlik icmal isə söndürülmüş qalır. Bunu Parametrlər &gt; Məxfilik bölməsində dəyişə bilərsiniz.</string>
+    <string name="reading_ai_consent_agree">Razıyam</string>
+    <string name="reading_ai_consent_later">İndi yox</string>
+    <string name="reading_ai_declined_message">Oxu üçün AI söndürülüb. Gündəlik icmal yazmaq üçün Parametrlər &gt; Məxfilik bölməsində aktiv edin.</string>
+    <string name="report_ai_answer">Bu AI cavabı barədə şikayət et</string>
+    <string name="report_ai_subject">RSS Cat Hub-da AI cavabı barədə şikayət</string>
+    <string name="report_ai_body">Zəhmət olmasa, AI cavabında nəyin səhv olduğunu təsvir edin. Şəxsi məlumat daxil etməyin.</string>
 </resources>

@@ -201,38 +201,40 @@
     <string name="images_desc">Zaobljeni vogali, vodoravno oblazinjenje</string>
     <string name="tos_content">
 &lt;h5&gt;Pravilnik o zasebnosti&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Resno jemljem vašo zasebnost. RSS Cat Hub nima razvijalčevega strežnika in nima računa, razvijalec pa ne zbira vaših podatkov o branju.&lt;/p&gt;
+&lt;p&gt;Resno jemljem vašo zasebnost. RSS Cat Hub nima razvijalčevega strežnika in nima računa. Razvijalec ne prejema vaših podatkov o branju: kar aplikacija pošlje, gre storitvam, navedenim spodaj, nikoli razvijalcu.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Kaj ostane v vaši napravi&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Vaši viri, članki, nastavitve in zgodovina branja so shranjeni v zbirki podatkov aplikacije v vaši napravi. Geslo WebDAV, ki ga vnesete, je shranjeno samo v napravi.&lt;/p&gt;
+&lt;p&gt;Vaši viri, članki, nastavitve in zgodovina branja so shranjeni v zbirki podatkov aplikacije v vaši napravi. Gesla za vaše lastne strežnike (WebDAV, Fever, FreshRSS) so shranjena v napravi in poslana samo strežniku, ki ste ga vnesli.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Kaj lahko zapusti vašo napravo&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Oglasi: aplikacija prikazuje oglase, ki jih zagotavlja Google AdMob. Z vašim soglasjem (kjer ga zahteva zakon) lahko Google in njegovi partnerji uporabljajo vaš Advertising ID in podatke naprave za prikazovanje in merjenje oglasov. Svojo izbiro lahko spremenite v Nastavitve &gt; Zasebnost &amp; varnost &gt; Izbire oglasov, kjer je na voljo.&lt;/p&gt;
-&lt;p&gt;- Google Gemini (neobvezno, izklopljeno, dokler ne privolite): če uporabljate funkcijo UI, se besedilo, ki ga potrebuje, pošlje v Google Gemini. Kviz pošlje samo naslov in kratek predogled; nekatera poročila pošljejo do 6.000 znakov članka. Pred prvo uporabo ste vprašani.&lt;/p&gt;
-&lt;p&gt;- Strežniki, ki jih izberete: vaši viri virov, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, releji Nostr in ponudniki DNS-over-HTTPS prejmejo zahteve, potrebne za izvedbo tistega, kar ste zahtevali.&lt;/p&gt;
-&lt;p&gt;- Varnostno kopiranje Androida: Android lahko podatke aplikacije, ki lahko vključujejo vaš lasten ključ Gemini, varnostno kopira v vaš račun Google.&lt;/p&gt;
+&lt;p&gt;- Oglasi: aplikacija prikazuje oglase, ki jih zagotavlja Google AdMob. Google prejme vaš naslov IP in interakcije z oglasi. Z vašim soglasjem (kjer ga zahteva zakon) lahko Google in njegovi partnerji uporabljajo tudi vaš Advertising ID in podatke naprave za prikazovanje in merjenje oglasov. Svojo izbiro lahko spremenite v Nastavitve &gt; Zasebnost &amp; varnost &gt; Možnosti oglasov, kjer je na voljo, Advertising ID pa lahko ponastavite v nastavitvah Androida.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (funkcije UI, izklopljene, dokler ne privolite): ko prvič odprete povzetek UI, miselni vzorec, klepet Deep Read ali dnevni pregled, aplikacija vpraša. Če privolite, se besedilo članka pošlje v Google Gemini: do 12.000 znakov na članek, pri dnevnem pregledu pa do 20 člankov po 2.000 znakov. V Deep Read se pošljejo tudi vaša vprašanja in dosedanji klepet. Kvizi, scenariji podkastov, trditve Oracle in scenariji za pot pošljejo samo naslove in kratke predoglede do 500 znakov, scenariji Oracle in za pot pa se lahko po vaši privolitvi izvajajo v ozadju. Poročila Deep Dive pošljejo naslov in do 6.000 znakov. Vsaka od teh funkcij zastavi svoje vprašanje. Odgovore UI ustvari Google in so lahko napačni: z zastavico pri odgovoru ga prijavite. Če nastavite lasten ključ Gemini, zahteve najprej uporabijo njega, ko je vaš omejen, pa preidejo na skupni ključ aplikacije. Google lahko to besedilo hrani v skladu s svojimi pogoji za Gemini. Če rečete ne, se povzetki in miselni vzorci naredijo v vašem telefonu.&lt;/p&gt;
+&lt;p&gt;- Strežniki, ki jih izberete: vaši viri virov, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, releji Nostr in ponudniki DNS-over-HTTPS prejmejo zahteve, potrebne za izvedbo tistega, kar ste zahtevali. Ikona spletnega mesta vsakega novega vira se naloži iz Googlove storitve, ki vidi ime domene vira. Nekateri viri in strežniki uporabljajo navaden http, ki ni šifriran.&lt;/p&gt;
+&lt;p&gt;- Prevajanje v napravi: ko prvič prevedete članek, Google ML Kit prenese jezikovni model velikosti približno 30 MB. ML Kit lahko Googlu pošlje podatke o napravi in statistiko uporabe.&lt;/p&gt;
+&lt;p&gt;- Varnostno kopiranje Androida: Android lahko podatke aplikacije varnostno kopira v vaš račun Google. To vključuje vaše vire, članke in zgodovino branja, prijavne podatke računov FreshRSS ali Fever ter vaš lasten ključ Gemini.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Dovoljenja&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;RSS Cat Hub uporablja ta dovoljenja za zagotavljanje storitve:&lt;/p&gt;
 &lt;p&gt;- Internet in stanje omrežja (za nalaganje vsebine, ki jo izberete)&lt;/p&gt;
 &lt;p&gt;- Obvestila (neobvezna opozorila o ključnih besedah in upravljanje predstavnosti)&lt;/p&gt;
-&lt;p&gt;- Storitev v ospredju za predvajanje predstavnosti (branje na glas in podkasti)&lt;/p&gt;
-&lt;p&gt;- Povezava Bluetooth (neobvezno, privzeto izklopljeno, za nadaljevanje zvoka ob povezavi slušalk)&lt;/p&gt;
-&lt;p&gt;- Lokalno omrežje in stanje Wi-Fi (neobvezna sinhronizacija med napravami v istem omrežju)&lt;/p&gt;
+&lt;p&gt;- Storitev v ospredju za predvajanje predstavnosti (branje na glas in podkasti, ki jih zaženete vi)&lt;/p&gt;
+&lt;p&gt;- Povezava Bluetooth (neobvezno, privzeto izklopljeno, za predvajanje današnjega pregleda za pot, ko se povežejo slušalke)&lt;/p&gt;
+&lt;p&gt;- Lokalno omrežje (neobvezna sinhronizacija med napravami in Second Screen v istem omrežju)&lt;/p&gt;
 &lt;p&gt;- Advertising ID (oglasi, samo po soglasju, kjer je potrebno)&lt;/p&gt;
 &lt;p&gt;- Wake lock (ohranja predvajanje zvoka in sinhronizacijo v teku)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Stanje Wi-Fi doda knjižnica za oglase, aplikacija sama pa ga ne uporablja&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Storitve tretjih oseb&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Ta pravilnik ne velja za storitve tretjih oseb, ki jih uporabljate z aplikacijo RSS Cat Hub. Pravilnike o zasebnosti storitev tretjih oseb, ki jih uporabljate, si lahko ogledate na njihovih spletnih straneh.&lt;/p&gt;
+&lt;p&gt;Ta pravilnik ne velja za storitve tretjih oseb, ki jih uporabljate z aplikacijo RSS Cat Hub. Google AdMob, Google Gemini in Google ML Kit imajo lastne pravilnike o zasebnosti. Oglaševalski partnerji so navedeni v obrazcu za soglasje AdMob.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Več informacij&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Za podrobnosti glejte povezavo do pravilnika o zasebnosti na strani aplikacije v Google Play.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;Vaši podatki ostanejo v vaši napravi, z odstranitvijo aplikacije pa se izbrišejo; varnostne kopije v vašem računu Google upravlja Google. Razvijalec nima nobene kopije vaših podatkov, zato na strežniku ni ničesar za izvoz ali brisanje. Aplikacija ni namenjena otrokom. Če želite zastaviti vprašanje ali prijaviti težavo, pišite na roy.mobile.dev@gmail.com. Celoten pravilnik o zasebnosti je povezan na strani aplikacije v Google Play.&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Zavrnitve odgovornosti&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;RSS Cat Hub je samo orodje za zbiranje vsebine. Vaša uporaba aplikacije RSS Cat Hub je podvržena zakonom in predpisom vaše države in regije, vso odgovornost, ki izhaja iz vaših dejanj, pa osebno prevzamete sami.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Odprtokodna licenca&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub je odprtokodni projekt pod GNU GPL 3.0 Open Source License[1], ki vam omogoča brezplačno uporabo, sklicevanje in spreminjanje izvorne kode aplikacije RSS Cat Hub, ne dovoljuje pa, da bi se spremenjena in izpeljana koda distribuirala in prodajala kot zaprtokodna komercialna programska oprema. Za podrobnosti glejte celotno GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub je odprtokodni projekt, ki temelji na Read You, pod GNU GPL 3.0 Open Source License[1], ki vam omogoča brezplačno uporabo, sklicevanje in spreminjanje izvorne kode aplikacije RSS Cat Hub, ne dovoljuje pa, da bi se spremenjena in izpeljana koda distribuirala in prodajala kot komercialna programska oprema z zaprto kodo. Za podrobnosti glejte celotno GNU GPL 3.0 Open Source License[2].&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Dodatek&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1346,4 +1348,13 @@
     <string name="commute_fb_outro_sam">Imejte čudovit in produktiven dan! Se vidimo na naslednji poti.</string>
     <string name="commute_empty_alex">Dobro jutro! Vaš nabiralnik je trenutno prazen.</string>
     <string name="commute_empty_sam">Dodajte nekaj priljubljenih virov RSS, da jutri poslušate povzetek!</string>
+    <string name="reading_ai_title">Povzetek UI, miselni vzorec, Deep Read in dnevni pregled</string>
+    <string name="reading_ai_consent_title">Uporabim Google Gemini za to?</string>
+    <string name="reading_ai_consent_message">Za pripravo povzetka UI, miselnega vzorca, odgovora Deep Read ali dnevnega pregleda se besedilo članka pošlje v Google Gemini: do 12.000 znakov na članek, pri dnevnem pregledu pa do 20 člankov po 2.000 znakov. V Deep Read se pošljejo tudi vaša vprašanja in dosedanji klepet. Vaša zgodovina branja in imena virov se ne pošiljajo. Če rečete ne, povzetek in miselni vzorec uporabita brezpovezavno različico v tem telefonu, Deep Read in dnevni pregled pa ostaneta izklopljena. To lahko spremenite v Nastavitve, Zasebnost.</string>
+    <string name="reading_ai_consent_agree">Se strinjam</string>
+    <string name="reading_ai_consent_later">Ne zdaj</string>
+    <string name="reading_ai_declined_message">UI je za branje izklopljen. Vklopite ga v Nastavitve, Zasebnost, če želite pripraviti dnevni pregled.</string>
+    <string name="report_ai_answer">Prijavi ta odgovor UI</string>
+    <string name="report_ai_subject">Prijava odgovora UI v RSS Cat Hub</string>
+    <string name="report_ai_body">Opišite, kaj je bilo narobe z odgovorom UI. Ne vključite zasebnih podatkov.</string>
 </resources>

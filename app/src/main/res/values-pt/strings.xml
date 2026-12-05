@@ -153,38 +153,40 @@
     <string name="empty">Vazio</string>
     <string name="tos_content">
 &lt;h5&gt;Política de Privacidade&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Levo a sua privacidade a sério. O RSS Cat Hub não tem servidor do programador nem conta, e o programador não recolhe os seus dados de leitura.&lt;/p&gt;
+&lt;p&gt;Levo a sua privacidade a sério. O RSS Cat Hub não tem servidor do programador nem conta. O programador não recebe os seus dados de leitura: o que a app envia vai para os serviços indicados abaixo, nunca para o programador.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;O que fica no seu dispositivo&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;As suas fontes, artigos, definições e histórico de leitura ficam guardados na base de dados da app no seu dispositivo. Uma palavra-passe WebDAV que introduza fica guardada apenas no dispositivo.&lt;/p&gt;
+&lt;p&gt;As suas fontes, artigos, definições e histórico de leitura ficam guardados na base de dados da app no seu dispositivo. As palavras-passe dos seus próprios servidores (WebDAV, Fever, FreshRSS) ficam guardadas no dispositivo e são enviadas apenas para o servidor que introduziu.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;O que pode sair do seu dispositivo&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Anúncios: a app mostra anúncios fornecidos pelo Google AdMob. Com o seu consentimento (onde a lei o exija), a Google e os seus parceiros podem usar o seu Advertising ID e dados do dispositivo para mostrar e medir anúncios. Pode alterar a sua escolha em Definições &gt; Privacidade &amp; Segurança &gt; Opções de anúncios, onde esta opção for disponibilizada.&lt;/p&gt;
-&lt;p&gt;- Google Gemini (opcional, desativado até concordar): se usar uma funcionalidade de IA, o texto de que ela precisa é enviado para o Google Gemini. Um quiz envia apenas o título e uma pequena pré-visualização; alguns relatórios enviam até 6000 carateres do artigo. É questionado antes da primeira utilização.&lt;/p&gt;
-&lt;p&gt;- Servidores que escolhe: as suas fontes de feeds, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relays Nostr e fornecedores de DNS-over-HTTPS recebem os pedidos necessários para fazer o que pediu.&lt;/p&gt;
-&lt;p&gt;- Cópia de segurança do Android: o Android pode fazer cópia de segurança dos dados da app, o que pode incluir a sua própria chave Gemini, para a sua conta Google.&lt;/p&gt;
+&lt;p&gt;- Anúncios: a app mostra anúncios fornecidos pelo Google AdMob. A Google recebe o seu endereço IP e as interações com os anúncios. Com o seu consentimento (onde a lei o exija), a Google e os seus parceiros podem também usar o seu Advertising ID e dados do dispositivo para mostrar e medir anúncios. Pode alterar a sua escolha em Definições &gt; Privacidade e segurança &gt; Opções de anúncios, onde esta opção for disponibilizada, e repor o Advertising ID nas definições do Android.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (funcionalidades de IA, desativadas até concordar): da primeira vez que abrir um resumo de IA, um mapa mental, uma conversa Deep Read ou um resumo diário, a app pergunta. Se concordar, o texto do artigo é enviado para o Google Gemini: até 12000 carateres por artigo e, no resumo diário, até 20 artigos de 2000 carateres cada. No Deep Read, as suas perguntas e a conversa até ao momento também são enviadas. Quizzes, guiões de podcast, afirmações do Oracle e guiões de trajeto enviam apenas títulos e pequenas pré-visualizações de até 500 carateres cada, e os guiões do Oracle e de trajeto podem ser executados em segundo plano depois de concordar. Os relatórios Deep Dive enviam o título e até 6000 carateres. Cada uma destas funcionalidades faz a sua própria pergunta. As respostas de IA são geradas pela Google e podem estar erradas: use a bandeira numa resposta para a denunciar. Se definir a sua própria chave Gemini, os pedidos usam-na primeiro e recorrem à chave partilhada da app quando a sua estiver limitada. A Google pode guardar este texto ao abrigo dos seus termos do Gemini. Se disser que não, os resumos e mapas mentais são feitos no seu telemóvel.&lt;/p&gt;
+&lt;p&gt;- Servidores que escolhe: as suas fontes de feeds, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, relays Nostr e fornecedores de DNS-over-HTTPS recebem os pedidos necessários para fazer o que pediu. O ícone do site de cada novo feed é carregado a partir de um serviço da Google, que vê o nome de domínio do feed. Alguns feeds e servidores usam http simples, que não é encriptado.&lt;/p&gt;
+&lt;p&gt;- Tradução no dispositivo: da primeira vez que traduzir um artigo, o Google ML Kit transfere um modelo de idioma de cerca de 30 MB. O ML Kit pode enviar informações do dispositivo e estatísticas de utilização para a Google.&lt;/p&gt;
+&lt;p&gt;- Cópia de segurança do Android: o Android pode fazer cópia de segurança dos dados da app para a sua conta Google. Isto inclui os seus feeds, artigos e histórico de leitura, os dados de início de sessão das contas FreshRSS ou Fever e a sua própria chave Gemini.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Permissões&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;O RSS Cat Hub usa estas permissões para prestar o serviço:&lt;/p&gt;
 &lt;p&gt;- Internet e estado da rede (para carregar o conteúdo que escolher)&lt;/p&gt;
 &lt;p&gt;- Notificações (alertas de palavras-chave opcionais e controlos multimédia)&lt;/p&gt;
-&lt;p&gt;- Serviço em primeiro plano para reprodução multimédia (leitura em voz alta e podcasts)&lt;/p&gt;
-&lt;p&gt;- Ligação Bluetooth (opcional, desativada por predefinição, para retomar o áudio quando os auscultadores se ligam)&lt;/p&gt;
-&lt;p&gt;- Rede local e estado do Wi-Fi (sincronização opcional entre dispositivos na mesma rede)&lt;/p&gt;
+&lt;p&gt;- Serviço em primeiro plano para reprodução multimédia (leitura em voz alta e podcasts, iniciados por si)&lt;/p&gt;
+&lt;p&gt;- Ligação Bluetooth (opcional, desativada por predefinição, para reproduzir o resumo do trajeto de hoje quando os auscultadores se ligam)&lt;/p&gt;
+&lt;p&gt;- Rede local (sincronização opcional entre dispositivos e Second Screen na mesma rede)&lt;/p&gt;
 &lt;p&gt;- Advertising ID (anúncios, apenas após consentimento onde exigido)&lt;/p&gt;
 &lt;p&gt;- Wake lock (mantém a reprodução de áudio e a sincronização em execução)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- O estado do Wi-Fi é adicionado por uma biblioteca de anúncios e não é usado pela própria app&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Serviços de terceiros&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Esta política não se aplica a serviços de terceiros que utilize com o RSS Cat Hub. Pode consultar as políticas de privacidade dos serviços de terceiros que utiliza nos respetivos sites.&lt;/p&gt;
+&lt;p&gt;Esta política não se aplica a serviços de terceiros que utilize com o RSS Cat Hub. Google AdMob, Google Gemini e Google ML Kit têm as suas próprias políticas de privacidade. Os parceiros de anúncios estão listados no formulário de consentimento do AdMob.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Mais informações&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Para mais detalhes, consulte a ligação da política de privacidade na página da app na Google Play.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;Os seus dados ficam no seu dispositivo e desinstalar a app remove-os; as cópias de segurança guardadas na sua conta Google são geridas pela Google. O programador não guarda nenhuma cópia dos seus dados, pelo que não há nada para exportar ou eliminar num servidor. A app não se destina a crianças. Para fazer uma pergunta ou comunicar um problema, escreva para roy.mobile.dev@gmail.com. A política de privacidade completa está ligada na página da app na Google Play.&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Exclusões de responsabilidade&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;O RSS Cat Hub é apenas uma ferramenta de recolha de conteúdos. A sua utilização do RSS Cat Hub está sujeita às leis e regulamentos do seu país e região, e qualquer responsabilidade decorrente das suas ações será suportada por si pessoalmente.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Licença de código aberto&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;O RSS Cat Hub é um projeto de código aberto ao abrigo da GNU GPL 3.0 Open Source License[1], que lhe permite usar, consultar e modificar o código-fonte do RSS Cat Hub gratuitamente, mas não permite que o código modificado e derivado seja distribuído e vendido como software comercial de código fechado. Para mais detalhes, consulte a GNU GPL 3.0 Open Source License[2] completa.&lt;/p&gt;
+&lt;p&gt;O RSS Cat Hub é um projeto de código aberto baseado no Read You ao abrigo da GNU GPL 3.0 Open Source License[1], que lhe permite usar, consultar e modificar o código-fonte do RSS Cat Hub gratuitamente, mas não permite que o código modificado e derivado seja distribuído e vendido como software comercial de código fechado. Para mais detalhes, consulte a GNU GPL 3.0 Open Source License[2] completa.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Apêndice&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1329,4 +1331,13 @@
     <string name="commute_fb_outro_sam">Tenha um dia ótimo e produtivo! Até à próxima viagem.</string>
     <string name="commute_empty_alex">Bom dia! A sua caixa está vazia neste momento.</string>
     <string name="commute_empty_sam">Adicione algumas das suas fontes RSS favoritas para ouvir o resumo de amanhã!</string>
+    <string name="reading_ai_title">Resumo de IA, mapa mental, Deep Read e resumo diário</string>
+    <string name="reading_ai_consent_title">Usar o Google Gemini para isto?</string>
+    <string name="reading_ai_consent_message">Para escrever um resumo de IA, um mapa mental, uma resposta Deep Read ou um resumo diário, o texto do artigo é enviado para o Google Gemini: até 12000 carateres por artigo e, no resumo diário, até 20 artigos de 2000 carateres cada. No Deep Read, as suas perguntas e a conversa até ao momento também são enviadas. O seu histórico de leitura e os nomes dos feeds não são enviados. Se disser que não, o resumo e o mapa mental usam a versão offline neste telemóvel, e o Deep Read e o resumo diário ficam desativados. Pode alterar isto em Definições, Privacidade.</string>
+    <string name="reading_ai_consent_agree">Concordar</string>
+    <string name="reading_ai_consent_later">Agora não</string>
+    <string name="reading_ai_declined_message">A IA está desativada para a leitura. Ative-a em Definições, Privacidade, para escrever um resumo diário.</string>
+    <string name="report_ai_answer">Denunciar esta resposta de IA</string>
+    <string name="report_ai_subject">Denúncia de resposta de IA no RSS Cat Hub</string>
+    <string name="report_ai_body">Descreva o que estava errado na resposta de IA. Não inclua informações privadas.</string>
 </resources>

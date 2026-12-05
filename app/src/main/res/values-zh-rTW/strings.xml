@@ -99,38 +99,40 @@
     <string name="terms_of_service">服務條款</string>
     <string name="tos_content">
 &lt;h5&gt;隱私權政策&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;我非常重視你的隱私。RSS Cat Hub 沒有開發者伺服器，也沒有帳號，開發者不會蒐集你的閱讀資料。&lt;/p&gt;
+&lt;p&gt;我非常重視你的隱私。RSS Cat Hub 沒有開發者伺服器，也沒有帳號。開發者不會收到你的閱讀資料：應用程式傳送的內容只會送往下列服務，絕不會送給開發者。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;&lt;b&gt;保留在你裝置上的內容&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;你的訂閱來源、文章、設定和閱讀記錄都儲存在你裝置上的應用程式資料庫中。你輸入的 WebDAV 密碼僅儲存在裝置上。&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;保存在你裝置上的內容&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;你的訂閱來源、文章、設定和閱讀記錄都儲存在裝置上的應用程式資料庫中。你自己伺服器的密碼（WebDAV、Fever、FreshRSS）儲存在裝置上，只會傳送給你輸入的那台伺服器。&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;可能離開你裝置的內容&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- 廣告：應用程式會顯示由 Google AdMob 投放的廣告。經你同意（在法律要求的地區），Google 及其合作夥伴可能會使用你的 Advertising ID 和裝置資料來顯示與衡量廣告。你可以在設定 &gt; 隱私 &amp; 安全性 &gt; 廣告選項（如有提供）中變更你的選擇。&lt;/p&gt;
-&lt;p&gt;- Google Gemini（選用，在你同意之前保持關閉）：如果你使用 AI 功能，其所需的文字會傳送給 Google Gemini。測驗只會傳送標題和簡短預覽；部分報告最多會傳送文章的 6000 個字元。首次使用前會徵求你的同意。&lt;/p&gt;
-&lt;p&gt;- 你選擇的伺服器：你的訂閱來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼站以及 DNS-over-HTTPS 供應商，會收到完成你所要求的操作所需的請求。&lt;/p&gt;
-&lt;p&gt;- Android 備份：Android 可能會將應用程式資料（其中可能包含你自己的 Gemini 金鑰）備份到你的 Google 帳號。&lt;/p&gt;
+&lt;p&gt;- 廣告：應用程式會顯示由 Google AdMob 投放的廣告。Google 會收到你的 IP 位址和廣告互動資訊。經你同意後（在法律要求的地區），Google 及其合作夥伴還可能使用你的 Advertising ID 和裝置資料來顯示和衡量廣告。你可以在設定 &gt; 隱私權與安全性 &gt; 廣告選擇（如有提供）中變更你的選擇，也可以在 Android 設定中重設 Advertising ID。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（AI 功能，在你同意之前保持關閉）：你第一次開啟 AI 摘要、心智圖、Deep Read 對話或每日精選時，應用程式會先徵求你的同意。如果你同意，文章文字會傳送給 Google Gemini：每篇文章最多 12,000 個字元；每日精選最多 20 篇文章，每篇 2,000 個字元。在 Deep Read 中，你的提問和先前的對話也會一併傳送。測驗、Podcast 腳本、Oracle 判斷和通勤腳本只傳送標題和簡短預覽，每則最多 500 個字元；經你同意後，Oracle 和通勤腳本可以在背景執行。Deep Dive 報告會傳送標題和最多 6,000 個字元。以上每項功能都會單獨徵求你的同意。AI 回答由 Google 產生，可能有誤：請使用回答上的標記按鈕進行檢舉。如果你設定了自己的 Gemini 金鑰，請求會優先使用它，在你的金鑰受限時改用應用程式的共用金鑰。Google 可能會依其 Gemini 條款保留這些文字。如果你選擇不同意，摘要和心智圖會在你的手機上產生。&lt;/p&gt;
+&lt;p&gt;- 你選擇的伺服器：你的訂閱來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼站以及 DNS-over-HTTPS 提供者會收到完成你所要求操作所需的請求。每個新訂閱來源的網站圖示從 Google 的服務載入，該服務能看到訂閱來源的網域名稱。部分訂閱來源和伺服器使用未加密的一般 http。&lt;/p&gt;
+&lt;p&gt;- 裝置端翻譯：你第一次翻譯文章時，Google ML Kit 會下載約 30 MB 的語言模型。ML Kit 可能會向 Google 傳送裝置資訊和使用統計資料。&lt;/p&gt;
+&lt;p&gt;- Android 備份：Android 可能會將應用程式資料備份到你的 Google 帳號。其中包括你的訂閱來源、文章和閱讀記錄、FreshRSS 或 Fever 帳號的登入資訊，以及你自己的 Gemini 金鑰。&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;權限&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;RSS Cat Hub 使用以下權限來提供服務：&lt;/p&gt;
 &lt;p&gt;- 網際網路和網路狀態（用於載入你選擇的內容）&lt;/p&gt;
 &lt;p&gt;- 通知（選用的關鍵字提醒和媒體控制）&lt;/p&gt;
-&lt;p&gt;- 用於媒體播放的前景服務（朗讀和 Podcast）&lt;/p&gt;
-&lt;p&gt;- Bluetooth 連線（選用，預設關閉，用於耳機連線時恢復音訊）&lt;/p&gt;
-&lt;p&gt;- 區域網路和 Wi-Fi 狀態（選用，在同一網路上進行裝置間同步）&lt;/p&gt;
+&lt;p&gt;- 用於媒體播放的前景服務（朗讀和 Podcast，由你啟動）&lt;/p&gt;
+&lt;p&gt;- Bluetooth 連線（選用，預設關閉，用於在耳機連線時播放今天的通勤簡報）&lt;/p&gt;
+&lt;p&gt;- 區域網路（選用，在同一網路上進行裝置間同步和 Second Screen）&lt;/p&gt;
 &lt;p&gt;- Advertising ID（廣告，僅在需要的地區經同意後使用）&lt;/p&gt;
 &lt;p&gt;- 喚醒鎖定（讓音訊播放和同步持續執行）&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Wi-Fi 狀態由廣告程式庫加入，應用程式本身不使用&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;第三方服務&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;本政策不適用於你搭配 RSS Cat Hub 使用的第三方服務。你可以在所用第三方服務的網站上查看其隱私權政策。&lt;/p&gt;
+&lt;p&gt;本政策不適用於你與 RSS Cat Hub 搭配使用的第三方服務。Google AdMob、Google Gemini 和 Google ML Kit 有各自的隱私權政策。廣告合作夥伴列在 AdMob 同意表單中。&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;更多資訊&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;詳情請參閱應用程式 Google Play 頁面上的隱私權政策連結。&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;你的資料儲存在你的裝置上，解除安裝應用程式即可將其移除；保存在你 Google 帳號中的備份由 Google 管理。開發者不保留你的任何資料副本，因此伺服器上沒有可匯出或刪除的內容。本應用程式不以兒童為對象。如需提問或回報問題，請寫信至 roy.mobile.dev@gmail.com。完整的隱私權政策連結在應用程式的 Google Play 商店頁面上。&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;免責聲明&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub 僅是內容蒐集工具。你對 RSS Cat Hub 的使用須遵守你所在國家和地區的法律法規，因你的行為而產生的任何責任均由你本人承擔。&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub 僅是一個內容蒐集工具。你使用 RSS Cat Hub 須遵守你所在國家和地區的法律法規，因你的行為而產生的任何責任均由你本人承擔。&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;開放原始碼授權&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub 是採用 GNU GPL 3.0 開放原始碼授權[1]的開放原始碼專案，允許你免費使用、參考和修改 RSS Cat Hub 的原始碼，但不允許將修改後的程式碼及衍生程式碼作為閉源商業軟體散布和銷售。詳情請參閱完整的 GNU GPL 3.0 開放原始碼授權[2]。&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub 是基於 Read You 的開放原始碼專案，採用 GNU GPL 3.0 開放原始碼授權[1]，允許你免費使用、參考和修改 RSS Cat Hub 的原始碼，但不允許將修改後及衍生的程式碼作為閉源商業軟體散布和銷售。詳情請參閱 GNU GPL 3.0 開放原始碼授權[2]全文。&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;附錄&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1309,4 +1311,13 @@
     <string name="commute_fb_outro_sam">祝你度過美好而有效率的一天！下次通勤再見。</string>
     <string name="commute_empty_alex">早安！你的收件匣目前是空的。</string>
     <string name="commute_empty_sam">新增幾個你喜愛的 RSS 來源，即可收聽明天的簡報！</string>
+    <string name="reading_ai_title">AI 摘要、心智圖、Deep Read 和每日精選</string>
+    <string name="reading_ai_consent_title">為此使用 Google Gemini？</string>
+    <string name="reading_ai_consent_message">要產生 AI 摘要、心智圖、Deep Read 回答或每日精選，文章文字會傳送給 Google Gemini：每篇文章最多 12,000 個字元；每日精選最多 20 篇文章，每篇 2,000 個字元。在 Deep Read 中，你的提問和先前的對話也會一併傳送。你的閱讀記錄和訂閱來源名稱不會傳送。如果你選擇不同意，摘要和心智圖將使用這支手機上的離線版本，Deep Read 和每日精選保持關閉。你可以在設定 &gt; 隱私權中變更。</string>
+    <string name="reading_ai_consent_agree">同意</string>
+    <string name="reading_ai_consent_later">暫不</string>
+    <string name="reading_ai_declined_message">閱讀的 AI 功能已關閉。請在設定 &gt; 隱私權中開啟，以產生每日精選。</string>
+    <string name="report_ai_answer">檢舉此 AI 回答</string>
+    <string name="report_ai_subject">檢舉 RSS Cat Hub 中的 AI 回答</string>
+    <string name="report_ai_body">請描述該 AI 回答有什麼問題。請勿包含私人資訊。</string>
 </resources>

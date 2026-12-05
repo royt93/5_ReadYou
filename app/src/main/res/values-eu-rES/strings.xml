@@ -103,38 +103,40 @@
     <string name="terms_of_service">Zerbitzu-baldintzak</string>
     <string name="tos_content">
 &lt;h5&gt;Pribatutasun-politika&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Zure pribatutasuna serio hartzen dut. RSS Cat Hub-ek ez dauka garatzailearen zerbitzaririk ezta konturik ere, eta garatzaileak ez ditu zure irakurketa-datuak biltzen.&lt;/p&gt;
+&lt;p&gt;Zure pribatutasuna serio hartzen dut. RSS Cat Hub-ek ez dauka garatzailearen zerbitzaririk ezta konturik ere. Garatzaileak ez ditu zure irakurketa-datuak jasotzen: aplikazioak bidaltzen duena jarraian zerrendatutako zerbitzuetara doa, inoiz ez garatzailearengana.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Zure gailuan geratzen dena&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Zure iturriak, artikuluak, ezarpenak eta irakurketa-historia zure gailuko aplikazioaren datu-basean gordetzen dira. Sartzen duzun WebDAV pasahitza gailuan bakarrik gordetzen da.&lt;/p&gt;
+&lt;p&gt;Zure iturriak, artikuluak, ezarpenak eta irakurketa-historia zure gailuko aplikazioaren datu-basean gordetzen dira. Zure zerbitzarien pasahitzak (WebDAV, Fever, FreshRSS) gailuan gordetzen dira eta zuk idatzitako zerbitzarira soilik bidaltzen dira.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Zure gailutik irten daitekeena&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Iragarkiak: aplikazioak Google AdMob-ek zerbitzatutako iragarkiak erakusten ditu. Zure baimenarekin (legeak eskatzen duen lekuetan), Google-k eta bere bazkideek zure Advertising ID eta gailuaren datuak erabil ditzakete iragarkiak erakusteko eta neurtzeko. Zure aukera Ezarpenak &gt; Pribatutasuna &amp; Segurtasuna &gt; Iragarkien aukerak atalean alda dezakezu, eskaintzen den lekuetan.&lt;/p&gt;
-&lt;p&gt;- Google Gemini (aukerakoa, baimena eman arte desaktibatuta): AA eginbide bat erabiltzen baduzu, behar duen testua Google Gemini-ra bidaltzen da. Galdetegi batek izenburua eta aurrebista labur bat bakarrik bidaltzen ditu; txosten batzuek artikuluaren 6.000 karaktere arte bidaltzen dituzte. Lehen erabili aurretik galdetzen zaizu.&lt;/p&gt;
-&lt;p&gt;- Zuk aukeratutako zerbitzariak: zure jario-iturriek, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr relay-ek eta DNS-over-HTTPS hornitzaileek eskatu duzuna egiteko behar diren eskaerak jasotzen dituzte.&lt;/p&gt;
-&lt;p&gt;- Android babeskopia: Android-ek aplikazioaren datuen babeskopia egin dezake zure Google kontuan; datu horien artean zure Gemini gakoa egon daiteke.&lt;/p&gt;
+&lt;p&gt;- Iragarkiak: aplikazioak Google AdMob-ek zerbitzatutako iragarkiak erakusten ditu. Google-k zure IP helbidea eta iragarkiekiko interakzioak jasotzen ditu. Zure baimenarekin (legeak eskatzen duen tokian), Google-k eta bere bazkideek zure Advertising ID eta gailuaren datuak ere erabil ditzakete iragarkiak erakusteko eta neurtzeko. Zure aukera Ezarpenak &gt; Pribatutasuna eta segurtasuna &gt; Iragarkien aukerak atalean alda dezakezu, eskaintzen den tokian, eta Advertising ID Android-eko ezarpenetan berrezarri.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (IA eginbideak, onartu arte desaktibatuta): IA bidezko laburpen bat, mapa mental bat, Deep Read txat bat edo eguneroko laburpena lehen aldiz irekitzen duzunean, aplikazioak galdetu egiten du. Onartzen baduzu, artikuluaren testua Google Gemini-ra bidaltzen da: artikulu bakoitzeko 12,000 karaktere arte eta, eguneroko laburpenerako, 2,000 karaktereko 20 artikulu arte. Deep Read-en zure galderak eta orain arteko txata ere bidaltzen dira. Galdetegiek, podcast gidoiek, Oracle-ren baieztapenek eta bidaiako gidoiek izenburuak eta gehienez 500 karaktereko aurrebista laburrak bakarrik bidaltzen dituzte, eta Oracle-ren eta bidaiako gidoiak atzeko planoan exekuta daitezke onartu ondoren. Deep Dive txostenek izenburua eta 6,000 karaktere arte bidaltzen dituzte. Hauetako bakoitzak bere galdera egiten du. IAren erantzunak Google-k sortzen ditu eta okerrak izan daitezke: erabili erantzun bateko bandera hura salatzeko. Zure Gemini gako propioa ezartzen baduzu, eskaerek hura erabiltzen dute lehenengo, eta aplikazioaren gako partekatura jotzen dute zurea mugatuta dagoenean. Google-k testu hau gorde dezake bere Gemini baldintzen arabera. Ezetz esaten baduzu, laburpenak eta mapa mentalak zure telefonoan egiten dira.&lt;/p&gt;
+&lt;p&gt;- Zuk aukeratzen dituzun zerbitzariak: zure jario-iturriek, FreshRSS-k, Miniflux-ek, Nextcloud/WebDAV-ek, Bluesky-k, Nostr errelek eta DNS-over-HTTPS hornitzaileek eskatutakoa egiteko behar diren eskaerak jasotzen dituzte. Jario berri bakoitzaren webguneko ikonoa Google-ren zerbitzu batetik kargatzen da, eta horrek jarioaren domeinu-izena ikusten du. Jario eta zerbitzari batzuek http arrunta erabiltzen dute, eta hori ez dago zifratuta.&lt;/p&gt;
+&lt;p&gt;- Gailuko itzulpena: artikulu bat lehen aldiz itzultzen duzunean, Google ML Kit-ek 30 MB inguruko hizkuntza-eredu bat deskargatzen du. ML Kit-ek gailuaren informazioa eta erabilera-estatistikak bidal diezazkioke Google-ri.&lt;/p&gt;
+&lt;p&gt;- Android-en babeskopia: Android-ek aplikazioaren datuen babeskopia egin dezake zure Google kontuan. Horren barruan daude zure jarioak, artikuluak eta irakurketa-historia, FreshRSS edo Fever kontuen saio-hasierako datuak eta zure Gemini gako propioa.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Baimenak&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;RSS Cat Hub-ek baimen hauek erabiltzen ditu zerbitzua emateko:&lt;/p&gt;
-&lt;p&gt;- Internet eta sarearen egoera (zuk aukeratutako edukia kargatzeko)&lt;/p&gt;
-&lt;p&gt;- Jakinarazpenak (hitz-gako alerta aukerakoak eta multimedia-kontrolak)&lt;/p&gt;
-&lt;p&gt;- Multimedia erreproduzitzeko lehen planoko zerbitzua (ozen irakurtzea eta podcastak)&lt;/p&gt;
-&lt;p&gt;- Bluetooth konexioa (aukerakoa, lehenespenez desaktibatuta, aurikularrak konektatzean audioa berrabiarazteko)&lt;/p&gt;
-&lt;p&gt;- Sare lokala eta Wi-Fi egoera (sare berean dauden gailuen arteko sinkronizazio aukerakoa)&lt;/p&gt;
-&lt;p&gt;- Advertising ID (iragarkiak, baimenaren ondoren soilik, eskatzen den lekuetan)&lt;/p&gt;
-&lt;p&gt;- Esnatze-blokeoa (audio-erreprodukzioa eta sinkronizazioa martxan mantentzen ditu)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Internet eta sare-egoera (zuk aukeratutako edukia kargatzeko)&lt;/p&gt;
+&lt;p&gt;- Jakinarazpenak (gako-hitzen alertak aukerakoak eta multimedia-kontrolak)&lt;/p&gt;
+&lt;p&gt;- Multimedia erreproduzitzeko lehen planoko zerbitzua (ahots goran irakurtzea eta podcastak, zuk hasita)&lt;/p&gt;
+&lt;p&gt;- Bluetooth konexioa (aukerakoa, lehenespenez desaktibatuta, entzungailuak konektatzean gaurko bidaiaren laburpena erreproduzitzeko)&lt;/p&gt;
+&lt;p&gt;- Sare lokala (gailuen arteko sinkronizazio aukerakoa eta Second Screen sare berean)&lt;/p&gt;
+&lt;p&gt;- Advertising ID (iragarkiak, baimenaren ondoren soilik, eskatzen den tokian)&lt;/p&gt;
+&lt;p&gt;- Wake lock (audio-erreprodukzioa eta sinkronizazioa martxan mantentzen ditu)&lt;/p&gt;
+&lt;p&gt;- Wi-Fi egoera iragarkien liburutegi batek gehitzen du eta aplikazioak berak ez du erabiltzen&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Hirugarrenen zerbitzuak&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Politika hau ez zaie RSS Cat Hub-ekin erabiltzen dituzun hirugarrenen zerbitzuei aplikatzen. Erabiltzen dituzun hirugarrenen zerbitzuen pribatutasun-politikak haien webguneetan berrikus ditzakezu.&lt;/p&gt;
+&lt;p&gt;Politika hau ez zaie RSS Cat Hub-ekin erabiltzen dituzun hirugarrenen zerbitzuei aplikatzen. Google AdMob, Google Gemini eta Google ML Kit-ek beren pribatutasun-politikak dituzte. Iragarki-bazkideak AdMob-en baimen-inprimakian zerrendatuta daude.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Informazio gehiago&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Xehetasunetarako, ikusi aplikazioaren Google Play orriko pribatutasun-politikaren esteka.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
-&lt;h5&gt;Erantzukizun-ukapenak&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub edukia biltzeko tresna bat besterik ez da. RSS Cat Hub erabiltzeak zure herrialdeko eta eskualdeko legeak eta araudiak betetzea eskatzen du, eta zure ekintzetatik sortzen den edozein erantzukizun zuk pertsonalki hartuko duzu bere gain.&lt;/p&gt;
+&lt;p&gt;Zure datuak zure gailuan geratzen dira eta aplikazioa desinstalatzean ezabatzen dira; Google kontuan gordetako babeskopiak Google-k kudeatzen ditu. Garatzaileak ez du zure datuen kopiarik gordetzen, beraz ez dago ezer esportatzeko edo zerbitzari batean ezabatzeko. Aplikazioa ez dago haurrei zuzenduta. Galdera bat egiteko edo arazo baten berri emateko, idatzi roy.mobile.dev@gmail.com helbidera. Pribatutasun-politika osoa aplikazioaren Google Play fitxan dago estekatuta.&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;Erantzukizun-salbuespenak&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;RSS Cat Hub edukia biltzeko tresna bat besterik ez da. RSS Cat Hub-en erabilera zure herrialdeko eta eskualdeko legeen eta araudien menpe dago, eta zure ekintzetatik eratorritako erantzukizun oro zuk pertsonalki hartuko duzu.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Kode irekiko lizentzia&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub GNU GPL 3.0 Open Source License[1] lizentziapeko kode irekiko proiektua da; lizentzia honek RSS Cat Hub-en iturburu-kodea doan erabiltzeko, aipatzeko eta aldatzeko aukera ematen dizu, baina ez du onartzen kode aldatua eta eratorria iturburu itxiko software komertzial gisa banatzea eta saltzea. Xehetasunetarako, ikusi GNU GPL 3.0 Open Source License[2] lizentziaren testu osoa.&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub Read You-n oinarritutako kode irekiko proiektu bat da, GNU GPL 3.0 kode irekiko lizentziapean[1]. Lizentzia horrek RSS Cat Hub-en iturburu-kodea doan erabiltzea, kontsultatzea eta aldatzea uzten dizu, baina ez du uzten aldatutako eta eratorritako kodea kode itxiko software komertzial gisa banatzea eta saltzea. Xehetasunetarako, kontsultatu GNU GPL 3.0 kode irekiko lizentzia osoa[2].&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Eranskina&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1321,4 +1323,13 @@
     <string name="commute_fb_outro_sam">Izan ezazu egun bikaina eta emankorra! Hurrengo bidaian arte.</string>
     <string name="commute_empty_alex">Egun on! Zure sarrera-ontzia hutsik dago oraintxe.</string>
     <string name="commute_empty_sam">Gehitu zure RSS iturri gogokoenetako batzuk bihar goizeko laburpena entzuteko!</string>
+    <string name="reading_ai_title">IA laburpena, mapa mentala, Deep Read eta eguneroko laburpena</string>
+    <string name="reading_ai_consent_title">Google Gemini erabili horretarako?</string>
+    <string name="reading_ai_consent_message">IA bidezko laburpen bat, mapa mental bat, Deep Read erantzun bat edo eguneroko laburpena idazteko, artikuluaren testua Google Gemini-ra bidaltzen da: artikulu bakoitzeko 12,000 karaktere arte eta, eguneroko laburpenerako, 2,000 karaktereko 20 artikulu arte. Deep Read-en zure galderak eta orain arteko txata ere bidaltzen dira. Zure irakurketa-historia eta jarioen izenak ez dira bidaltzen. Ezetz esaten baduzu, laburpenak eta mapa mentalak telefono honetako lineaz kanpoko bertsioa erabiltzen du, eta Deep Read eta eguneroko laburpena desaktibatuta geratzen dira. Ezarpenak, Pribatutasuna atalean alda dezakezu.</string>
+    <string name="reading_ai_consent_agree">Onartu</string>
+    <string name="reading_ai_consent_later">Orain ez</string>
+    <string name="reading_ai_declined_message">IA desaktibatuta dago irakurtzeko. Aktibatu Ezarpenak, Pribatutasuna atalean, eguneroko laburpena idazteko.</string>
+    <string name="report_ai_answer">Salatu IA honen erantzuna</string>
+    <string name="report_ai_subject">IAren erantzun baten salaketa RSS Cat Hub-en</string>
+    <string name="report_ai_body">Azaldu zer zegoen gaizki IAren erantzunean. Ez sartu informazio pribaturik.</string>
 </resources>

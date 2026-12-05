@@ -66,4 +66,27 @@ class TosContentTranslatedSourceTest {
     @Test fun theMatcherSeesEnglishMarkup() {
         assertEquals(listOf("<h5>", "</h5>", "<br>"), tags("&lt;h5&gt; x &lt;/h5&gt; <br />"))
     }
+
+    @Test fun noLocaleKeepsTheOldGeminiPromiseOrTheWrongLimit() {
+        val en = tos("values")!!
+        assertTrue("English must name the real 12,000 character limit", en.contains("12,000"))
+        assertTrue("English must not promise a 6,000 character limit for every report", !en.contains("some reports send up to 6,000"))
+        assertTrue("English must not claim the developer collects nothing while data goes to Google", !en.contains("does not collect your reading data"))
+        assertTrue("English must tell the user about the shared-key fallback", en.contains("shared key"))
+        assertTrue("English must give a contact address", en.contains("roy.mobile.dev@gmail.com"))
+    }
+
+    @Test fun everyLocaleHasAContactAddressAndTheNewConsentStrings() {
+        val names = listOf("reading_ai_consent_title", "reading_ai_consent_message", "reading_ai_consent_agree", "reading_ai_consent_later", "reading_ai_declined_message", "report_ai_answer", "report_ai_subject", "report_ai_body")
+        val bad = (listOf("values") + locales).filter { dir ->
+            val x = res.resolve("$dir/strings.xml").takeIf { it.exists() }?.readText() ?: return@filter false
+            (tos(dir)?.contains("roy.mobile.dev@gmail.com") == false) || names.any { n -> !x.contains("name=\"$n\"") }
+        }.filter { it !in setOf("values-night", "values-night-v31", "values-v31") }
+        assertEquals("missing the contact address or a consent string in: $bad", emptyList<String>(), bad)
+    }
+
+    @Test fun noApostropheInTheTermsIsLeftUnescaped() {
+        val bad = (listOf("values") + locales).filter { dir -> tos(dir)?.let { Regex("""(?<!\\)'""").containsMatchIn(it) } == true }
+        assertEquals("an unescaped apostrophe breaks aapt2 in: $bad", emptyList<String>(), bad)
+    }
 }

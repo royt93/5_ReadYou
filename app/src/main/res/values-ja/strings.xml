@@ -137,38 +137,40 @@
     <string name="primary_color_hint">例: #666666 や 666666 など</string>
     <string name="tos_content">
 &lt;h5&gt;プライバシーポリシー&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;お客様のプライバシーを大切にしています。RSS Cat Hubには開発者のサーバーもアカウントもなく、開発者がお客様の閲覧データを収集することはありません。&lt;/p&gt;
+&lt;p&gt;私はお客様のプライバシーを大切にしています。RSS Cat Hubには開発者のサーバーもアカウントもありません。開発者がお客様の閲覧データを受け取ることはありません。アプリが送信する内容は、以下のサービスにのみ送られ、開発者には送られません。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;&lt;b&gt;端末に保存される情報&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;ソース、記事、設定、閲覧履歴は端末上のアプリデータベースに保存されます。入力したWebDAVパスワードは端末内にのみ保存されます。&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;端末に残る情報&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;ソース、記事、設定、閲覧履歴は、端末上のアプリデータベースに保存されます。お客様ご自身のサーバー（WebDAV、Fever、FreshRSS）のパスワードは端末に保存され、入力したサーバーにのみ送信されます。&lt;/p&gt;
 &lt;br/&gt;
-&lt;p&gt;&lt;b&gt;端末外に送信される可能性がある情報&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- 広告：アプリはGoogle AdMobが配信する広告を表示します。お客様の同意がある場合（法律で求められる場合）、Googleとそのパートナーは広告の表示と測定にAdvertising IDおよび端末データを使用することがあります。利用可能な場合、設定 &gt; プライバシーとセキュリティ &gt; 広告の選択肢で選択を変更できます。&lt;/p&gt;
-&lt;p&gt;- Google Gemini（任意、同意するまでオフ）：AI機能を使用すると、その機能に必要なテキストがGoogle Geminiに送信されます。クイズで送信されるのはタイトルと短いプレビューのみです。一部のレポートでは記事の最大6,000文字が送信されます。初回利用前に確認します。&lt;/p&gt;
-&lt;p&gt;- お客様が選択したサーバー：フィードソース、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostrリレー、DNS-over-HTTPSプロバイダーは、お客様の依頼を実行するために必要なリクエストを受け取ります。&lt;/p&gt;
-&lt;p&gt;- Androidバックアップ：AndroidはアプリデータをGoogleアカウントにバックアップする場合があります。これにはお客様自身のGeminiキーが含まれることがあります。&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;端末の外に出る可能性がある情報&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;- 広告：アプリはGoogle AdMobが配信する広告を表示します。GoogleはIPアドレスと広告の操作情報を受け取ります。お客様の同意がある場合（法律で求められる場合）、Googleとそのパートナーは、広告の表示と測定のためにAdvertising IDと端末データを使用することもあります。選択内容は、利用可能な場合、設定 &gt; プライバシーとセキュリティ &gt; 広告の選択で変更でき、Advertising IDはAndroidの設定でリセットできます。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（AI機能、同意するまでオフ）：AI要約、マインドマップ、Deep Readチャット、デイリーダイジェストを初めて開くときに、アプリが確認します。同意すると、記事のテキストがGoogle Geminiに送信されます。送信量は記事1件につき最大12,000文字で、デイリーダイジェストでは最大20件の記事を各2,000文字までです。Deep Readでは、お客様の質問とそれまでのチャットも送信されます。クイズ、ポッドキャストのスクリプト、Oracleの主張、通勤スクリプトで送信されるのは、タイトルと最大500文字の短いプレビューのみで、Oracleと通勤スクリプトは、同意後にバックグラウンドで実行されることがあります。Deep Diveレポートでは、タイトルと最大6,000文字を送信します。これらの機能ごとに個別に確認します。AIの回答はGoogleが生成するため、誤りを含むことがあります。問題がある場合は、回答のフラグ機能で報告してください。ご自身のGeminiキーを設定した場合、リクエストはまずそのキーを使い、キーが制限されたときはアプリの共有キーに切り替わります。Googleは、Geminiの利用規約に基づき、このテキストを保持することがあります。同意しない場合、要約とマインドマップはお使いのスマートフォン上で作成されます。&lt;/p&gt;
+&lt;p&gt;- お客様が選択したサーバー：フィードソース、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostrリレー、DNS-over-HTTPSプロバイダーは、お客様の依頼を実行するために必要なリクエストを受け取ります。新しいフィードごとのサイトアイコンはGoogleのサービスから読み込まれ、そのサービスにはフィードのドメイン名が知られます。一部のフィードやサーバーは、暗号化されない通常のhttpを使用しています。&lt;/p&gt;
+&lt;p&gt;- 端末上の翻訳：記事を初めて翻訳するときに、Google ML Kitが約30 MBの言語モデルをダウンロードします。ML Kitは、端末情報や利用統計をGoogleに送信することがあります。&lt;/p&gt;
+&lt;p&gt;- Androidバックアップ：Androidは、アプリのデータをお客様のGoogleアカウントにバックアップすることがあります。これには、フィード、記事、閲覧履歴、FreshRSSまたはFeverアカウントのログイン情報、ご自身のGeminiキーが含まれます。&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;権限&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;RSS Cat Hubはサービス提供のために次の権限を使用します：&lt;/p&gt;
-&lt;p&gt;- インターネットとネットワーク状態（選択したコンテンツの読み込み）&lt;/p&gt;
-&lt;p&gt;- 通知（任意のキーワード通知とメディア操作）&lt;/p&gt;
-&lt;p&gt;- メディア再生のフォアグラウンドサービス（読み上げとポッドキャスト）&lt;/p&gt;
-&lt;p&gt;- Bluetooth接続（任意、既定でオフ。ヘッドホン接続時に音声を再開）&lt;/p&gt;
-&lt;p&gt;- ローカルネットワークとWi-Fi状態（同一ネットワーク上での任意の端末間同期）&lt;/p&gt;
+&lt;p&gt;RSS Cat Hubは、サービスを提供するために次の権限を使用します。&lt;/p&gt;
+&lt;p&gt;- インターネットとネットワークの状態（お客様が選んだコンテンツを読み込むため）&lt;/p&gt;
+&lt;p&gt;- 通知（任意のキーワードアラートとメディアコントロール）&lt;/p&gt;
+&lt;p&gt;- メディア再生用のフォアグラウンドサービス（読み上げとポッドキャスト、お客様が開始）&lt;/p&gt;
+&lt;p&gt;- Bluetooth接続（任意、初期状態ではオフ。ヘッドホン接続時に今日の通勤ブリーフィングを再生するため）&lt;/p&gt;
+&lt;p&gt;- ローカルネットワーク（任意、同じネットワーク上での端末間同期とSecond Screen）&lt;/p&gt;
 &lt;p&gt;- Advertising ID（広告、必要な場合は同意後のみ）&lt;/p&gt;
-&lt;p&gt;- Wake lock（音声再生と同期を継続）&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
-&lt;h5&gt;サードパーティサービス&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;このポリシーは、RSS Cat Hubと併用するサードパーティサービスには適用されません。利用するサードパーティサービスのプライバシーポリシーは各ウェブサイトで確認できます。&lt;/p&gt;
+&lt;p&gt;- ウェイクロック（音声再生と同期を継続させるため）&lt;/p&gt;
+&lt;p&gt;- Wi-Fiの状態は広告ライブラリによって追加されるもので、アプリ自体は使用しません&lt;/p&gt;
+&lt;br/&gt;
+&lt;h5&gt;サードパーティのサービス&lt;/h5&gt;&lt;br/&gt;
+&lt;p&gt;このポリシーは、お客様がRSS Cat Hubと併用するサードパーティのサービスには適用されません。Google AdMob、Google Gemini、Google ML Kitには、それぞれ独自のプライバシーポリシーがあります。広告パートナーはAdMobの同意フォームに一覧が表示されます。&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;詳細情報&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;詳細については、Google Playのアプリ掲載ページにあるプライバシーポリシーのリンクをご覧ください。&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;お客様のデータは端末に保存され、アプリをアンインストールすると削除されます。Googleアカウントに保存されたバックアップはGoogleが管理します。開発者はお客様のデータのコピーを保持していないため、サーバー上でエクスポートや削除するものはありません。このアプリは子ども向けではありません。質問や問題の報告は、roy.mobile.dev@gmail.com までご連絡ください。完全なプライバシーポリシーへのリンクは、アプリのGoogle Playストアのページに掲載されています。&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;免責事項&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hubはコンテンツ収集ツールのみを提供します。RSS Cat Hubの利用にはお客様の国および地域の法令が適用され、お客様の行為から生じる責任はお客様個人が負うものとします。&lt;/p&gt;
+&lt;p&gt;RSS Cat Hubはコンテンツ収集ツールにすぎません。RSS Cat Hubのご利用は、お住まいの国および地域の法令に従うものとし、お客様の行為によって生じた責任は、お客様ご本人が負うものとします。&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;オープンソースライセンス&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat HubはGNU GPL 3.0 Open Source License[1]に基づくオープンソースプロジェクトです。このライセンスにより、RSS Cat Hubのソースコードを無料で使用、参照、変更できますが、変更または派生したコードをクローズドソースの商用ソフトウェアとして配布、販売することはできません。詳細はGNU GPL 3.0 Open Source License[2]全文をご覧ください。&lt;/p&gt;
+&lt;p&gt;RSS Cat HubはRead Youをベースとしたオープンソースプロジェクトで、GNU GPL 3.0 オープンソースライセンス[1]に基づいています。このライセンスにより、RSS Cat Hubのソースコードを無料で使用、参照、変更できますが、変更または派生したコードをクローズドソースの商用ソフトウェアとして配布、販売することはできません。詳細は、GNU GPL 3.0 オープンソースライセンス[2]の全文をご覧ください。&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;付録&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1311,4 +1313,13 @@
     <string name="commute_fb_outro_sam">素晴らしい生産的な一日をお過ごしください！次の移動でお会いしましょう。</string>
     <string name="commute_empty_alex">おはようございます！現在、受信トレイは空です。</string>
     <string name="commute_empty_sam">お気に入りのRSSソースをいくつか追加して、明日のブリーフィングを聴きましょう！</string>
+    <string name="reading_ai_title">AI要約、マインドマップ、Deep Read、デイリーダイジェスト</string>
+    <string name="reading_ai_consent_title">これにGoogle Geminiを使用しますか？</string>
+    <string name="reading_ai_consent_message">AI要約、マインドマップ、Deep Readの回答、デイリーダイジェストを作成するため、記事のテキストがGoogle Geminiに送信されます。送信量は記事1件につき最大12,000文字で、デイリーダイジェストでは最大20件の記事を各2,000文字までです。Deep Readでは、お客様の質問とそれまでのチャットも送信されます。閲覧履歴とフィード名は送信されません。同意しない場合、要約とマインドマップはこのスマートフォン上のオフライン版を使用し、Deep Readとデイリーダイジェストはオフのままになります。この設定は、設定 &gt; プライバシーで変更できます。</string>
+    <string name="reading_ai_consent_agree">同意する</string>
+    <string name="reading_ai_consent_later">今はしない</string>
+    <string name="reading_ai_declined_message">読書でのAIはオフです。デイリーダイジェストを作成するには、設定 &gt; プライバシーでオンにしてください。</string>
+    <string name="report_ai_answer">このAIの回答を報告</string>
+    <string name="report_ai_subject">RSS Cat HubのAIの回答を報告</string>
+    <string name="report_ai_body">AIの回答のどこに問題があったかを記入してください。個人情報は含めないでください。</string>
 </resources>

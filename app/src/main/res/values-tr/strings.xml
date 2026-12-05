@@ -166,38 +166,40 @@
     <string name="interaction">Etkileşim</string>
     <string name="tos_content">
 &lt;h5&gt;Gizlilik Politikası&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Gizliliğinizi ciddiye alıyorum. RSS Cat Hub\'ın geliştirici sunucusu ve hesabı yoktur; geliştirici okuma verilerinizi toplamaz.&lt;/p&gt;
+&lt;p&gt;Gizliliğinizi ciddiye alıyorum. RSS Cat Hub\'ın geliştirici sunucusu ve hesabı yoktur. Geliştirici okuma verilerinizi almaz: uygulamanın gönderdikleri aşağıda listelenen hizmetlere gider, asla geliştiriciye gitmez.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Cihazınızda kalanlar&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;Kaynaklarınız, makaleleriniz, ayarlarınız ve okuma geçmişiniz cihazınızdaki uygulama veritabanında saklanır. Girdiğiniz WebDAV parolası yalnızca cihazda saklanır.&lt;/p&gt;
+&lt;p&gt;Kaynaklarınız, makaleleriniz, ayarlarınız ve okuma geçmişiniz cihazınızdaki uygulama veritabanında saklanır. Kendi sunucularınızın (WebDAV, Fever, FreshRSS) parolaları cihazda saklanır ve yalnızca girdiğiniz sunucuya gönderilir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;Cihazınızdan çıkabilecekler&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;- Reklamlar: uygulama Google AdMob tarafından sunulan reklamları gösterir. Onayınızla (yasanın gerektirdiği yerlerde) Google ve iş ortakları, reklamları göstermek ve ölçmek için Advertising ID\'nizi ve cihaz verilerinizi kullanabilir. Seçiminizi, sunulduğu yerlerde Ayarlar &gt; Gizlilik &amp; Güvenlik &gt; Reklam seçenekleri bölümünden değiştirebilirsiniz.&lt;/p&gt;
-&lt;p&gt;- Google Gemini (isteğe bağlı, siz onaylayana kadar kapalı): bir yapay zeka özelliğini kullanırsanız gereken metin Google Gemini\'ye gönderilir. Bir test yalnızca başlığı ve kısa bir önizlemeyi gönderir; bazı raporlar makalenin en fazla 6.000 karakterini gönderir. İlk kullanımdan önce size sorulur.&lt;/p&gt;
-&lt;p&gt;- Seçtiğiniz sunucular: besleme kaynaklarınız, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr röleleri ve DNS-over-HTTPS sağlayıcıları, istediğiniz işlemi yapmak için gereken istekleri alır.&lt;/p&gt;
-&lt;p&gt;- Android yedekleme: Android, kendi Gemini anahtarınızı da içerebilen uygulama verilerini Google hesabınıza yedekleyebilir.&lt;/p&gt;
+&lt;p&gt;- Reklamlar: uygulama Google AdMob tarafından sunulan reklamları gösterir. Google IP adresinizi ve reklam etkileşimlerinizi alır. Onayınızla (yasanın gerektirdiği yerlerde) Google ve iş ortakları, reklamları göstermek ve ölçmek için Advertising ID\'nizi ve cihaz verilerinizi de kullanabilir. Seçiminizi, sunulduğu yerlerde Ayarlar &gt; Gizlilik &amp; Güvenlik &gt; Reklam seçenekleri bölümünden değiştirebilir ve Advertising ID\'yi Android ayarlarından sıfırlayabilirsiniz.&lt;/p&gt;
+&lt;p&gt;- Google Gemini (yapay zeka özellikleri, siz kabul edene kadar kapalı): bir AI özeti, zihin haritası, Derin Okuma sohbeti veya günlük özeti ilk kez açtığınızda uygulama sorar. Kabul ederseniz makale metni Google Gemini\'ye gönderilir: makale başına en fazla 12.000 karakter, günlük özet için ise her biri 2.000 karakterlik en fazla 20 makale. Derin Okumada soru ve o ana kadarki sohbetiniz de gönderilir. Sınavlar, podcast metinleri, Oracle iddiaları ve yolculuk metinleri yalnızca başlıkları ve her biri en fazla 500 karakterlik kısa önizlemeleri gönderir; Oracle ve yolculuk metinleri siz kabul ettikten sonra arka planda çalışabilir. Deep Dive raporları başlığı ve en fazla 6.000 karakteri gönderir. Bunların her biri kendi sorusunu sorar. Yapay zeka yanıtları Google tarafından üretilir ve yanlış olabilir: bildirmek için yanıttaki bayrağı kullanın. Kendi Gemini anahtarınızı girerseniz istekler önce onu kullanır, sizinki sınırlandığında uygulamanın ortak anahtarına geçer. Google bu metni Gemini şartları uyarınca saklayabilir. Hayır derseniz özetler ve zihin haritaları telefonunuzda oluşturulur.&lt;/p&gt;
+&lt;p&gt;- Seçtiğiniz sunucular: haber kaynaklarınız, FreshRSS, Miniflux, Nextcloud/WebDAV, Bluesky, Nostr röleleri ve DNS-over-HTTPS sağlayıcıları, istediğiniz işi yapmak için gereken istekleri alır. Her yeni kaynağın site simgesi, kaynağın alan adını gören bir Google hizmetinden yüklenir. Bazı kaynaklar ve sunucular şifrelenmemiş düz http kullanır.&lt;/p&gt;
+&lt;p&gt;- Cihaz üzerinde çeviri: bir makaleyi ilk kez çevirdiğinizde Google ML Kit yaklaşık 30 MB\'lık bir dil modeli indirir. ML Kit, Google\'a cihaz bilgisi ve kullanım istatistikleri gönderebilir.&lt;/p&gt;
+&lt;p&gt;- Android yedekleme: Android uygulama verilerini Google hesabınıza yedekleyebilir. Buna kaynaklarınız, makaleleriniz ve okuma geçmişiniz, FreshRSS veya Fever hesaplarının giriş bilgileri ve kendi Gemini anahtarınız dahildir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;İzinler&lt;/b&gt;&lt;/p&gt;
-&lt;p&gt;RSS Cat Hub hizmeti sağlamak için şu izinleri kullanır:&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub hizmeti sunmak için şu izinleri kullanır:&lt;/p&gt;
 &lt;p&gt;- İnternet ve ağ durumu (seçtiğiniz içeriği yüklemek için)&lt;/p&gt;
 &lt;p&gt;- Bildirimler (isteğe bağlı anahtar kelime uyarıları ve medya denetimleri)&lt;/p&gt;
-&lt;p&gt;- Medya oynatma için ön plan hizmeti (sesli okuma ve podcast\'ler)&lt;/p&gt;
-&lt;p&gt;- Bluetooth bağlantısı (isteğe bağlı, varsayılan olarak kapalı; kulaklık bağlandığında sesi sürdürmek için)&lt;/p&gt;
-&lt;p&gt;- Yerel ağ ve Wi-Fi durumu (aynı ağdaki cihazlar arasında isteğe bağlı eşitleme)&lt;/p&gt;
+&lt;p&gt;- Medya oynatma için ön plan hizmeti (sesli okuma ve podcast\'ler, sizin başlattığınız)&lt;/p&gt;
+&lt;p&gt;- Bluetooth bağlantısı (isteğe bağlı, varsayılan olarak kapalı; kulaklık bağlandığında bugünün yolculuk özetini çalmak için)&lt;/p&gt;
+&lt;p&gt;- Yerel ağ (aynı ağdaki cihazlar arasında isteğe bağlı eşitleme ve Second Screen)&lt;/p&gt;
 &lt;p&gt;- Advertising ID (reklamlar, gerekli olan yerlerde yalnızca onaydan sonra)&lt;/p&gt;
-&lt;p&gt;- Uyanık tutma kilidi (ses oynatmanın ve eşitlemenin çalışmasını sürdürür)&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;- Wake lock (ses oynatmanın ve eşitlemenin çalışmasını sürdürür)&lt;/p&gt;
+&lt;p&gt;- Wi-Fi durumu bir reklam kitaplığı tarafından eklenir ve uygulamanın kendisi tarafından kullanılmaz&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Üçüncü Taraf Hizmetleri&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Bu politika, RSS Cat Hub ile birlikte kullandığınız üçüncü taraf hizmetleri için geçerli değildir. Kullandığınız üçüncü taraf hizmetlerinin gizlilik politikalarını web sitelerinden inceleyebilirsiniz.&lt;/p&gt;
+&lt;p&gt;Bu politika, RSS Cat Hub ile birlikte kullandığınız üçüncü taraf hizmetleri için geçerli değildir. Google AdMob, Google Gemini ve Google ML Kit\'in kendi gizlilik politikaları vardır. Reklam ortakları AdMob onay formunda listelenir.&lt;/p&gt;
 &lt;br/&gt;
 &lt;h5&gt;Daha fazla bilgi&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;Ayrıntılar için uygulamanın Google Play sayfasındaki gizlilik politikası bağlantısına bakın.&lt;/p&gt;
-&lt;br/&gt;&lt;br/&gt;
+&lt;p&gt;Verileriniz cihazınızda kalır ve uygulamayı kaldırmak onları siler; Google hesabınızdaki yedekleri Google yönetir. Geliştirici verilerinizin bir kopyasını tutmaz, bu nedenle bir sunucuda dışa aktarılacak veya silinecek bir şey yoktur. Uygulama çocuklara yönelik değildir. Soru sormak veya sorun bildirmek için roy.mobile.dev@gmail.com adresine yazın. Gizlilik politikasının tamamının bağlantısı uygulamanın Google Play sayfasındadır.&lt;/p&gt;
+&lt;br/&gt;
 &lt;h5&gt;Sorumluluk Reddi&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;RSS Cat Hub yalnızca bir içerik toplama aracıdır. RSS Cat Hub kullanımınız ülkenizin ve bölgenizin yasa ve düzenlemelerine tabidir ve eylemlerinizden doğan her türlü sorumluluk şahsen size aittir.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Açık Kaynak Lisansı&lt;/h5&gt;&lt;br/&gt;
-&lt;p&gt;RSS Cat Hub, GNU GPL 3.0 Açık Kaynak Lisansı[1] altında açık kaynaklı bir projedir; bu lisans RSS Cat Hub\'ın kaynak kodunu ücretsiz olarak kullanmanıza, referans almanıza ve değiştirmenize izin verir, ancak değiştirilmiş ve türetilmiş kodun kapalı kaynaklı ticari yazılım olarak dağıtılmasına ve satılmasına izin vermez. Ayrıntılar için lütfen GNU GPL 3.0 Açık Kaynak Lisansı[2] metninin tamamına bakın.&lt;/p&gt;
+&lt;p&gt;RSS Cat Hub, GNU GPL 3.0 Açık Kaynak Lisansı[1] altında Read You tabanlı açık kaynaklı bir projedir; bu lisans RSS Cat Hub\'ın kaynak kodunu ücretsiz olarak kullanmanıza, referans almanıza ve değiştirmenize izin verir, ancak değiştirilmiş ve türetilmiş kodun kapalı kaynaklı ticari yazılım olarak dağıtılmasına ve satılmasına izin vermez. Ayrıntılar için lütfen GNU GPL 3.0 Açık Kaynak Lisansı\'nın tamamına[2] bakın.&lt;/p&gt;
 &lt;br/&gt;&lt;br/&gt;
 &lt;h5&gt;Ek&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;- [1] https://github.com/Ashinch/ReadYou&lt;/p&gt;
@@ -1322,4 +1324,13 @@
     <string name="commute_fb_outro_sam">Harika ve verimli bir gün dilerim! Bir sonraki yolculukta görüşürüz.</string>
     <string name="commute_empty_alex">Günaydın! Gelen kutun şu anda boş.</string>
     <string name="commute_empty_sam">Yarınki özeti dinlemek için favori RSS kaynaklarından birkaçını ekle!</string>
+    <string name="reading_ai_title">AI özeti, zihin haritası, Derin Okuma ve günlük özet</string>
+    <string name="reading_ai_consent_title">Bunun için Google Gemini kullanılsın mı?</string>
+    <string name="reading_ai_consent_message">AI özeti, zihin haritası, Derin Okuma yanıtı veya günlük özet yazmak için makale metni Google Gemini\'ye gönderilir: makale başına en fazla 12.000 karakter, günlük özet için ise her biri 2.000 karakterlik en fazla 20 makale. Derin Okumada soru ve o ana kadarki sohbetiniz de gönderilir. Okuma geçmişiniz ve kaynak adları gönderilmez. Hayır derseniz özet ve zihin haritası bu telefondaki çevrimdışı sürümü kullanır; Derin Okuma ve günlük özet kapalı kalır. Bunu Ayarlar, Gizlilik bölümünden değiştirebilirsiniz.</string>
+    <string name="reading_ai_consent_agree">Kabul et</string>
+    <string name="reading_ai_consent_later">Şimdi değil</string>
+    <string name="reading_ai_declined_message">Okuma için AI kapalı. Günlük özet yazmak için Ayarlar, Gizlilik bölümünden açın.</string>
+    <string name="report_ai_answer">Bu AI yanıtını bildir</string>
+    <string name="report_ai_subject">RSS Cat Hub\'da bir AI yanıtını bildir</string>
+    <string name="report_ai_body">Lütfen AI yanıtında neyin yanlış olduğunu açıklayın. Özel bilgi eklemeyin.</string>
 </resources>
