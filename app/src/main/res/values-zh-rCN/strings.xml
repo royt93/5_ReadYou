@@ -130,7 +130,7 @@
 &lt;p&gt;- Advertising ID（广告，仅在需要的地区经同意后使用）&lt;/p&gt;
 &lt;p&gt;- 唤醒锁（保持音频播放和同步持续运行）&lt;/p&gt;
 &lt;p&gt;- Wi-Fi 状态由广告库添加，应用本身不使用&lt;/p&gt;
-    &lt;p&gt;- 其他权限（振动、Google 广告与归因服务、Play 安装引荐来源）由广告库和 Play 库添加；应用仅将其用于广告以及检查安装方式&lt;/p&gt;
+    &lt;p&gt;- 其他权限（振动、Google 广告与归因服务、Play 安装引荐来源、Play 许可检查）由广告库和 Play 库添加；应用仅将其用于广告以及检查安装方式&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;第三方服务&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;本政策不适用于你与 RSS Cat Hub 搭配使用的第三方服务。Google AdMob、Google Gemini 和 Google ML Kit 有各自的隐私政策。广告合作伙伴列在 AdMob 同意表单中。&lt;/p&gt;

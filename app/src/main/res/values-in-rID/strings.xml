@@ -125,7 +125,7 @@
 &lt;p&gt;- Advertising ID (iklan, hanya setelah persetujuan jika diwajibkan)&lt;/p&gt;
 &lt;p&gt;- Wake lock (menjaga pemutaran audio dan sinkronisasi tetap berjalan)&lt;/p&gt;
 &lt;p&gt;- Status Wi-Fi ditambahkan oleh pustaka iklan dan tidak digunakan oleh aplikasi itu sendiri&lt;/p&gt;
-    &lt;p&gt;- Izin lain (getaran, layanan iklan dan atribusi Google, referer instalasi Play) ditambahkan oleh pustaka iklan dan Play; aplikasi hanya memakainya untuk iklan dan untuk memeriksa cara aplikasi dipasang&lt;/p&gt;
+    &lt;p&gt;- Izin lain (getaran, layanan iklan dan atribusi Google, referer instalasi Play, pemeriksaan lisensi Play) ditambahkan oleh pustaka iklan dan Play; aplikasi hanya memakainya untuk iklan dan untuk memeriksa cara aplikasi dipasang&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Layanan Pihak Ketiga&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Kebijakan ini tidak berlaku untuk layanan pihak ketiga yang Anda gunakan bersama RSS Cat Hub. Google AdMob, Google Gemini, dan Google ML Kit memiliki kebijakan privasi masing-masing. Mitra iklan tercantum dalam formulir persetujuan AdMob.&lt;/p&gt;

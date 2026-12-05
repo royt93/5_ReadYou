@@ -210,7 +210,7 @@
 &lt;p&gt;- Advertising ID（廣告，唯於須同意之處經許可後用）&lt;/p&gt;
 &lt;p&gt;- 喚醒鎖（使音訊播放與同步不輟）&lt;/p&gt;
 &lt;p&gt;- Wi-Fi 狀態乃廣告程式庫所增，本應用自身不用&lt;/p&gt;
-    &lt;p&gt;- 他權限（震動、Google 廣告與歸因服務、Play 安裝來源）由廣告與 Play 函式庫所增；本應用僅用於廣告及核驗安裝之途&lt;/p&gt;
+    &lt;p&gt;- 他權限（震動、Google 廣告與歸因服務、Play 安裝來源、Play 授權核驗）由廣告與 Play 函式庫所增；本應用僅用於廣告及核驗安裝之途&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;第三方服務&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;本政策不適用於汝與 RSS Cat Hub 並用之第三方服務。Google AdMob、Google Gemini 及 Google ML Kit 各有其隱私政策。廣告夥伴列於 AdMob 同意表單。&lt;/p&gt;

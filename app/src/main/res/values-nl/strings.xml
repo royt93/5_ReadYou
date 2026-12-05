@@ -26,7 +26,7 @@
 &lt;p&gt;- Advertising ID (advertenties, alleen na toestemming waar vereist)&lt;/p&gt;
 &lt;p&gt;- Wake lock (houdt audioweergave en synchronisatie draaiende)&lt;/p&gt;
 &lt;p&gt;- De wifistatus wordt toegevoegd door een advertentiebibliotheek en wordt niet door de app zelf gebruikt&lt;/p&gt;
-    &lt;p&gt;- Andere machtigingen (trillen, Google-advertentie- en attributiediensten, Play-installatiereferrer) worden toegevoegd door de advertentie- en Play-bibliotheken; de app gebruikt ze alleen voor advertenties en om te controleren hoe ze is geïnstalleerd&lt;/p&gt;
+    &lt;p&gt;- Andere machtigingen (trillen, Google-advertentie- en attributiediensten, Play-installatiereferrer, Play-licentiecontrole) worden toegevoegd door de advertentie- en Play-bibliotheken; de app gebruikt ze alleen voor advertenties en om te controleren hoe ze is geïnstalleerd&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Diensten van derden&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Dit beleid is niet van toepassing op diensten van derden die je met RSS Cat Hub gebruikt. Google AdMob, Google Gemini en Google ML Kit hebben hun eigen privacybeleid. Advertentiepartners staan vermeld in het AdMob-toestemmingsformulier.&lt;/p&gt;

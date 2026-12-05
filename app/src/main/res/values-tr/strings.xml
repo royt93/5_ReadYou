@@ -188,7 +188,7 @@
 &lt;p&gt;- Advertising ID (reklamlar, gerekli olan yerlerde yalnızca onaydan sonra)&lt;/p&gt;
 &lt;p&gt;- Wake lock (ses oynatmanın ve eşitlemenin çalışmasını sürdürür)&lt;/p&gt;
 &lt;p&gt;- Wi-Fi durumu bir reklam kitaplığı tarafından eklenir ve uygulamanın kendisi tarafından kullanılmaz&lt;/p&gt;
-    &lt;p&gt;- Diğer izinler (titreşim, Google reklam ve ilişkilendirme hizmetleri, Play yükleme referansı) reklam ve Play kitaplıkları tarafından eklenir; uygulama bunları yalnızca reklamlar ve nasıl yüklendiğini denetlemek için kullanır&lt;/p&gt;
+    &lt;p&gt;- Diğer izinler (titreşim, Google reklam ve ilişkilendirme hizmetleri, Play yükleme referansı, Play lisans denetimi) reklam ve Play kitaplıkları tarafından eklenir; uygulama bunları yalnızca reklamlar ve nasıl yüklendiğini denetlemek için kullanır&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Üçüncü Taraf Hizmetleri&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Bu politika, RSS Cat Hub ile birlikte kullandığınız üçüncü taraf hizmetleri için geçerli değildir. Google AdMob, Google Gemini ve Google ML Kit\'in kendi gizlilik politikaları vardır. Reklam ortakları AdMob onay formunda listelenir.&lt;/p&gt;

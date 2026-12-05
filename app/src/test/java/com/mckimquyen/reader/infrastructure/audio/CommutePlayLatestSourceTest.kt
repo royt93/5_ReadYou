@@ -21,11 +21,11 @@ class CommutePlayLatestSourceTest {
     }
 
     @Test fun theBranchGoesForegroundFirst_thenStartsThePlayback() {
-        assertTrue(playLatestBranch.contains("startForeground("))
+        assertTrue(playLatestBranch.contains("startForegroundNow("))
         assertTrue(playLatestBranch.contains("resumeOrPlayLatestEpisode()"))
         assertTrue(
             "startForeground must come first: Android gives a service a few seconds to do it",
-            playLatestBranch.indexOf("startForeground(") < playLatestBranch.indexOf("resumeOrPlayLatestEpisode()"),
+            playLatestBranch.indexOf("startForegroundNow(") < playLatestBranch.indexOf("resumeOrPlayLatestEpisode()"),
         )
     }
 

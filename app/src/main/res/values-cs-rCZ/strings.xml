@@ -130,7 +130,7 @@
 &lt;p&gt;- Advertising ID (reklamy, pouze po souhlasu tam, kde je vyžadován)&lt;/p&gt;
 &lt;p&gt;- Zámek buzení (udržuje přehrávání zvuku a synchronizaci v chodu)&lt;/p&gt;
 &lt;p&gt;- Stav Wi-Fi přidává reklamní knihovna a samotná aplikace jej nepoužívá&lt;/p&gt;
-    &lt;p&gt;- Další oprávnění (vibrace, reklamní a atribuční služby Google, referrer instalace z Play) přidávají reklamní knihovny a Play; aplikace je používá jen pro reklamy a ke zjištění, jak byla nainstalována&lt;/p&gt;
+    &lt;p&gt;- Další oprávnění (vibrace, reklamní a atribuční služby Google, referrer instalace z Play, kontrola licence z Play) přidávají reklamní knihovny a Play; aplikace je používá jen pro reklamy a ke zjištění, jak byla nainstalována&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Služby třetích stran&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Tyto zásady se nevztahují na služby třetích stran, které používáte s RSS Cat Hub. Google AdMob, Google Gemini a Google ML Kit mají vlastní zásady ochrany osobních údajů. Reklamní partneři jsou uvedeni ve formuláři souhlasu AdMob.&lt;/p&gt;

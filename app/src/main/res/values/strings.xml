@@ -178,7 +178,7 @@
 &lt;p&gt;- Advertising ID (ads, only after consent where required)&lt;/p&gt;
 &lt;p&gt;- Wake lock (keeps audio playback and sync running)&lt;/p&gt;
 &lt;p&gt;- Wi-Fi state is added by an ad library and is not used by the app itself&lt;/p&gt;
-    &lt;p&gt;- Other permissions (vibration, Google ad and attribution services, Play install referrer) are added by the ad and Play libraries; the app uses them only for ads and for checking how it was installed&lt;/p&gt;
+    &lt;p&gt;- Other permissions (vibration, Google ad and attribution services, Play install referrer, Play licence check) are added by the ad and Play libraries; the app uses them only for ads and for checking how it was installed&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Third Party Services&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;This policy does not apply to third-party services that you use with RSS Cat Hub. Google AdMob, Google Gemini and Google ML Kit have their own privacy policies. Ad partners are listed in the AdMob consent form.&lt;/p&gt;

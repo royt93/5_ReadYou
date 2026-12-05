@@ -163,7 +163,7 @@
 &lt;p&gt;- Advertising ID (annoncer, kun efter samtykke, hvor det kræves)&lt;/p&gt;
 &lt;p&gt;- Wake lock (holder lydafspilning og synkronisering kørende)&lt;/p&gt;
 &lt;p&gt;- Wi-Fi-status tilføjes af et annoncebibliotek og bruges ikke af selve appen&lt;/p&gt;
-    &lt;p&gt;- Andre tilladelser (vibration, Googles annonce- og attributionstjenester, Play-installationsreferrer) tilføjes af annonce- og Play-bibliotekerne; appen bruger dem kun til annoncer og til at kontrollere, hvordan den blev installeret&lt;/p&gt;
+    &lt;p&gt;- Andre tilladelser (vibration, Googles annonce- og attributionstjenester, Play-installationsreferrer, Play-licenskontrol) tilføjes af annonce- og Play-bibliotekerne; appen bruger dem kun til annoncer og til at kontrollere, hvordan den blev installeret&lt;/p&gt;
     &lt;br/&gt;
 &lt;h5&gt;Tredjepartstjenester&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Denne politik gælder ikke for tredjepartstjenester, som du bruger sammen med RSS Cat Hub. Google AdMob, Google Gemini og Google ML Kit har deres egne privatlivspolitikker. Annoncepartnere er angivet i AdMobs samtykkeformular.&lt;/p&gt;

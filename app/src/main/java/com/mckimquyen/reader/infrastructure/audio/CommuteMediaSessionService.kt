@@ -300,10 +300,9 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent != null && !isInternal(this, intent)) {
             Log.w(TAG, "Ignored a control intent from outside the app")
-            val idle = audioPlayer.playerState.value.episode == null
-            if (idle && (intent.action == ACTION_PLAY || intent.action == ACTION_PLAY_LATEST)) {
-                // startForegroundService() crashes the app unless startForeground() runs, so go foreground and leave at once.
-                startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.commute_cast_title), "", isPlaying = false))
+            if (!inForeground) {
+                // startForegroundService() crashes the app unless startForeground() runs, whatever the action was, so go foreground and leave at once.
+                startForegroundNow(buildNotification(getString(R.string.commute_cast_title), "", isPlaying = false))
                 stopServiceGracefully()
             }
             return START_NOT_STICKY
@@ -320,11 +319,11 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
             ACTION_PLAY -> {
                 publishMetadata(title, subtitle)
                 val notification = buildNotification(title, subtitle, isPlaying = true)
-                startForeground(NOTIFICATION_ID, notification)
+                startForegroundNow(notification)
             }
             ACTION_PLAY_LATEST -> {
                 // Go foreground first: a service started this way has only a few seconds to do so.
-                startForeground(NOTIFICATION_ID, buildNotification(title, subtitle, isPlaying = true))
+                startForegroundNow(buildNotification(title, subtitle, isPlaying = true))
                 resumeOrPlayLatestEpisode()
             }
             ACTION_PAUSE -> {
@@ -345,9 +344,17 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
         return START_NOT_STICKY
     }
 
+    private var inForeground = false
+
+    private fun startForegroundNow(notification: Notification) {
+        startForeground(NOTIFICATION_ID, notification)
+        inForeground = true
+    }
+
     private fun stopServiceGracefully() {
         updatePlaybackState(PlaybackStateCompat.STATE_STOPPED)
         stopForeground(STOP_FOREGROUND_REMOVE)
+        inForeground = false
         stopSelf()
     }
 

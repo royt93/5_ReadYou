@@ -5,10 +5,12 @@
         <exclude domain="sharedpref" path="pairing_store.xml" />
         <exclude domain="sharedpref" path="webdav_backup_prefs.xml" />
         <exclude domain="sharedpref" path="loitp_admob.xml" />
+        <exclude domain="sharedpref" path="commute_service_guard.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="pairing_store.xml" />
         <exclude domain="sharedpref" path="webdav_backup_prefs.xml" />
         <exclude domain="sharedpref" path="loitp_admob.xml" />
+        <exclude domain="sharedpref" path="commute_service_guard.xml" />
     </device-transfer>
 </data-extraction-rules>
