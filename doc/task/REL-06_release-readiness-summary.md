@@ -229,7 +229,7 @@ Thay cho `20261139`; chứa: chặn người gọi ngoài vào `CommuteMediaSess
 - Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
 - Manifest: `versionCode=20261140`, `versionName=2026.11.40`, không `debuggable`/`testOnly`, 17 quyền, 3 service `mediaPlayback`. `CommuteMediaSessionService` vẫn `exported=true` (cần cho Android Auto), nay có token ở `onStartCommand`.
 - Dex: chỉ 4 ID AdMob `ca-app-pub-3004713799155145/…` và App ID mẫu `…0000~0000`; không `TrustAll`; ELF `0x4000` ở 4 thư viện native.
-- JVM đầy đủ: 4462 test, 0 fail, 0 skipped; lint `devDebug` 0 errors, 2367 warnings. Mutation: xoá dòng quyền ở `de-rDE` làm 3 test ToS đỏ; bỏ nhánh `idle` hoặc tạo intent không qua `internalIntent` làm `CommuteServiceCallerGuardTest` đỏ.
+- JVM đầy đủ: 4462 test, 0 fail, 0 skipped; lint `devDebug` 0 errors, 2367 warnings. Mutation đã chạy: xoá dòng quyền ở `de-rDE` làm 3 test ToS đỏ. **Chưa chạy mutation cho `CommuteServiceCallerGuardTest`** (chưa chứng minh test đỏ khi bỏ nhánh chặn hoặc khi tạo intent không qua `internalIntent`); test này mới chỉ được thấy xanh.
 
 **Thử trên S24U `R5CX613VZBR` (2026-12-05, chỉ S24U, `--user 0`):**
 - Bạn nói S24U đã nằm trong danh sách test device, nhưng md5(android_id) của S24U **không có** trong `ADMOB_TEST_DEVICE_IDS` (27 mục, tôi đối chiếu bằng cách tính, cách này cũng không khớp Pixel dù Pixel nhận test ad, nên có thể danh sách dùng hash GAID, không phải android_id). Không chứng minh được; vì vậy tôi **tắt Wi-Fi và dữ liệu** trước khi cài và mở, rồi bật lại sau. Logcat toàn lượt: 0 dòng `Ads`, tức là không có yêu cầu quảng cáo nào đi ra, không `FATAL`.
