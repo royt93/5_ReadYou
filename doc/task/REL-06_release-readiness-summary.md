@@ -220,3 +220,22 @@ Thay cho `20261138`; thêm hộp chọn lý do (sai/gây hiểu lầm, xúc ph�
 - Cài đè lên Pixel `2B051FDH3006MU` bằng `bundletool` từ đúng AAB này: `versionCode=20261139`, dữ liệu (feed BBC, 30 bài) giữ nguyên, mở ra Feeds, logcat `This request is sent from a test device`, không `FATAL`, không ID quảng cáo thật.
 - Chưa xem hộp chọn lý do trên máy (nút cờ chỉ hiện khi có kết quả Gemini, cần khoá). Chứng minh bằng `ReportAiDialogTest` 3/3, mutation (nút cờ gửi thẳng) làm 2/3 đỏ.
 - **Audit độc lập 20261138 (SUBMIT) chưa chạy lại cho 20261139.** Diff 20261138→20261139 chỉ có hộp báo cáo, chuỗi và bump version.
+
+## AAB 20261140 (2026-12-05)
+
+Thay cho `20261139`; chứa: chặn người gọi ngoài vào `CommuteMediaSessionService` (intent điều khiển phải mang token riêng của lần cài), dòng quyền do thư viện quảng cáo và Play thêm (`VIBRATE`, `ACCESS_ADSERVICES_*`, install referrer) trong điều khoản 38 locale (36 dịch máy). Commit `50c28d53`.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.651.474 byte, SHA-256 `6b19a598203b90f286d653b5aa9d21f50bf5d36911231f1eabb38c47ae74470b`. `bundleProdRelease`, không `-PallowTestAdIds`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest: `versionCode=20261140`, `versionName=2026.11.40`, không `debuggable`/`testOnly`, 17 quyền, 3 service `mediaPlayback`. `CommuteMediaSessionService` vẫn `exported=true` (cần cho Android Auto), nay có token ở `onStartCommand`.
+- Dex: chỉ 4 ID AdMob `ca-app-pub-3004713799155145/…` và App ID mẫu `…0000~0000`; không `TrustAll`; ELF `0x4000` ở 4 thư viện native.
+- JVM đầy đủ: 4462 test, 0 fail, 0 skipped; lint `devDebug` 0 errors, 2367 warnings. Mutation: xoá dòng quyền ở `de-rDE` làm 3 test ToS đỏ; bỏ nhánh `idle` hoặc tạo intent không qua `internalIntent` làm `CommuteServiceCallerGuardTest` đỏ.
+
+**Thử trên S24U `R5CX613VZBR` (2026-12-05, chỉ S24U, `--user 0`):**
+- Bạn nói S24U đã nằm trong danh sách test device, nhưng md5(android_id) của S24U **không có** trong `ADMOB_TEST_DEVICE_IDS` (27 mục, tôi đối chiếu bằng cách tính, cách này cũng không khớp Pixel dù Pixel nhận test ad, nên có thể danh sách dùng hash GAID, không phải android_id). Không chứng minh được; vì vậy tôi **tắt Wi-Fi và dữ liệu** trước khi cài và mở, rồi bật lại sau. Logcat toàn lượt: 0 dòng `Ads`, tức là không có yêu cầu quảng cáo nào đi ra, không `FATAL`.
+- Cài đè bằng `bundletool` từ đúng AAB; `versionCode=20261139` rồi `20261140`. Welcome, bấm Đồng ý vào Feeds.
+- `back_scenarios.py` trên `20261139`: **19/19** (ngôn ngữ app đặt tạm `en-US`, đã trả về mặc định).
+- Intent từ shell tới service (không có token: `ACTION_PLAY_LATEST` và `ACTION_SKIP_NEXT`): app không crash, service không còn chạy, không foreground, không thông báo, không phát audio. Dòng log `Ignored a control intent` không thấy vì R8 xoá `Log.*`; kết luận dựa vào trạng thái service và không `FATAL`.
+- S24U trả lại: Wi-Fi bật như trước, ngôn ngữ app mặc định, app đã `force-stop`, đang ở launcher. App `20261140` vẫn cài trên S24U.
+- **Chưa kiểm:** quảng cáo, consent UMP và hộp báo cáo AI trên S24U (do cố ý offline); đường đi thông thường của CommuteCast sau khi thêm token (intent nội bộ, PendingIntent thông báo) chỉ có test JVM, chưa bấm thử trên máy.
+
