@@ -186,3 +186,24 @@ Bản rebuild sau sửa Bounty consent, F2 radar, consent-state dismissal, nút 
 - dex: 4 ad unit thật, 0 id mẫu Google, 0 chuỗi `TrustAll`/`trustAllCerts`. 16 KB: 4 thư viện native arm64 đều `0x4000`.
 - `resources.pb`: "RSS Cat Hub" 456 lần, 0 lần "RSS Bear Hub", 0 lần "does not collect any user data"; có hộp đồng ý chung, nút báo cáo AI và email liên hệ trong 38 locale.
 - **Chưa làm:** cài và chạy bản này trên máy; audit độc lập trên bản này; 36 bản dịch ToS là dịch máy, chưa người bản ngữ duyệt (nội dung Bounty cuối được dịch lại, chỉ kiểm bằng một auditor ngôn ngữ).
+
+## AAB 20261138 (2026-12-05)
+
+Thay cho `20261137`; chứa các sửa: nút báo cáo AI trên Oracle và CommuteCast, so link luôn theo dạng đã clean (dedup và Retraction Radar, F1/F2), trạng thái hỏi consent không còn sót khi đóng sheet sớm (R3). Commit `97391404`.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.640.572 byte, SHA-256 `2a3ed5e4182d112322bfcfd7e0b7c4dd2117eb02c87e2d0d87ab67400d9f7a6d`. `bundleProdRelease`, không `-PallowTestAdIds`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest: `versionCode=20261138`, `versionName=2026.11.38`, 3 service `mediaPlayback`; 17 quyền, giống `20261137`.
+- Dex: chỉ ID AdMob `ca-app-pub-3004713799155145/…` (4 ad unit) và App ID mẫu `…0000~0000`; không có `TrustAll`; chuỗi Google sample `3940256099942544` xuất hiện 1 lần (như các bản trước, đã điều tra).
+- ELF `PT_LOAD` căn `0x4000` ở cả 4 thư viện native arm64.
+- JVM đầy đủ: 4452 test, 0 fail, 0 skipped. Lint `devDebug`: 0 errors, 2367 warnings. Lần chạy đầu bị JVM crash native (SIGSEGV luồng OkHttp), chạy lại xanh; nguyên nhân chưa tìm.
+- Audit độc lập (không chạm máy): **SUBMIT**, không blocker. Rủi ro duyệt còn lại: báo cáo AI chỉ qua `mailto:` (rời app); quyền do SDK gộp (`VIBRATE`, `ACCESS_ADSERVICES_*`, referrer) chưa liệt kê trong ToS, cần khớp Data safety.
+
+**Known issue F3 (owner chấp nhận 2026-12-05):** bài mới chỉ khác bài đã lưu ở tham số tracking (cùng link sau khi clean) bị bỏ qua. Sửa đúng cần cột GUID (đổi schema DB), để bản sau.
+**Known issue nhỏ:** Retraction Radar không ghi lịch sử sửa cho bài lưu link thô có `utm` từ thời tắt URL clean (việc đánh dấu "đã xoá" vẫn đúng).
+**Known issue nhỏ:** `CommuteMediaSessionService` exported, không kiểm chứng chỉ người gọi; app khác có thể bắt phát bản mới nhất hoặc đổi chữ thông báo. Không đọc dữ liệu.
+
+**Thử trên Pixel `2B051FDH3006MU` (2026-12-05, chỉ Pixel; app chưa có sẵn nên cài sạch không mất dữ liệu):** `bundletool` cài đúng AAB `2a3ed5e4…9f7a6d`, `versionCode=20261138`. Welcome ghi "RSS Cat Hub"; bấm Đồng ý vào Feeds, không crash. Quảng cáo luôn là test (logcat `This request is sent from a test device`, nhãn "Quảng cáo thử nghiệm"), không thấy ad thật, không `FATAL`. Test ad đóng bằng nút "Tiếp tục đến ứng dụng", không chạm nội dung quảng cáo.
+- `tools/device/back_scenarios.py`: **19/19 đạt** khi ngôn ngữ app là `en-US` (đặt tạm bằng `cmd locale set-app-locales`, đã trả về mặc định).
+- Lần chạy đầu 4/19 là **lỗi của script, không phải của app**: Pixel để tiếng Việt, script nhận màn hình bằng nhãn tiếng Anh ("Privacy & Security", "Accounts"). Một lần bấm tay đóng ad của tôi cũng xen vào lúc đó. Bài học: chạy script này chỉ khi ngôn ngữ app là tiếng Anh.
+- Chưa xem trên máy: hộp consent Gemini, nút báo cáo AI (cần khoá Gemini và có bài); đã có test JVM và compose.
