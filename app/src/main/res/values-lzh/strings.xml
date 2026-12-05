@@ -195,8 +195,8 @@
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;或離汝裝置者&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- 廣告：本應用顯 Google AdMob 所投之廣告。Google 得汝之 IP 位址及廣告互動。經汝許可（法律有求之處），Google 及其夥伴或亦用汝之 Advertising ID 與裝置資料，以顯示並度量廣告。汝可於配置 &gt; 隱私與安全 &gt; 廣告之擇（有則見）改汝之擇，亦可於 Android 配置重設 Advertising ID。&lt;/p&gt;
-&lt;p&gt;- Google Gemini（AI 功能，汝未許則閉）：汝初開 AI 摘要、思維導圖、Deep Read 問答或每日精選時，本應用先詢汝。汝若許之，文章之文送至 Google Gemini：每篇至多 12,000 字；每日精選至多 20 篇，每篇 2,000 字。於 Deep Read，汝之所問及已往之問答亦送焉。測驗、播客腳本、Oracle 斷言及通勤腳本，唯送標題及短預覽，每則至多 500 字；汝許之後，Oracle 與通勤腳本或於後台運行。Deep Dive 報告送標題及至多 6,000 字。此諸項各自另問。AI 之答由 Google 所生，或有謬誤：可以答上之旗標舉報。汝若自設 Gemini 金鑰，請求先用之，汝之金鑰受限，則改用本應用共用之金鑰。Google 或依其 Gemini 條款存此文。汝若不許，摘要與思維導圖則於汝手機上生成。&lt;/p&gt;
-&lt;p&gt;- 汝所擇之伺服器：汝之訂閱來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼及 DNS-over-HTTPS 供應者，受成汝所求之事所需之請求。每新訂閱之網站圖示，載自 Google 一服務，該服務得見訂閱之網域名稱。有訂閱與伺服器用未加密之普通 http。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（AI 功能）：初求 AI 摘要、心智圖、Deep Read 答問、每日彙報或庫藏實體脈絡時，程式必先共詢讀書及庫藏 AI 之許可。許之，摘要、心智圖及 Deep Read 乃傳篇題與正文至多 12,000 字；Deep Read 又傳所問與前談。每日彙報傳至多 20 篇，每篇 2,000 字。庫藏實體脈絡傳檢索詞、訊源名、篇題及每篇至多 280 字之簡介，合至多 20 篇相符之文，惟用使用者自備之 Gemini 金鑰。未許，摘要、心智圖及 Deep Read 皆於本機離線處理；每日彙報及庫藏 AI 脈絡不發請求。問答測驗與播客稿，每篇預覽至多 250 字；Oracle 每篇取至多 500 字；Deep Dive 取篇題及至多 6,000 字。諸功能各有許可之問或開關。既啟 Oracle 或通勤稿，得於背景運行。通勤稿傳篇題及每篇至多 250 字之預覽，且用程式共用金鑰。餘可用自備金鑰者先試自備，遇限得改用共用；庫藏實體脈絡終不用共用金鑰。Google 依其 Gemini 條款處理所傳文字。AI 之答或誤，可循檢舉鈕報之。&lt;/p&gt;
+&lt;p&gt;- 所選伺服器：訊源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼與 DNS-over-HTTPS 供應者，皆收所用功能必需之請求。載入 Google 圖示服務之訊源圖示時，Google 得知訊源網域。關於頁自 GitHub 載圖。若干訊源與伺服器用明文 HTTP，未加密也。&lt;/p&gt;
 &lt;p&gt;- 裝置端翻譯：汝初譯文章時，Google ML Kit 下載約 30 MB 之語言模型。ML Kit 或送裝置資訊及使用統計於 Google。&lt;/p&gt;
 &lt;p&gt;- Android 備份：Android 或將應用資料備份至汝之 Google 帳戶。其中含汝之訂閱來源、文章與閱讀紀錄、FreshRSS 或 Fever 帳戶之登入資料，及汝自有之 Gemini 金鑰。&lt;/p&gt;
 &lt;br/&gt;
@@ -1313,12 +1313,12 @@
     <string name="commute_fb_outro_sam">願君今日安適而多成。後會於下一程。</string>
     <string name="commute_empty_alex">晨安！君之收件匣今空。</string>
     <string name="commute_empty_sam">請增數個所愛之 RSS 源，以聽明晨簡報！</string>
-    <string name="reading_ai_title">AI 摘要、思維導圖、Deep Read 及每日精選</string>
+    <string name="reading_ai_title">讀書及庫藏 AI</string>
     <string name="reading_ai_consent_title">用 Google Gemini 以成此事乎？</string>
-    <string name="reading_ai_consent_message">欲成 AI 摘要、思維導圖、Deep Read 之答或每日精選，文章之文將送至 Google Gemini：每篇至多 12,000 字；每日精選至多 20 篇，每篇 2,000 字。於 Deep Read，汝之所問及已往之問答亦送焉。汝之閱讀紀錄及訂閱名稱不送。汝若不許，摘要與思維導圖用此手機上之離線版，Deep Read 與每日精選仍閉。可於配置 &gt; 隱私改之。</string>
+    <string name="reading_ai_consent_message">許 Google Gemini 處理讀書及庫藏 AI 之文乎？摘要、心智圖及 Deep Read 傳篇題與至多 12,000 字；Deep Read 又傳所問與前談。每日彙報傳至多 20 篇，每篇 2,000 字。庫藏實體脈絡傳檢索詞、訊源名、篇題及每篇至多 280 字之簡介，合至多 20 篇相符之文，惟用自備 Gemini 金鑰。不傳讀史。停用則摘要、心智圖及 Deep Read 於本機離線處理；每日彙報及庫藏 AI 脈絡不發請求。可於設定 &gt; 隱私更之。</string>
     <string name="reading_ai_consent_agree">許</string>
     <string name="reading_ai_consent_later">暫緩</string>
-    <string name="reading_ai_declined_message">閱讀之 AI 已閉。欲成每日精選，請於配置 &gt; 隱私開啟。</string>
+    <string name="reading_ai_declined_message">讀書及庫藏之雲端 AI 已停。欲用每日彙報或庫藏 AI 脈絡，請於設定 &gt; 隱私啟之。</string>
     <string name="report_ai_answer">舉報此 AI 之答</string>
     <string name="report_ai_subject">舉報 RSS Cat Hub 中 AI 之答</string>
     <string name="report_ai_body">請述此 AI 之答有何謬誤。勿附私人資訊。</string>

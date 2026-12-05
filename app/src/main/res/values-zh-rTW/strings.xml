@@ -106,8 +106,8 @@
 &lt;br/&gt;
 &lt;p&gt;&lt;b&gt;可能離開你裝置的內容&lt;/b&gt;&lt;/p&gt;
 &lt;p&gt;- 廣告：應用程式會顯示由 Google AdMob 投放的廣告。Google 會收到你的 IP 位址和廣告互動資訊。經你同意後（在法律要求的地區），Google 及其合作夥伴還可能使用你的 Advertising ID 和裝置資料來顯示和衡量廣告。你可以在設定 &gt; 隱私權與安全性 &gt; 廣告選擇（如有提供）中變更你的選擇，也可以在 Android 設定中重設 Advertising ID。&lt;/p&gt;
-&lt;p&gt;- Google Gemini（AI 功能，在你同意之前保持關閉）：你第一次開啟 AI 摘要、心智圖、Deep Read 對話或每日精選時，應用程式會先徵求你的同意。如果你同意，文章文字會傳送給 Google Gemini：每篇文章最多 12,000 個字元；每日精選最多 20 篇文章，每篇 2,000 個字元。在 Deep Read 中，你的提問和先前的對話也會一併傳送。測驗、Podcast 腳本、Oracle 判斷和通勤腳本只傳送標題和簡短預覽，每則最多 500 個字元；經你同意後，Oracle 和通勤腳本可以在背景執行。Deep Dive 報告會傳送標題和最多 6,000 個字元。以上每項功能都會單獨徵求你的同意。AI 回答由 Google 產生，可能有誤：請使用回答上的標記按鈕進行檢舉。如果你設定了自己的 Gemini 金鑰，請求會優先使用它，在你的金鑰受限時改用應用程式的共用金鑰。Google 可能會依其 Gemini 條款保留這些文字。如果你選擇不同意，摘要和心智圖會在你的手機上產生。&lt;/p&gt;
-&lt;p&gt;- 你選擇的伺服器：你的訂閱來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼站以及 DNS-over-HTTPS 提供者會收到完成你所要求操作所需的請求。每個新訂閱來源的網站圖示從 Google 的服務載入，該服務能看到訂閱來源的網域名稱。部分訂閱來源和伺服器使用未加密的一般 http。&lt;/p&gt;
+&lt;p&gt;- Google Gemini（AI 功能）：首次要求 AI 摘要、心智圖、Deep Read 回答、每日摘要或封存實體背景時，應用程式會詢問是否同意閱讀與封存 AI 的共用設定。同意後，摘要、心智圖與 Deep Read 會傳送文章標題及最多 12,000 個字元的內文。Deep Read 也會傳送您的問題及聊天記錄。每日摘要最多傳送 20 篇文章，每篇 2,000 個字元。封存實體背景會傳送搜尋詞、訂閱來源名稱、標題，以及最多 20 篇相符文章各自最多 280 個字元的描述，且只使用您自己的 Gemini 金鑰。未同意時，摘要、心智圖與 Deep Read 在手機上離線處理；每日摘要與封存 AI 背景不會傳送請求。測驗與 Podcast 腳本的預覽上限是每篇 250 個字元；Oracle 每篇接收最多 500 個字元；Deep Dive 接收標題與最多 6,000 個字元。這些功能有獨立的同意詢問或開關。啟用後，Oracle 與通勤腳本可在背景執行。通勤腳本傳送標題與每篇最多 250 個字元的預覽，並使用應用程式共用金鑰。其他支援您自有金鑰的功能會先嘗試該金鑰，受限時可能改用共用金鑰；封存實體背景從不使用共用金鑰。Google 依 Gemini 條款處理傳送的文字。AI 回答可能出錯，請用檢舉操作回報回答。&lt;/p&gt;
+&lt;p&gt;- 您選擇的伺服器：訂閱來源、FreshRSS、Miniflux、Nextcloud/WebDAV、Bluesky、Nostr 中繼與 DNS-over-HTTPS 供應商，會接收您所使用功能需要的請求。從 Google 圖示服務載入訂閱來源圖示時，Google 會收到來源網域。關於頁面會從 GitHub 載入圖片。有些來源與伺服器使用未加密的普通 HTTP。&lt;/p&gt;
 &lt;p&gt;- 裝置端翻譯：你第一次翻譯文章時，Google ML Kit 會下載約 30 MB 的語言模型。ML Kit 可能會向 Google 傳送裝置資訊和使用統計資料。&lt;/p&gt;
 &lt;p&gt;- Android 備份：Android 可能會將應用程式資料備份到你的 Google 帳號。其中包括你的訂閱來源、文章和閱讀記錄、FreshRSS 或 Fever 帳號的登入資訊，以及你自己的 Gemini 金鑰。&lt;/p&gt;
 &lt;br/&gt;
@@ -1311,12 +1311,12 @@
     <string name="commute_fb_outro_sam">祝你度過美好而有效率的一天！下次通勤再見。</string>
     <string name="commute_empty_alex">早安！你的收件匣目前是空的。</string>
     <string name="commute_empty_sam">新增幾個你喜愛的 RSS 來源，即可收聽明天的簡報！</string>
-    <string name="reading_ai_title">AI 摘要、心智圖、Deep Read 和每日精選</string>
+    <string name="reading_ai_title">閱讀與封存 AI</string>
     <string name="reading_ai_consent_title">為此使用 Google Gemini？</string>
-    <string name="reading_ai_consent_message">要產生 AI 摘要、心智圖、Deep Read 回答或每日精選，文章文字會傳送給 Google Gemini：每篇文章最多 12,000 個字元；每日精選最多 20 篇文章，每篇 2,000 個字元。在 Deep Read 中，你的提問和先前的對話也會一併傳送。你的閱讀記錄和訂閱來源名稱不會傳送。如果你選擇不同意，摘要和心智圖將使用這支手機上的離線版本，Deep Read 和每日精選保持關閉。你可以在設定 &gt; 隱私權中變更。</string>
+    <string name="reading_ai_consent_message">允許 Google Gemini 為閱讀與封存 AI 處理文字嗎？摘要、心智圖與 Deep Read 會傳送文章標題及最多 12,000 個字元。Deep Read 也會傳送您的問題與聊天記錄。每日摘要最多傳送 20 篇文章，每篇 2,000 個字元。封存實體背景會傳送搜尋詞、來源名稱、標題，以及最多 20 篇相符文章各自最多 280 個字元的描述，且只使用您自己的 Gemini 金鑰。不會傳送閱讀歷史。關閉後，摘要、心智圖與 Deep Read 在手機上離線執行；每日摘要與封存 AI 背景不會傳送請求。您可在設定 &gt; 隱私中變更。</string>
     <string name="reading_ai_consent_agree">同意</string>
     <string name="reading_ai_consent_later">暫不</string>
-    <string name="reading_ai_declined_message">閱讀的 AI 功能已關閉。請在設定 &gt; 隱私權中開啟，以產生每日精選。</string>
+    <string name="reading_ai_declined_message">閱讀與封存的雲端 AI 已關閉。如要使用每日摘要或封存 AI 背景，請在設定 &gt; 隱私中啟用。</string>
     <string name="report_ai_answer">檢舉此 AI 回答</string>
     <string name="report_ai_subject">檢舉 RSS Cat Hub 中的 AI 回答</string>
     <string name="report_ai_body">請描述該 AI 回答有什麼問題。請勿包含私人資訊。</string>
