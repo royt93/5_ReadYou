@@ -239,3 +239,24 @@ Thay cho `20261139`; chứa: chặn người gọi ngoài vào `CommuteMediaSess
 - S24U trả lại: Wi-Fi bật như trước, ngôn ngữ app mặc định, app đã `force-stop`, đang ở launcher. App `20261140` vẫn cài trên S24U.
 - **Chưa kiểm:** quảng cáo, consent UMP và hộp báo cáo AI trên S24U (do cố ý offline); đường đi thông thường của CommuteCast sau khi thêm token (intent nội bộ, PendingIntent thông báo) chỉ có test JVM, chưa bấm thử trên máy.
 
+## AAB 20261141 (2026-12-05)
+
+Thay cho `20261140`; sửa theo audit độc lập của `20261140` (S1, S2, S4 và một dòng ToS). Commit `c00b7ddd`.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.651.877 byte, SHA-256 `403ca6bb16e2c18cef632bf18799f78de4e86b70c56167fa39ef6bf558d14d96`. `bundleProdRelease`, không `-PallowTestAdIds`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch. Manifest `versionCode=20261141`, `versionName=2026.11.41`, 17 quyền, 3 service `mediaPlayback`. Dex: chỉ 4 ID AdMob `ca-app-pub-3004713799155145/…` và App ID mẫu `…0000~0000`; không `TrustAll`; có `commute_service_guard` và `extra_guard_token`. ELF `0x4000`.
+- **S1 đã sửa:** nhánh từ chối giờ dùng cờ `inForeground`: nếu service chưa ở foreground thì `startForeground` rồi dừng, với **mọi** action (trước đây chỉ `PLAY`/`PLAY_LATEST` và chỉ khi chưa có tập). Chỉ `startForegroundNow` được gọi `startForeground`.
+- **S2 đã sửa:** `commute_service_guard.xml` loại khỏi `backup_rules.xml` (1) và `data_extraction_rules.xml` (cloud-backup + device-transfer, 2).
+- **S4 đã sửa:** `CommuteServiceCallerGuardTest` 9 test, quét toàn `src/main` thay vì một file, và kiểm cờ, backup. **Mutation đã chạy:** đổi điều kiện `if (!inForeground)` thành `if (intent.action == ACTION_PLAY)` và bỏ loại trừ backup làm 3 test đỏ (`anOutsiderCannotStopPlaybackThatIsRunning`, `anOutsideIntentOfAnyActionLeavesNoUnstartedForegroundService`, `theTokenFileIsKeptOutOfEveryBackupPath`); file khôi phục giống hệt. Đã sửa luôn `CommutePlayLatestSourceTest` cho khớp helper.
+- **Điều khoản:** dòng quyền thêm `Play licence check` (`CHECK_LICENSE`) ở 38 locale (36 dịch máy, chưa người bản ngữ duyệt).
+- JVM đầy đủ: **4465 test, 0 fail, 0 skipped**; lint `devDebug` 0 errors, 2367 warnings.
+
+**Thử trên S24U `R5CX613VZBR` (2026-12-05, chỉ S24U, `--user 0`):**
+- Cài `20261141` bằng `bundletool` từ đúng AAB, khi Wi-Fi và dữ liệu đã tắt.
+- **Sai quy trình của tôi, ghi lại để khỏi lặp:** gate báo `STOP` (máy khoá màn hình) nhưng tôi vẫn cài. Tôi dừng, hỏi bạn mở khoá, rồi chạy gate lại mới tiếp tục. Trong lúc máy khoá, Wi-Fi bị bật lại (không rõ do ai); tôi tắt lại và kiểm logcat: 11 dòng `Ads` lúc đó thuộc **tiến trình của app khác** (`com.bookmark.money`, pid 17678 và vài pid khác), không phải RSS Cat Hub. App của tôi chỉ khởi chạy một lần trước đó. Lần mở app sau cùng (Wi-Fi tắt): 3 dòng `Ads` của app là khởi tạo SDK và không có yêu cầu mạng thành công.
+- **Đường phát CommuteCast thường (token) chạy đúng trên máy:** mở sheet CommuteCast, tự phát ("Đang phát…", Alex rồi Sam, đoạn 1/2 rồi 2/2); nút Pause trên sheet chuyển sang "Đã dừng" và nút Play. Không `FATAL`, không `ForegroundServiceDidNotStart`. Tập này là kịch bản cục bộ (hộp tin trống) vì app chưa có bài; không có Gemini.
+- **Chưa kiểm được trên máy:** nút Play/Pause trên thông báo hệ thống (One UI thu gọn, tôi không đọc được cây UI của thanh thông báo, `uiautomator` không thấy node của app) và đường tự phát khi cắm tai nghe Bluetooth; quảng cáo, consent UMP và hộp báo cáo AI do cố ý offline. Chỉ có test JVM cho các phần này.
+- Trả lại: Wi-Fi bật như trước (`wifi_before=1`), dữ liệu di động tắt như trước, app đã `force-stop`, đang ở launcher. App `20261141` vẫn cài trên S24U.
+
+**Audit độc lập cho 20261141 chưa chạy.** Diff 20261140 đến 20261141 chỉ có cờ foreground, loại trừ backup, test, một cụm trong ToS và bump version.
+
