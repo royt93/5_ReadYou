@@ -1330,10 +1330,10 @@
     <string name="reading_ai_consent_agree">Onartu</string>
     <string name="reading_ai_consent_later">Orain ez</string>
     <string name="reading_ai_declined_message">Hodeiko AA desaktibatuta dago irakurketa- eta artxibo-funtzioetarako. Aktibatu Ezarpenak &gt; Pribatutasuna atalean eguneroko laburpena edo artxiboko AA testuingurua erabiltzeko.</string>
-    <string name="report_ai_answer">Salatu IA honen erantzuna</string>
-    <string name="report_ai_subject">IAren erantzun baten salaketa RSS Cat Hub-en</string>
-    <string name="report_ai_body">Azaldu zer zegoen gaizki IAren erantzunean. Ez sartu informazio pribaturik.</string>
-    <string name="report_ai_dialog_message">Zer zegoen gaizki IA erantzun honetan? Posta-aplikazioa zirriborro batekin irekiko da. Artikulua eta erantzuna ez dira erantsiko.</string>
+    <string name="report_ai_answer">Salatu AA honen erantzuna</string>
+    <string name="report_ai_subject">AAren erantzun baten salaketa RSS Cat Hub-en</string>
+    <string name="report_ai_body">Azaldu zer zegoen gaizki AAren erantzunean. Ez sartu informazio pribaturik.</string>
+    <string name="report_ai_dialog_message">Zer zegoen gaizki AA erantzun honetan? Posta-aplikazioa zirriborro batekin irekiko da. Artikulua eta erantzuna ez dira erantsiko.</string>
     <string name="report_ai_reason_wrong">Okerra edo nahasgarria</string>
     <string name="report_ai_reason_harmful">Iraingarria edo kaltegarria</string>
     <string name="report_ai_reason_other">Beste zerbait</string>
