@@ -83,6 +83,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.mckimquyen.reader.R
 import com.mckimquyen.reader.domain.model.commute.CommuteDialogue
 import com.mckimquyen.reader.domain.model.commute.CommuteSpeaker
+import com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton
 import com.mckimquyen.reader.infrastructure.audio.CommuteVoiceMode
 import com.mckimquyen.reader.ui.ext.DialogEdgeToEdge
 import com.mckimquyen.reader.ui.ext.findActivity
@@ -250,12 +251,15 @@ fun CommuteCastUi(
                 }
             }
 
-            IconButton(onClick = onClose) {
-                Icon(
-                    imageVector = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (episode != null) ReportAiAnswerButton()
+                IconButton(onClick = onClose) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = stringResource(R.string.close),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
 

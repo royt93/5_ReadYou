@@ -471,7 +471,7 @@
 
     <!-- General UI -->
     <string name="in_coding">Đang phát triển</string>
-    <string name="read_you">RSS Cat Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="tips_top_bar_tonal_elevation">Độ nổi màu sắc chỉ khả dụng khi cuộn</string>
     <string name="brain_rpg_title">Nhập Vai Trí Tuệ (Brain RPG)</string>
     <string name="brain_rpg_subtitle">Cây Kỹ Năng Tri Thức &amp; Chuỗi Đọc Bài</string>

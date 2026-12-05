@@ -36,6 +36,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.mckimquyen.reader.R
 import com.mckimquyen.reader.ui.ext.DialogEdgeToEdge
 import com.mckimquyen.reader.ui.page.oracle.OracleClaimCard
+import com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -125,6 +126,7 @@ fun OracleClaimSheetContent(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.testTag(ORACLE_AI_LABEL_TAG),
         )
+        ReportAiAnswerButton()
         footer(card)
     }
 }

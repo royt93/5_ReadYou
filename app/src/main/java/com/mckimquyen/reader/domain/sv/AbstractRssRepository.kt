@@ -250,7 +250,7 @@ abstract class AbstractRssRepository(
             return RssCut.onlyNotOlderThanStored(feed, latest, queryFeedArticles(feed, latestLink))
         }
         val full = queryFeedArticles(feed, null)
-        retractionRadar.processFetched(feed, full, context.urlTrackingCleanEnabled)
+        retractionRadar.processFetched(feed, full)
         return RssCut.onlyNotOlderThanStored(feed, latest, full)
     }
 

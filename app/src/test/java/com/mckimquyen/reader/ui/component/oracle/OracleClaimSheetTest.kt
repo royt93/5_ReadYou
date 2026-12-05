@@ -53,6 +53,11 @@ class OracleClaimSheetTest {
         compose.onNodeWithTag(ORACLE_AI_LABEL_TAG).assertTextContains(str(R.string.oracle_sheet_ai_label))
     }
 
+    @Test fun showsTheReportButtonBesideTheAiLabel() {
+        compose.setContent { OracleClaimSheetContent(card, onDismiss = {}) }
+        compose.onNodeWithTag(com.mckimquyen.reader.ui.page.home.read.REPORT_AI_TAG).assertIsDisplayed()
+    }
+
     @Test fun theDateIsTheUtcDay_notTheLocalDayOfTheDevice() {
         // 23:59:59.999 UTC on Dec 31 must still read Dec 31 in a timezone behind UTC.
         val previous = java.util.TimeZone.getDefault()

@@ -143,10 +143,23 @@ class RetractionRadarServiceTest {
         val feed = Feed(id = "f", name = "F", url = "https://e.com/f", groupId = "g", accountId = 1)
         val fetched = old.copy(link = "https://e.com/article", title = "Updated title")
 
-        repeat(3) { service.processFetched(feed, listOf(fetched), cleanTrackingUrls = true) }
+        repeat(3) { service.processFetched(feed, listOf(fetched)) }
 
         assertNull(db.articleRadarDao().state("tracked")?.removedAt)
         assertEquals(0, db.articleRadarDao().state("tracked")?.missedSyncs ?: 0)
+    }
+
+    @Test
+    fun processFetched_aStoredCleanLinkIsNotFlaggedRemovedWhenTheFeedSendsTracking() = runBlocking {
+        val stored = article("clean", "Title", "Body", date = 1_000L).copy(link = "https://e.com/article")
+        db.articleDao().insertOnConflictIgnore(stored)
+        val feed = Feed(id = "f", name = "F", url = "https://e.com/f", groupId = "g", accountId = 1)
+        val fetched = stored.copy(link = "https://e.com/article?utm_source=rss")
+
+        repeat(3) { service.processFetched(feed, listOf(fetched)) }
+
+        assertNull(db.articleRadarDao().state("clean")?.removedAt)
+        assertEquals(0, db.articleRadarDao().state("clean")?.missedSyncs ?: 0)
     }
 
     @Test

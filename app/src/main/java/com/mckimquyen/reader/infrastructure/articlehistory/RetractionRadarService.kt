@@ -31,9 +31,9 @@ open class RetractionRadarService @Inject constructor(
      * Local RSS: [fetched] is the full current feed. Compares already-stored articles to their last snapshot and
      * advances removal counters. An empty list (failed or empty fetch) never counts as a miss.
      */
-    open suspend fun processFetched(feed: Feed, fetched: List<Article>, cleanTrackingUrls: Boolean = true) = safely("processFetched") {
+    open suspend fun processFetched(feed: Feed, fetched: List<Article>) = safely("processFetched") {
         if (!isEnabled()) return@safely
-        val normalizeLink: (String) -> String = if (cleanTrackingUrls) UrlTrackingCleaner::clean else { link -> link }
+        val normalizeLink: (String) -> String = UrlTrackingCleaner::clean
         val normalized = fetched.map { article -> article to normalizeLink(article.link) }
         val stored = normalized.mapNotNull { (article, normalizedLink) ->
             dao.articleIdByLink(normalizedLink, feed.id, feed.accountId)?.let { it to article }

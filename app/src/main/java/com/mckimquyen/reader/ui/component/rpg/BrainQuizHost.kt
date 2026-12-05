@@ -75,17 +75,16 @@ fun BrainQuizHost(
                 Text(stringResource(R.string.quiz_ai_retry))
             }
         }
-        is QuizUiState.Ready -> Column {
+        is QuizUiState.Ready -> Column(modifier) {
             com.mckimquyen.reader.ui.page.home.read.ReportAiAnswerButton()
             BrainQuizCard(
-            quiz = state.quiz,
-            doubleAlreadyClaimed = state.quiz.articleId in doubleRewardedIds,
-            aiLabel = true,
-            onAnswerSubmitted = { ok -> onAnswerSubmitted(state.quiz, ok) },
-            onDoubleXpRequested = { act, done -> onDoubleXpRequested(act, state.quiz, done) },
-            onRetryQuizRequested = onRetryQuizRequested,
-            modifier = modifier,
-        )
+                quiz = state.quiz,
+                doubleAlreadyClaimed = state.quiz.articleId in doubleRewardedIds,
+                aiLabel = true,
+                onAnswerSubmitted = { ok -> onAnswerSubmitted(state.quiz, ok) },
+                onDoubleXpRequested = { act, done -> onDoubleXpRequested(act, state.quiz, done) },
+                onRetryQuizRequested = onRetryQuizRequested,
+            )
         }
     }
 }

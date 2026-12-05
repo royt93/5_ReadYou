@@ -911,6 +911,10 @@ interface ArticleDao {
         // A feed that lists the same link twice gave two rows with different ids: only the DB was checked, never the batch itself.
         val unseen = articles.distinctBy { Triple(it.accountId, it.feedId, it.link) }.filter {
             queryArticleByLink(link = it.link, feedId = it.feedId, accountId = it.accountId) == null
+        }.filter {
+            // Cleaner switched off after a build that stored the clean link: the feed still sends the tracked one.
+            val clean = UrlTrackingCleaner.clean(it.link)
+            clean == it.link || queryArticleByLink(link = clean, feedId = it.feedId, accountId = it.accountId) == null
         }
         // Older builds stored the link as the feed gave it, with utm_* and click ids. The incoming link is now cleaned, so a stored article with tracking
         // parameters would not match and the newest article of every feed would be inserted again after an update.

@@ -73,6 +73,13 @@ class ArticleUpdateDuplicateLinkTest {
     }
 
     @Test
+    fun withUrlCleanOffAFeedLinkWithTrackingStillMatchesAnAlreadyCleanedStoredLink() = runBlocking {
+        val dao = seed("https://x/post")
+        val inserted = dao.insertListIfNotExist(listOf(article("again", "https://x/post?utm_source=rss")), cleanTrackingUrls = false)
+        assertEquals(0, inserted.size)
+    }
+
+    @Test
     fun theSameCleanedLinkInAnotherFeedIsStillInserted() = runBlocking {
         val dao = seed("https://x/post?utm_source=rss")
         val inserted = dao.insertListIfNotExist(listOf(article("other-feed", "https://x/post", feedId = "f2")))
