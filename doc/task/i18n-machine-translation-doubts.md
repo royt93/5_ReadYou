@@ -1075,3 +1075,9 @@ Mô tả icon (`a11y_country`, `a11y_navigate`, `a11y_rss_source`, `a11y_url`, `
 - Tiếng Anh và tiếng Việt là bản gốc. 36 locale còn lại tôi dịch bằng AI từ `en`, giữ thẻ HTML, hai liên kết và tên AdMob/Gemini/Advertising ID. **Chưa người bản ngữ nào duyệt.**
 - Độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `fa`, `iw`. Đây là văn bản pháp lý: cần người bản ngữ duyệt trước khi phát hành Production.
 - Test: `TosContentTranslatedSourceTest` 7/7 (đổi tên app sai thì đỏ 4/7), `StringResourcesHealthTest` 13/13. JVM 4401 test, 0 lỗi; lint 0 lỗi.
+
+## Đợt 16 (2026-12-05): ToS viết lại lần hai và chuỗi đồng ý Gemini cho 36 ngôn ngữ
+
+`tos_content`, `tos_tips` và 9 chuỗi mới (`reading_ai_*`, `report_ai_*`) dịch máy từ bản tiếng Anh cho 36 ngôn ngữ; tiếng Anh và tiếng Việt viết tay. **Chưa người bản ngữ duyệt.** Đây là văn bản pháp lý và là lời hứa về dữ liệu gửi cho Google, nên cần duyệt trước Production, nhất là các ngôn ngữ độ tin cậy thấp: `lzh`, `my`, `kn`, `ml`, `fa`, `iw`.
+Từ người dịch tự báo chưa chắc: "commute scripts" (kịch bản đi đường) ở hầu hết ngôn ngữ; "flag" (nút cờ báo cáo) ở es, ca, fr, it, pt, ro, pl, cs, sl, in, kn; "mind map" ở bg, ru, sr, tr, hu, az, lzh; "Wake lock" ở de, cs, ml, lzh.
+Công cụ dựng: `/tmp/tos-i18n/` (mất khi máy khởi động lại; nguồn là `en.json` 39 khoá).

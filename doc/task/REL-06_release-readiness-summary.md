@@ -161,3 +161,16 @@ Thay `20261134`: bỏ `TrustManager` tin tất cả (`abdaf72f`), host tự ký 
 - dex: 4 ad unit thật + chuỗi ví dụ `ca-app-pub-0000…~0000` (câu báo lỗi của UMP SDK), 0 id mẫu Google; không còn lớp `TrustAll*`, chỉ `HostTrustManager`.
 - 16 KB: 4 thư viện native arm64 đều căn `0x4000`.
 - Chưa chạy: cài và thử bản này trên máy (máy Tecno đang giữ `20261134`); nâng cấp DB v6→v22 trên máy thật (owner chọn bỏ qua, 2026-12-03); bản dịch máy ToS chưa người duyệt.
+
+## AAB 20261136 (2026-12-05)
+
+Thay `20261135` (không nên nộp) sau ba audit độc lập. Khác: hộp thoại đồng ý Gemini chung cho Tóm tắt, Mind map, Deep Read, Digest; nút báo cáo nội dung AI; hết bài trùng sau cập nhật; nhãn "RSS Cat Hub"; ToS viết lại cho 38 ngôn ngữ. Không đổi quyền hay dịch vụ.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.627.812 byte, SHA-256 `e67d9f56da44b1ca742498124325957b4da893b38b6c1ad6d2cbdce60332beac`, dựng từ commit `c9ea2655` (cộng bump `9c768bad`).
+- JVM `testDevDebugUnitTest --rerun-tasks`: 4431 test, 0 lỗi, 0 bỏ qua. Lint `lintDevDebug`: BUILD SUCCESSFUL, 0 `severity="Error"`.
+- Chữ ký: `jarsigner` "jar verified" (cảnh báo chuỗi chứng chỉ tự ký, bình thường với khoá upload), SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest (bundletool): `versionCode=20261136`, không `debuggable`, 3 service `mediaPlayback`; cùng tập quyền với `20261135`.
+- dex: 4 ad unit thật `ca-app-pub-3004713799155145/…` và chuỗi ví dụ `…0000~0000` của UMP SDK; 0 id mẫu Google; không còn `TrustAll*`/`trustAllCerts`, chỉ `HostTrustManager`.
+- 16 KB: 4 thư viện native arm64 đều `0x4000`.
+- `resources.pb`: "RSS Cat Hub" 456 lần, 0 lần "RSS Bear Hub", 0 lần "does not collect any user data", có chuỗi hộp thoại đồng ý và nút báo cáo, email liên hệ có trong 38 locale.
+- **Chưa làm:** cài và chạy bản này trên máy; chạy lại ba audit độc lập trên bản này; 36 bản dịch ToS là dịch máy chưa người bản ngữ duyệt (ghi đợt 16 ở `i18n-machine-translation-doubts.md`, chưa ghi).

@@ -40,7 +40,7 @@ Mô tả gợi ý: "Âm thanh chỉ phát khi người dùng bấm phát. Dịch
 
 ## 4. Đưa lên Internal testing
 
-1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261135` (`2026.11.35`), SHA-256 `f39bdb5a2198d3cbeaca68f214afd177085d374ad0e8c9d2634ac22580e9067f`, dựng từ commit `abdaf72f` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
+1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261136` (`2026.11.36`), SHA-256 `e67d9f56da44b1ca742498124325957b4da893b38b6c1ad6d2cbdce60332beac`, dựng từ commit `c9ea2655` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
 2. Tạo bản phát hành Internal testing, tải AAB, thêm người thử.
 3. Lần cài đầu từ Play: kiểm logcat có `This request is sent from a test device` (nếu máy chưa có hash test-device cho chứng chỉ release, quảng cáo thật sẽ phục vụ; hash đã có cho A50s, Pixel 7 Pro, Tecno KJ7).
 4. Thử trial 1 ngày (chỉ chạy được khi cài từ Play, qua Install Referrer) và nâng cấp từ bản đã có trên Play (nếu có).
