@@ -152,7 +152,7 @@ fun SplashScreen() {
 
         // App name
         Text(
-            text = "RSS Hub",
+            text = androidx.compose.ui.res.stringResource(com.mckimquyen.reader.R.string.read_you),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.offset(y = 120.dp)

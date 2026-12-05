@@ -6,6 +6,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.os.Build
@@ -16,6 +17,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.browser.customtabs.CustomTabsService.ACTION_CUSTOM_TABS_CONNECTION
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import com.mckimquyen.reader.BuildConfig
 import com.mckimquyen.reader.R
 import com.mckimquyen.reader.domain.model.general.Version
 import com.mckimquyen.reader.domain.model.general.toVersion
@@ -82,6 +84,22 @@ fun Context.share(content: String) {
         }, getString(R.string.share)))
     }
 }
+
+/** Opens the mail app with a pre-filled report about an AI answer. Only the app name and version go in; the article and the answer are never attached. */
+fun Context.reportAiAnswer() {
+    AppLog.event("report-ai", "mail")
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = Uri.parse("mailto:")
+        putExtra(Intent.EXTRA_EMAIL, arrayOf(AI_REPORT_EMAIL))
+        putExtra(Intent.EXTRA_SUBJECT, getString(R.string.report_ai_subject))
+        putExtra(Intent.EXTRA_TEXT, getString(R.string.report_ai_body) + "\n\n" + getString(R.string.read_you) + " " + BuildConfig.VERSION_NAME)
+    }
+    AppOpenGuard.leaveForOtherApp {
+        runCatching { startActivity(Intent.createChooser(intent, getString(R.string.report_ai_answer))) }
+    }
+}
+
+const val AI_REPORT_EMAIL = "roy.mobile.dev@gmail.com"
 
 fun Context.openURL(
     url: String?,

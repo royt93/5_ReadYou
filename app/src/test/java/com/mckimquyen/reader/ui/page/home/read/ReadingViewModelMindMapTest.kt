@@ -81,6 +81,7 @@ class ReadingViewModelMindMapTest {
         every { androidx.core.text.HtmlCompat.fromHtml(any(), any()) } returns mockSpanned
 
         every { rssService.get() } returns repo
+        io.mockk.coEvery { summaryService.readingConsent() } returns true
         every { ttsManager.ttsState } returns MutableStateFlow(com.mckimquyen.reader.infrastructure.audio.TtsState.IDLE)
         every { zenAudioManager.isPlaying } returns MutableStateFlow(false)
         coEvery { repo.findArticleById("art_map_1") } returns dummyArticleWithFeed

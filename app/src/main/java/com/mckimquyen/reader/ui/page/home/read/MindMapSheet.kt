@@ -180,6 +180,10 @@ fun MindMapSheetContent(
                 }
             }
 
+            if (state is MindMapState.Success && !state.mindMap.isOfflineFallback) {
+                ReportAiAnswerButton()
+            }
+
             IconButton(onClick = onClose, modifier = Modifier.size(36.dp)) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
@@ -193,6 +197,7 @@ fun MindMapSheetContent(
         // Body Content
         when (state) {
             MindMapState.Idle,
+            MindMapState.AwaitingConsent,
             MindMapState.Loading -> MindMapLoadingView()
 
             is MindMapState.Success -> {

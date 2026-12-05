@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all">All</string>
     <plurals name="all_desc">
         <item quantity="one">%1$d Archived Item</item>
@@ -1238,6 +1238,15 @@
     <string name="deep_dive_consent_message">The article\'s title and up to 6,000 characters of its text are sent to Google Gemini to write this report. Links, the feed name and your reading history are never sent. Gemini does not search the web.</string>
     <string name="deep_dive_consent_agree">Agree</string>
     <string name="deep_dive_consent_later">Not now</string>
+    <string name="reading_ai_title">AI summary, mind map, Deep Read and daily digest</string>
+    <string name="reading_ai_consent_title">Use Google Gemini for this?</string>
+    <string name="reading_ai_consent_message">To write an AI summary, mind map, Deep Read answer or daily digest, the article text is sent to Google Gemini: up to 12,000 characters per article, and for the daily digest up to 20 articles of 2,000 characters each. In Deep Read your questions and the chat so far go too. Your reading history and feed names are not sent. If you say no, the summary and mind map use the offline version on this phone, and Deep Read and the daily digest stay off. You can change this in Settings, Privacy.</string>
+    <string name="reading_ai_consent_agree">Agree</string>
+    <string name="reading_ai_consent_later">Not now</string>
+    <string name="reading_ai_declined_message">AI is off for reading. Turn it on in Settings, Privacy, to write a daily digest.</string>
+    <string name="report_ai_answer">Report this AI answer</string>
+    <string name="report_ai_subject">Report an AI answer in RSS Cat Hub</string>
+    <string name="report_ai_body">Please describe what was wrong with the AI answer. Do not include private information.</string>
     <string name="deep_dive_declined_message">AI Deep Dive is off. Turn it on in Settings, Privacy, to write a report.</string>
     <string name="deep_dive_open_privacy">Open Privacy settings</string>
     <string name="deep_dive_loading">The AI is writing the report…</string>

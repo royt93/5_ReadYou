@@ -158,6 +158,10 @@ fun SummarySheetContent(
                 }
             }
 
+            if (state is SummaryState.Success && !state.highlights.isOfflineFallback) {
+                ReportAiAnswerButton()
+            }
+
             IconButton(onClick = onClose) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
@@ -171,6 +175,7 @@ fun SummarySheetContent(
 
         when (state) {
             SummaryState.Idle,
+            SummaryState.AwaitingConsent,
             SummaryState.Loading -> LoadingContent()
 
             is SummaryState.Success -> HighlightsSuccessContent(

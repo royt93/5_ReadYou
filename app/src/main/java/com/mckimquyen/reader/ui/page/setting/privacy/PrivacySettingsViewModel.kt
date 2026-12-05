@@ -50,6 +50,10 @@ class PrivacySettingsViewModel @Inject constructor(
     private val _quizGeminiConsent = MutableStateFlow(false)
     val quizGeminiConsent = _quizGeminiConsent.asStateFlow()
 
+    // true only when the user explicitly agreed to send article text to Gemini for summary, mind map, Deep Read and daily digest.
+    private val _aiReadingGeminiConsent = MutableStateFlow(false)
+    val aiReadingGeminiConsent = _aiReadingGeminiConsent.asStateFlow()
+
     // FRONT-01: true only when the user explicitly agreed; "never asked" and "declined" both read as off.
     private val _deepDiveGeminiConsent = MutableStateFlow(false)
     val deepDiveGeminiConsent = _deepDiveGeminiConsent.asStateFlow()
@@ -78,6 +82,7 @@ class PrivacySettingsViewModel @Inject constructor(
                 _headlineSignals.value = HeadlineSignalsPref.fromPreferences(preferences).value
                 _podcastStudioGeminiConsent.value = preferences[DataStoreKeys.PodcastStudioGeminiConsent.key] == true
                 _quizGeminiConsent.value = preferences[DataStoreKeys.QuizGeminiConsent.key] == true
+                _aiReadingGeminiConsent.value = preferences[DataStoreKeys.AiReadingGeminiConsent.key] == true
                 _deepDiveGeminiConsent.value = preferences[DataStoreKeys.DeepDiveGeminiConsent.key] == true
                 _oracleClaimsGeminiConsent.value = preferences[DataStoreKeys.OracleClaimsGeminiConsent.key] == true
                 _commuteScriptGeminiConsent.value = preferences[DataStoreKeys.CommuteScriptGeminiConsent.key] == true
@@ -140,6 +145,14 @@ class PrivacySettingsViewModel @Inject constructor(
         viewModelScope.launch {
             context.dataStore.updateData { preferences ->
                 preferences.toMutablePreferences().apply { this[DataStoreKeys.QuizGeminiConsent.key] = agreed }
+            }
+        }
+    }
+
+    fun setAiReadingGeminiConsent(agreed: Boolean) {
+        viewModelScope.launch {
+            context.dataStore.updateData { preferences ->
+                preferences.toMutablePreferences().apply { this[DataStoreKeys.AiReadingGeminiConsent.key] = agreed }
             }
         }
     }

@@ -93,6 +93,7 @@ class ReadingViewModelHtmlWorkerThreadTest {
         }
 
         every { rssService.get() } returns repo
+        io.mockk.coEvery { summaryService.readingConsent() } returns true
         every { ttsManager.ttsState } returns MutableStateFlow(TtsState.IDLE)
         every { zenAudioManager.isPlaying } returns MutableStateFlow(false)
         coEvery { repo.findArticleById("art_worker_1") } returns ArticleWithFeed(longHtmlArticle, dummyFeed)

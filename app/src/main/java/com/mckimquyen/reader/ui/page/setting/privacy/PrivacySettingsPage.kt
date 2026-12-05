@@ -61,6 +61,7 @@ fun PrivacySettingsPage(
     val headlineSignals by viewModel.headlineSignals.collectAsState()
     val podcastStudioGeminiConsent by viewModel.podcastStudioGeminiConsent.collectAsState()
     val quizGeminiConsent by viewModel.quizGeminiConsent.collectAsState()
+    val aiReadingGeminiConsent by viewModel.aiReadingGeminiConsent.collectAsState()
     val deepDiveGeminiConsent by viewModel.deepDiveGeminiConsent.collectAsState()
     val oracleClaimsGeminiConsent by viewModel.oracleClaimsGeminiConsent.collectAsState()
     val commuteScriptGeminiConsent by viewModel.commuteScriptGeminiConsent.collectAsState()
@@ -217,6 +218,18 @@ fun PrivacySettingsPage(
                         action = {
                             BaseSwitch(activated = quizGeminiConsent) {
                                 viewModel.setQuizGeminiConsent(!quizGeminiConsent)
+                            }
+                        },
+                    )
+                }
+                item {
+                    SettingItem(
+                        title = stringResource(R.string.reading_ai_title),
+                        desc = stringResource(R.string.reading_ai_consent_message),
+                        onClick = { viewModel.setAiReadingGeminiConsent(!aiReadingGeminiConsent) },
+                        action = {
+                            BaseSwitch(activated = aiReadingGeminiConsent) {
+                                viewModel.setAiReadingGeminiConsent(!aiReadingGeminiConsent)
                             }
                         },
                     )

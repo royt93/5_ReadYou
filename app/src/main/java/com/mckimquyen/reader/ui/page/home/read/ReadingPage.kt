@@ -453,6 +453,14 @@ fun ReadingPage(
                     },
                     onRetry = { readingUiState.quoteSpec?.let { quoteViewModel.start(it) } },
                 )
+            } else if (readingUiState.summaryState is SummaryState.AwaitingConsent ||
+                readingUiState.mindMapState is MindMapState.AwaitingConsent ||
+                readingUiState.deepReadState is DeepReadState.AwaitingConsent
+            ) {
+                ReadingAiConsentContent(
+                    onAgree = { readingViewModel.onReadingConsent(true) },
+                    onLater = { readingViewModel.onReadingConsentLater() },
+                )
             } else if (readingUiState.showDeepReadSheet) {
                 DeepReadChatSheetContent(
                     state = readingUiState.deepReadState,

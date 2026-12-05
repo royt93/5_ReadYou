@@ -7,8 +7,10 @@ import com.mckimquyen.reader.domain.model.article.ArticleMindMap
 import com.mckimquyen.reader.domain.model.article.ArticleListItemWithFeed
 import com.mckimquyen.reader.domain.model.article.DeepReadMessage
 import com.mckimquyen.reader.domain.model.article.DeepReadSender
+import com.mckimquyen.reader.ui.ext.aiReadingGeminiConsent
 import com.mckimquyen.reader.ui.ext.aiSummaryLength
 import com.mckimquyen.reader.ui.ext.customGeminiApiKey
+import com.mckimquyen.reader.ui.ext.setAiReadingGeminiConsent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +41,14 @@ class GeminiSummaryService @Inject constructor(
 
     /** Cho phép mock đọc key riêng trong unit test mà không phải mock DataStore. */
     internal var customKeyReader: (Context) -> String = { it.customGeminiApiKey }
+
+    internal var consentReader: (Context) -> Boolean? = { it.aiReadingGeminiConsent }
+    internal var consentWriter: suspend (Context, Boolean) -> Unit = { c, agreed -> c.setAiReadingGeminiConsent(agreed) }
+
+    /** null until the user answered the reading AI question; text only goes to Gemini when this is true. */
+    suspend fun readingConsent(): Boolean? = withContext(Dispatchers.IO) { consentReader(context) }
+
+    suspend fun setReadingConsent(agreed: Boolean) = withContext(Dispatchers.IO) { consentWriter(context, agreed) }
 
     internal constructor(
         context: Context,

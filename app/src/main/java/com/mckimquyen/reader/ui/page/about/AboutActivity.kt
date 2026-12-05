@@ -164,7 +164,7 @@ private const val htmlContent = """
 <br><br>
 
 <div class="center">
-    <h1>RSS Hub</h1>
+    <h1>RSS Cat Hub</h1>
     <p>A modern Android RSS reader forked from <a href="https://github.com/ReadYouApp/ReadYou">Read You</a>, with new improvements and continued maintenance.</p>
     <br/>
     <img src="https://raw.githubusercontent.com/ReadYouApp/ReadYou/main/fastlane/metadata/android/en-US/images/phoneScreenshots/startup.png" width="19.2%" alt="startup" />
@@ -182,13 +182,13 @@ First of all, I would like to express my deep gratitude to the original author o
 <a href="https://github.com/ReadYouApp/ReadYou"><b>Read You</b></a>
 and all the contributors who have put their time and effort into building such a wonderful open-source RSS reader.
 </p>
-<p>Without their hard work, <b>RSS Hub</b> would never have been possible.<br/>
+<p>Without their hard work, <b>RSS Cat Hub</b> would never have been possible.<br/>
 This fork aims to continue that spirit — maintaining, improving, and adapting the app for modern Android devices, while keeping it free and open for everyone.</p>
 
 <hr/>
 
-<h2>🚀 About RSS Hub</h2>
-<p><b>RSS Hub</b> is a fork of <a href="https://github.com/ReadYouApp/ReadYou">Read You</a>.
+<h2>🚀 About RSS Cat Hub</h2>
+<p><b>RSS Cat Hub</b> is a fork of <a href="https://github.com/ReadYouApp/ReadYou">Read You</a>.
 It inherits the clean Material You design and powerful RSS reading features, while introducing new fixes and enhancements.</p>
 
 <h3>🔧 Key Improvements</h3>

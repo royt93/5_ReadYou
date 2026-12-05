@@ -134,6 +134,14 @@ suspend fun Context.setDeepDiveGeminiConsent(agreed: Boolean) {
     this.dataStore.put(DataStoreKeys.DeepDiveGeminiConsent, agreed)
 }
 
+/** null until the user answers the reading AI question (summary, mind map, Deep Read chat, daily digest); then true (send to Gemini) or false (offline only). */
+val Context.aiReadingGeminiConsent: Boolean?
+    get() = this.dataStore.get(DataStoreKeys.AiReadingGeminiConsent)
+
+suspend fun Context.setAiReadingGeminiConsent(agreed: Boolean) {
+    this.dataStore.put(DataStoreKeys.AiReadingGeminiConsent, agreed)
+}
+
 /** ORACLE-01: null until the user decides about background prediction finding; true only when explicitly agreed. */
 val Context.oracleClaimsGeminiConsent: Boolean?
     get() = this.dataStore.get(DataStoreKeys.OracleClaimsGeminiConsent)
@@ -738,6 +746,12 @@ sealed class DataStoreKeys<T> {
     object QuizGeminiConsent : DataStoreKeys<Boolean>() {
         override val key: Preferences.Key<Boolean>
             get() = booleanPreferencesKey("quiz_gemini_consent")
+    }
+
+    /** Answer to "send the article text to Gemini for a summary, mind map, Deep Read answer or daily digest?". Absent means not asked yet. */
+    object AiReadingGeminiConsent : DataStoreKeys<Boolean>() {
+        override val key: Preferences.Key<Boolean>
+            get() = booleanPreferencesKey("ai_reading_gemini_consent")
     }
 
     /** FRONT-01: answer to "send the title and up to 6000 characters of the article to Gemini for a Deep Dive?". Absent means not asked yet. */

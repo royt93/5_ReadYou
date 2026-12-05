@@ -13,7 +13,9 @@ import com.mckimquyen.reader.domain.repository.FeedDao
 import com.mckimquyen.reader.domain.sv.DailyDigestSv
 import com.mckimquyen.reader.infrastructure.ai.DailyDigestContent
 import com.mckimquyen.reader.infrastructure.di.IODispatcher
+import com.mckimquyen.reader.ui.ext.aiReadingGeminiConsent
 import com.mckimquyen.reader.ui.ext.currentAccountId
+import com.mckimquyen.reader.ui.ext.setAiReadingGeminiConsent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
@@ -48,6 +50,17 @@ class DigestViewModel @Inject constructor(
         // A second tap while a brief is being written must not start a second (billable) model call.
         if (generateJob?.isActive == true) return
         generateJob = viewModelScope.launch {
+            when (withContext(ioDispatcher) { context.aiReadingGeminiConsent }) {
+                null -> {
+                    _state.value = DigestUiState.AwaitingConsent
+                    return@launch
+                }
+                false -> {
+                    _state.value = DigestUiState.ConsentDeclined
+                    return@launch
+                }
+                true -> Unit
+            }
             _state.value = DigestUiState.Loading
             try {
                 val accountId = withContext(ioDispatcher) { context.currentAccountId }
@@ -62,6 +75,20 @@ class DigestViewModel @Inject constructor(
                 _state.value = DigestUiState.Error
             }
         }
+    }
+
+    /** The user answered the shared Gemini question. Agreeing writes the digest right away; declining leaves the page with a message. */
+    fun onConsent(agreed: Boolean) {
+        AppLog.event("digest", "consent", "agreed" to agreed)
+        viewModelScope.launch {
+            withContext(ioDispatcher) { context.setAiReadingGeminiConsent(agreed) }
+            if (agreed) generate() else _state.value = DigestUiState.ConsentDeclined
+        }
+    }
+
+    /** "Not now": nothing is stored and the page returns to its empty state, so the question is asked again on the next tap. */
+    fun onConsentLater() {
+        _state.value = DigestUiState.Empty
     }
 
     fun loadLatest() {

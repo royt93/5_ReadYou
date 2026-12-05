@@ -14,11 +14,16 @@ import com.mckimquyen.reader.domain.sv.DailyDigestSv
 import com.mckimquyen.reader.infrastructure.ai.DailyDigestContent
 import com.mckimquyen.reader.infrastructure.ai.DailyDigestItem
 import com.mckimquyen.reader.infrastructure.ai.DailyDigestSection
+import com.mckimquyen.reader.ui.ext.DataStoreKeys
+import com.mckimquyen.reader.ui.ext.aiReadingGeminiConsent
+import com.mckimquyen.reader.ui.ext.dataStore
+import com.mckimquyen.reader.ui.ext.setAiReadingGeminiConsent
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -39,6 +44,11 @@ import java.util.Date
 @Config(manifest = Config.NONE)
 @OptIn(ExperimentalCoroutinesApi::class)
 class DigestViewModelTest {
+    private companion object {
+        const val WAIT_TRIES = 50
+        const val WAIT_STEP_MS = 50L
+    }
+
 
     private val dispatcher = StandardTestDispatcher()
     private val sv = mockk<DailyDigestSv>()
@@ -84,6 +94,13 @@ class DigestViewModelTest {
     fun setUp() {
         Dispatchers.setMain(dispatcher)
         coEvery { feedDao.queryById("f1") } returns feed("Feed One")
+        forgetConsent()
+        runBlocking { context.setAiReadingGeminiConsent(true) }
+    }
+
+    /** Back to "never asked": the key is removed, so aiReadingGeminiConsent reads null. */
+    private fun forgetConsent() = runBlocking {
+        context.dataStore.updateData { it.toMutablePreferences().apply { remove(DataStoreKeys.AiReadingGeminiConsent.key) } }
     }
 
     @After
@@ -274,5 +291,71 @@ class DigestViewModelTest {
         val vm = vm()
         advanceUntilIdle()
         assertEquals(DigestUiState.Error, vm.state.value)
+    }
+
+    @Test
+    fun generate_beforeAnyAnswer_asksAndNeverCallsTheService() = runTest(dispatcher) {
+        // A fresh DataStore key: nothing stored means "not asked yet".
+        forgetConsent()
+        val fresh = vm()
+        coEvery { digestDao.queryRecent(any(), any()) } returns emptyList()
+        advanceUntilIdle()
+
+        fresh.generate()
+        advanceUntilIdle()
+
+        assertEquals(DigestUiState.AwaitingConsent, fresh.state.value)
+        coVerify(exactly = 0) { sv.generate(any()) }
+    }
+
+    @Test
+    fun generate_afterDeclining_showsTheDeclinedMessageAndNeverCallsTheService() = runTest(dispatcher) {
+        context.setAiReadingGeminiConsent(false)
+        coEvery { digestDao.queryRecent(any(), any()) } returns emptyList()
+        val vm = vm()
+        advanceUntilIdle()
+
+        vm.generate()
+        advanceUntilIdle()
+
+        assertEquals(DigestUiState.ConsentDeclined, vm.state.value)
+        coVerify(exactly = 0) { sv.generate(any()) }
+    }
+
+    @Test
+    fun agreeingInTheQuestion_storesTheAnswerAndThenWritesTheDigest() = runTest(dispatcher) {
+        forgetConsent()
+        coEvery { digestDao.queryRecent(any(), any()) } returns emptyList()
+        coEvery { sv.generate(any()) } returns null
+        val vm = vm()
+        advanceUntilIdle()
+        vm.generate()
+        advanceUntilIdle()
+        assertEquals(DigestUiState.AwaitingConsent, vm.state.value)
+
+        vm.onConsent(true)
+        // The write and the digest run on the test dispatcher; DataStore's own IO hop is real, so give it a few rounds.
+        repeat(WAIT_TRIES) {
+            advanceUntilIdle()
+            if (context.aiReadingGeminiConsent == null) Thread.sleep(WAIT_STEP_MS)
+        }
+
+        assertEquals(true, context.aiReadingGeminiConsent)
+        coVerify(exactly = 1) { sv.generate(any()) }
+    }
+
+    @Test
+    fun notNow_storesNothingAndReturnsToTheEmptyPage() = runTest(dispatcher) {
+        forgetConsent()
+        coEvery { digestDao.queryRecent(any(), any()) } returns emptyList()
+        val vm = vm()
+        advanceUntilIdle()
+        vm.generate()
+        advanceUntilIdle()
+
+        vm.onConsentLater()
+
+        assertEquals(DigestUiState.Empty, vm.state.value)
+        assertEquals(null, context.aiReadingGeminiConsent)
     }
 }

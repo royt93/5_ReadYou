@@ -354,6 +354,8 @@ fun HomeEntry(
                         navController.navigate(readingRoute(articleId)) { launchSingleTop = true }
                     },
                     onSelectDigest = { id -> digestViewModel.selectDigest(id) },
+                    onConsent = { agreed -> digestViewModel.onConsent(agreed) },
+                    onConsentLater = { digestViewModel.onConsentLater() },
                     onBack = { navController.popBackStack() },
                 )
             }

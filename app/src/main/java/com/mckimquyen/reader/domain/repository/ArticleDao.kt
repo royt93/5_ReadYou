@@ -19,6 +19,7 @@ import com.mckimquyen.reader.domain.model.statistics.ReadingDayCount
 import com.mckimquyen.reader.domain.model.feed.Feed
 import com.mckimquyen.reader.domain.model.feed.ImportantNum
 import com.mckimquyen.reader.domain.p2psync.SyncArticleSnapshot
+import com.mckimquyen.reader.domain.security.UrlTrackingCleaner
 import java.util.*
 
 @Dao
@@ -901,17 +902,22 @@ interface ArticleDao {
     @Update
     suspend fun update(vararg article: Article)
 
+    // char(63) is '?': a literal question mark inside a Room query would read as a bind parameter.
+    @Query("SELECT link FROM article WHERE accountId = :accountId AND feedId = :feedId AND instr(link, char(63)) > 0")
+    suspend fun queryLinksWithQuery(accountId: Int, feedId: String): List<String>
+
     @Transaction
     suspend fun insertListIfNotExist(articles: List<Article>): List<Article> {
         // A feed that lists the same link twice gave two rows with different ids: only the DB was checked, never the batch itself.
-        return articles.distinctBy { Triple(it.accountId, it.feedId, it.link) }.mapNotNull {
-            if (queryArticleByLink(
-                    link = it.link,
-                    feedId = it.feedId,
-                    accountId = it.accountId
-                ) == null
-            ) it else null
-        }.also {
+        val unseen = articles.distinctBy { Triple(it.accountId, it.feedId, it.link) }.filter {
+            queryArticleByLink(link = it.link, feedId = it.feedId, accountId = it.accountId) == null
+        }
+        // Older builds stored the link as the feed gave it, with utm_* and click ids. The incoming link is now cleaned, so a stored article with tracking
+        // parameters would not match and the newest article of every feed would be inserted again after an update.
+        val storedCleaned = unseen.groupBy { it.accountId to it.feedId }.flatMap { (key, _) ->
+            queryLinksWithQuery(key.first, key.second).map { stored -> Triple(key.first, key.second, UrlTrackingCleaner.clean(stored)) }
+        }.toSet()
+        return unseen.filter { Triple(it.accountId, it.feedId, it.link) !in storedCleaned }.also {
             insertList(it)
         }
     }

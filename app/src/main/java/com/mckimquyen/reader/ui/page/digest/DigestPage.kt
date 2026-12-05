@@ -27,8 +27,10 @@ import com.mckimquyen.reader.infrastructure.ai.DailyDigestContent
 import com.mckimquyen.reader.ui.component.base.BaseScaffold
 import com.mckimquyen.reader.ui.component.base.FeedbackIconButton
 import com.mckimquyen.reader.ui.component.base.settingsPageContainerColor
+import com.mckimquyen.reader.ui.page.home.read.ReadingAiConsentContent
 
 const val DIGEST_TITLE_TAG = "digest_title"
+const val DIGEST_DECLINED_TAG = "digest_declined"
 
 private const val HISTORY_LIST_HEIGHT = 96
 
@@ -39,6 +41,8 @@ fun DigestPage(
     onRetry: () -> Unit,
     onOpenSource: (String) -> Unit,
     onSelectDigest: (String) -> Unit = {},
+    onConsent: (Boolean) -> Unit = {},
+    onConsentLater: () -> Unit = {},
     onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -66,6 +70,8 @@ fun DigestPage(
         Spacer(Modifier.height(12.dp))
         when (state) {
             DigestUiState.Loading -> CircularProgressIndicator()
+            DigestUiState.AwaitingConsent -> ReadingAiConsentContent(onAgree = { onConsent(true) }, onLater = onConsentLater)
+            DigestUiState.ConsentDeclined -> Text(stringResource(R.string.reading_ai_declined_message), modifier = Modifier.testTag(DIGEST_DECLINED_TAG))
             DigestUiState.Empty -> {
                 Text(stringResource(R.string.daily_digest_empty))
                 Button(onClick = onGenerate) { Text(stringResource(R.string.daily_digest_generate)) }
@@ -121,6 +127,8 @@ sealed interface DigestUiState {
     data object Loading : DigestUiState
     data object Empty : DigestUiState
     data object Error : DigestUiState
+    data object AwaitingConsent : DigestUiState
+    data object ConsentDeclined : DigestUiState
     data class Success(
         val digest: DailyDigest,
         val content: DailyDigestContent,

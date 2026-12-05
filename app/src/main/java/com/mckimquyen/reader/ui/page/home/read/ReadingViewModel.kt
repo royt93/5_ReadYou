@@ -652,6 +652,14 @@ class ReadingViewModel @Inject constructor(
         _readingUiState.update { it.copy(summaryState = SummaryState.Loading) }
         summaryJob?.cancel()
         summaryJob = viewModelScope.launch {
+            val offlineOnly = forceOffline || when (summaryService.readingConsent()) {
+                null -> {
+                    _readingUiState.update { it.copy(summaryState = SummaryState.AwaitingConsent) }
+                    return@launch
+                }
+                false -> true
+                true -> false
+            }
             val plainText = withContext(defaultDispatcher) {
                 rawContent?.let {
                     androidx.core.text.HtmlCompat
@@ -669,7 +677,7 @@ class ReadingViewModel @Inject constructor(
             }
 
             try {
-                val highlights = if (forceOffline) {
+                val highlights = if (offlineOnly) {
                     com.mckimquyen.reader.infrastructure.ai.ArticleHighlightsExtractor.extractOfflineHighlights(
                         title = article?.title.orEmpty(),
                         plainText = plainText,
@@ -730,6 +738,14 @@ class ReadingViewModel @Inject constructor(
         _readingUiState.update { it.copy(mindMapState = MindMapState.Loading) }
         mindMapJob?.cancel()
         mindMapJob = viewModelScope.launch {
+            val offlineOnly = forceOffline || when (summaryService.readingConsent()) {
+                null -> {
+                    _readingUiState.update { it.copy(mindMapState = MindMapState.AwaitingConsent) }
+                    return@launch
+                }
+                false -> true
+                true -> false
+            }
             val plainText = withContext(defaultDispatcher) {
                 rawContent?.let {
                     androidx.core.text.HtmlCompat
@@ -747,7 +763,7 @@ class ReadingViewModel @Inject constructor(
             }
 
             try {
-                val mindMap = if (forceOffline) {
+                val mindMap = if (offlineOnly) {
                     com.mckimquyen.reader.infrastructure.ai.ArticleMindMapExtractor.extractOfflineMindMap(
                         title = article?.title.orEmpty(),
                         plainText = plainText,
@@ -789,6 +805,10 @@ class ReadingViewModel @Inject constructor(
         if (currentActive == null || currentActive.session.articleId != articleId) {
             val title = article?.title.orEmpty()
             viewModelScope.launch {
+                if (summaryService.readingConsent() == null) {
+                    _readingUiState.update { it.copy(deepReadState = DeepReadState.AwaitingConsent) }
+                    return@launch
+                }
                 val plainText = withContext(defaultDispatcher) {
                     rawContent?.let {
                         androidx.core.text.HtmlCompat
@@ -818,6 +838,35 @@ class ReadingViewModel @Inject constructor(
                     _readingUiState.update { it.copy(deepReadState = DeepReadState.Active(newSession)) }
                 }
             }
+        }
+    }
+
+    /** The user answered the shared Gemini question that Summary, Mind map and Deep Read ask. Declining keeps the offline versions. */
+    fun onReadingConsent(agreed: Boolean) {
+        AppLog.event("reading-ai", "consent", "agreed" to agreed)
+        viewModelScope.launch {
+            summaryService.setReadingConsent(agreed)
+            val now = _readingUiState.value
+            if (now.summaryState is SummaryState.AwaitingConsent) requestSummary()
+            if (now.mindMapState is MindMapState.AwaitingConsent) requestMindMap()
+            if (now.deepReadState is DeepReadState.AwaitingConsent) {
+                _readingUiState.update { it.copy(deepReadState = DeepReadState.Idle) }
+                openDeepRead()
+            }
+        }
+    }
+
+    /** "Not now": nothing is stored, the sheet closes and the question is asked again next time. */
+    fun onReadingConsentLater() {
+        _readingUiState.update { ui ->
+            ui.copy(
+                showSummarySheet = false,
+                summaryState = if (ui.summaryState is SummaryState.AwaitingConsent) SummaryState.Idle else ui.summaryState,
+                showMindMapSheet = false,
+                mindMapState = if (ui.mindMapState is MindMapState.AwaitingConsent) MindMapState.Idle else ui.mindMapState,
+                showDeepReadSheet = false,
+                deepReadState = if (ui.deepReadState is DeepReadState.AwaitingConsent) DeepReadState.Idle else ui.deepReadState,
+            )
         }
     }
 
@@ -871,12 +920,20 @@ class ReadingViewModel @Inject constructor(
                 }.orEmpty()
             }
             try {
-                val assistantReply = summaryService.askArticleQuestion(
-                    title = article?.title.orEmpty(),
-                    plainText = plainText,
-                    chatHistory = updatedMessages,
-                    question = trimmed,
-                )
+                val assistantReply = if (summaryService.readingConsent() == true) {
+                    summaryService.askArticleQuestion(
+                        title = article?.title.orEmpty(),
+                        plainText = plainText,
+                        chatHistory = updatedMessages,
+                        question = trimmed,
+                    )
+                } else {
+                    com.mckimquyen.reader.infrastructure.ai.ArticleDeepReadEngine.generateOfflineAnswer(
+                        title = article?.title.orEmpty(),
+                        plainText = plainText,
+                        question = trimmed,
+                    )
+                }
                 _readingUiState.update { current ->
                     val curActive = current.deepReadState as? DeepReadState.Active
                     if (curActive != null && curActive.session.articleId == requestArticleId) {
@@ -1066,6 +1123,7 @@ data class ReadingUiState(
 /** Trạng thái của luồng hỏi đáp tương tác AI Deep Read. */
 sealed interface DeepReadState {
     object Idle : DeepReadState
+    object AwaitingConsent : DeepReadState
     data class Active(
         val session: DeepReadSession,
         val isSending: Boolean = false,
@@ -1077,6 +1135,8 @@ sealed interface DeepReadState {
 sealed interface SummaryState {
     object Idle : SummaryState
     object Loading : SummaryState
+    /** The user has not yet answered whether the article text may go to Google Gemini. */
+    object AwaitingConsent : SummaryState
     data class Success(val highlights: ArticleHighlights) : SummaryState {
         val text: String get() = highlights.formatAsPlainText()
     }
@@ -1088,6 +1148,7 @@ sealed interface SummaryState {
 sealed interface MindMapState {
     object Idle : MindMapState
     object Loading : MindMapState
+    object AwaitingConsent : MindMapState
     data class Success(val mindMap: ArticleMindMap) : MindMapState
     /** [messageRes] là string resource (đa ngôn ngữ); [arg] tuỳ chọn dùng cho format (vd HTTP code). */
     data class Error(@StringRes val messageRes: Int, val arg: Int? = null) : MindMapState
