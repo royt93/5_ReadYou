@@ -1090,7 +1090,7 @@ Công cụ dựng: `/tmp/tos-i18n/` (mất khi máy khởi động lại; nguồ
 
 ## Đợt 18 (2026-12-06): đọc soát bằng máy 25 locale và 6 sửa
 
-Một agent chỉ-đọc dịch ngược các chuỗi riêng tư của 25 locale (hộp báo cáo AI, hộp đồng ý Gemini, dòng quyền trong `tos_content`). **Vẫn không phải người bản ngữ.** Kết quả: không có chỗ nào đảo nghĩa "bài viết và câu trả lời không được đính kèm", "chỉ gửi tiêu đề và đoạn xem trước", "quảng cáo chỉ sau khi đồng ý". Sửa 6 locale (`az`, `bg`, `uk`, `eu-rES`, `hi-rIN`, `ml`, `pt`) ở `20261142`, xem `REL-06`.
+Một agent chỉ-đọc dịch ngược các chuỗi riêng tư của 25 locale (hộp báo cáo AI, hộp đồng ý Gemini, dòng quyền trong `tos_content`). **Vẫn không phải người bản ngữ.** Kết quả: không có chỗ nào đảo nghĩa "bài viết và câu trả lời không được đính kèm", "chỉ gửi tiêu đề và đoạn xem trước", "quảng cáo chỉ sau khi đồng ý". Sửa 7 locale (`az`, `bg`, `uk`, `eu-rES`, `hi-rIN`, `ml`, `pt`) ở `20261142`, xem `REL-06`.
 - Tin cậy thấp do chính agent khai: `kn`, `ml`, `hi-rIN`; trung bình: `az`, `hu`, `sl`, `eu-rES`. Cộng với danh sách thấp cũ: `lzh`, `my`, `fa`, `iw`.
 - Chưa sửa: tiêu đề hộp đồng ý Gemini cũ ở 25 locale; `hu` trộn xưng hô; `zh-rTW` "背景"; `nb`/`nn` KI/AI.
 - 11 locale (ar, de-rDE, fa, fr-rFR, iw, ja, lzh, my, pl-rPL, ru-rRU, zh-rCN) không nằm trong lượt đọc soát này.
