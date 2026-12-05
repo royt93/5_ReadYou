@@ -84,9 +84,9 @@ class GeminiConsentSourceTest {
     }
 
     @Test fun theReportIsAMailThatNeverAttachesTheArticle() {
-        val fn = text("ui/ext/ExtContext.kt").substringAfter("fun Context.reportAiAnswer()").substringBefore("fun Context.openURL")
+        val fn = text("ui/ext/ExtContext.kt").substringAfter("fun Context.reportAiAnswer(").substringBefore("fun Context.openURL")
         assertTrue("report must open a mail", "ACTION_SENDTO" in fn)
-        assertTrue("report must not attach article text or the AI answer", "EXTRA_STREAM" !in fn && "article" !in fn.lowercase().substringAfter("fun context.reportaianswer()"))
+        assertTrue("report must not attach article text or the AI answer", "EXTRA_STREAM" !in fn && "article" !in fn.lowercase().substringAfter("fun context.reportaianswer("))
     }
 
     private fun ReadingAiConsentUsed(source: String) = "ReadingAiConsentContent" in source

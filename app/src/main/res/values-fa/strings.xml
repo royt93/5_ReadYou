@@ -1333,4 +1333,9 @@
     <string name="report_ai_answer">گزارش این پاسخ هوش مصنوعی</string>
     <string name="report_ai_subject">گزارش یک پاسخ هوش مصنوعی در RSS Cat Hub</string>
     <string name="report_ai_body">لطفاً توضیح دهید پاسخ هوش مصنوعی چه اشکالی داشت. اطلاعات خصوصی وارد نکنید.</string>
+    <string name="report_ai_dialog_message">پاسخ هوش مصنوعی چه ایرادی داشت؟ برنامه ایمیل با یک پیش‌نویس باز می‌شود. مقاله و پاسخ پیوست نمی‌شوند.</string>
+    <string name="report_ai_reason_wrong">نادرست یا گمراه‌کننده</string>
+    <string name="report_ai_reason_harmful">توهین‌آمیز یا مضر</string>
+    <string name="report_ai_reason_other">مورد دیگر</string>
+    <string name="report_ai_send">ادامه به ایمیل</string>
 </resources>

@@ -1341,4 +1341,9 @@
     <string name="report_ai_answer">Signaler cette réponse de l\'IA</string>
     <string name="report_ai_subject">Signalement d\'une réponse de l\'IA dans RSS Cat Hub</string>
     <string name="report_ai_body">Veuillez décrire ce qui n\'allait pas dans la réponse de l\'IA. N\'incluez pas d\'informations privées.</string>
+    <string name="report_ai_dialog_message">Qu\'est-ce qui n\'allait pas dans cette réponse de l\'IA ? Votre application de messagerie s\'ouvrira avec un brouillon. L\'article et la réponse ne sont pas joints.</string>
+    <string name="report_ai_reason_wrong">Fausse ou trompeuse</string>
+    <string name="report_ai_reason_harmful">Offensante ou nuisible</string>
+    <string name="report_ai_reason_other">Autre chose</string>
+    <string name="report_ai_send">Continuer vers l\'e-mail</string>
 </resources>

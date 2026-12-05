@@ -1334,4 +1334,9 @@
     <string name="report_ai_answer">Подай сигнал за този AI отговор</string>
     <string name="report_ai_subject">Сигнал за AI отговор в RSS Cat Hub</string>
     <string name="report_ai_body">Моля, опишете какво не е наред с AI отговора. Не включвайте лична информация.</string>
+    <string name="report_ai_dialog_message">Какво не е наред с този отговор на ИИ? Приложението за имейл ще се отвори с чернова. Статията и отговорът не се прикачват.</string>
+    <string name="report_ai_reason_wrong">Грешен или подвеждащ</string>
+    <string name="report_ai_reason_harmful">Обиден или вреден</string>
+    <string name="report_ai_reason_other">Друга причина</string>
+    <string name="report_ai_send">Продължи към имейл</string>
 </resources>

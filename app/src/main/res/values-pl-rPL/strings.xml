@@ -1356,4 +1356,9 @@
     <string name="report_ai_answer">Zgłoś tę odpowiedź AI</string>
     <string name="report_ai_subject">Zgłoszenie odpowiedzi AI w RSS Cat Hub</string>
     <string name="report_ai_body">Opisz, co było nie tak w odpowiedzi AI. Nie podawaj prywatnych informacji.</string>
+    <string name="report_ai_dialog_message">Co było nie tak z tą odpowiedzią AI? Aplikacja pocztowa otworzy się z wersją roboczą. Artykuł i odpowiedź nie są dołączane.</string>
+    <string name="report_ai_reason_wrong">Błędna lub wprowadzająca w błąd</string>
+    <string name="report_ai_reason_harmful">Obraźliwa lub szkodliwa</string>
+    <string name="report_ai_reason_other">Coś innego</string>
+    <string name="report_ai_send">Przejdź do e-maila</string>
 </resources>

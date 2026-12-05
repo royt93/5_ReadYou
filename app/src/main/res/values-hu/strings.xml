@@ -1332,4 +1332,9 @@
     <string name="report_ai_answer">AI-válasz jelentése</string>
     <string name="report_ai_subject">AI-válasz jelentése az RSS Cat Hubban</string>
     <string name="report_ai_body">Kérjük, írd le, mi volt hibás az AI-válaszban. Ne adj meg személyes adatokat.</string>
+    <string name="report_ai_dialog_message">Mi volt rossz ebben az MI-válaszban? Az e-mail alkalmazás megnyílik egy piszkozattal. A cikket és a választ nem csatoljuk.</string>
+    <string name="report_ai_reason_wrong">Téves vagy félrevezető</string>
+    <string name="report_ai_reason_harmful">Sértő vagy káros</string>
+    <string name="report_ai_reason_other">Valami más</string>
+    <string name="report_ai_send">Tovább az e-mailhez</string>
 </resources>

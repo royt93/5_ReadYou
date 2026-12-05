@@ -1356,4 +1356,9 @@
     <string name="report_ai_answer">Поскаржитися на цю відповідь ШІ</string>
     <string name="report_ai_subject">Скарга на відповідь ШІ в RSS Cat Hub</string>
     <string name="report_ai_body">Опишіть, що було не так із відповіддю ШІ. Не вказуйте особисту інформацію.</string>
+    <string name="report_ai_dialog_message">Що не так із цією відповіддю ШІ? Поштовий застосунок відкриється з чернеткою. Стаття й відповідь не додаються.</string>
+    <string name="report_ai_reason_wrong">Неправильна або оманлива</string>
+    <string name="report_ai_reason_harmful">Образлива або шкідлива</string>
+    <string name="report_ai_reason_other">Інше</string>
+    <string name="report_ai_send">Перейти до листа</string>
 </resources>

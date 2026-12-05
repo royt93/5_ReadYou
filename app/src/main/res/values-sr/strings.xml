@@ -1345,4 +1345,9 @@
     <string name="report_ai_answer">Пријави овај AI одговор</string>
     <string name="report_ai_subject">Пријава AI одговора у RSS Cat Hub</string>
     <string name="report_ai_body">Опишите шта није у реду са AI одговором. Не уносите приватне податке.</string>
+    <string name="report_ai_dialog_message">Шта није у реду са овим AI одговором? Апликација за имејл ће се отворити са нацртом. Чланак и одговор се не прилажу.</string>
+    <string name="report_ai_reason_wrong">Погрешан или варљив</string>
+    <string name="report_ai_reason_harmful">Увредљив или штетан</string>
+    <string name="report_ai_reason_other">Нешто друго</string>
+    <string name="report_ai_send">Настави на имејл</string>
 </resources>

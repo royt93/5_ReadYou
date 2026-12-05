@@ -1353,4 +1353,9 @@
     <string name="report_ai_answer">Nahlásit tuto odpověď AI</string>
     <string name="report_ai_subject">Nahlášení odpovědi AI v RSS Cat Hub</string>
     <string name="report_ai_body">Popište, co bylo na odpovědi AI špatně. Neuvádějte soukromé informace.</string>
+    <string name="report_ai_dialog_message">Co bylo na této odpovědi AI špatně? Otevře se e-mailová aplikace s konceptem. Článek ani odpověď se nepřipojují.</string>
+    <string name="report_ai_reason_wrong">Chybná nebo zavádějící</string>
+    <string name="report_ai_reason_harmful">Urážlivá nebo škodlivá</string>
+    <string name="report_ai_reason_other">Něco jiného</string>
+    <string name="report_ai_send">Pokračovat do e-mailu</string>
 </resources>

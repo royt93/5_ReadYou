@@ -1322,4 +1322,9 @@
     <string name="report_ai_answer">ဤ AI အဖြေကို တိုင်ကြားရန်</string>
     <string name="report_ai_subject">RSS Cat Hub ရှိ AI အဖြေကို တိုင်ကြားခြင်း</string>
     <string name="report_ai_body">AI အဖြေတွင် မည်သည်မှားနေသည်ကို ဖော်ပြပါ။ ကိုယ်ရေးကိုယ်တာအချက်အလက် မထည့်ပါနှင့်။</string>
+    <string name="report_ai_dialog_message">ဤ AI အဖြေတွင် ဘာမှားနေသနည်း။ သင့်အီးမေးလ်အက်ပ်သည် မူကြမ်းဖြင့် ပွင့်လာမည်။ ဆောင်းပါးနှင့် အဖြေကို ပူးတွဲမပို့ပါ။</string>
+    <string name="report_ai_reason_wrong">မှားယွင်း သို့မဟုတ် လှည့်စားသည်</string>
+    <string name="report_ai_reason_harmful">စော်ကားသည် သို့မဟုတ် အန္တရာယ်ရှိသည်</string>
+    <string name="report_ai_reason_other">အခြားအကြောင်းရင်း</string>
+    <string name="report_ai_send">အီးမေးလ်သို့ ဆက်သွားရန်</string>
 </resources>

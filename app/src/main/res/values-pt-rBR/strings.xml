@@ -1339,4 +1339,9 @@
     <string name="report_ai_answer">Denunciar esta resposta da IA</string>
     <string name="report_ai_subject">Denúncia de uma resposta da IA no RSS Cat Hub</string>
     <string name="report_ai_body">Descreva o que estava errado na resposta da IA. Não inclua informações privadas.</string>
+    <string name="report_ai_dialog_message">O que havia de errado nesta resposta de IA? Seu app de e-mail abrirá com um rascunho. O artigo e a resposta não são anexados.</string>
+    <string name="report_ai_reason_wrong">Errada ou enganosa</string>
+    <string name="report_ai_reason_harmful">Ofensiva ou prejudicial</string>
+    <string name="report_ai_reason_other">Outro motivo</string>
+    <string name="report_ai_send">Continuar para o e-mail</string>
 </resources>

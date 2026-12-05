@@ -1380,4 +1380,9 @@
     <string name="report_ai_answer">الإبلاغ عن إجابة الذكاء الاصطناعي هذه</string>
     <string name="report_ai_subject">الإبلاغ عن إجابة ذكاء اصطناعي في RSS Cat Hub</string>
     <string name="report_ai_body">يُرجى وصف الخطأ في إجابة الذكاء الاصطناعي. لا تُضمّن معلومات خاصة.</string>
+    <string name="report_ai_dialog_message">ما الخطأ في إجابة الذكاء الاصطناعي هذه؟ سيفتح تطبيق البريد مسودة. لا يتم إرفاق المقال ولا الإجابة.</string>
+    <string name="report_ai_reason_wrong">خاطئة أو مضللة</string>
+    <string name="report_ai_reason_harmful">مسيئة أو ضارة</string>
+    <string name="report_ai_reason_other">سبب آخر</string>
+    <string name="report_ai_send">المتابعة إلى البريد</string>
 </resources>

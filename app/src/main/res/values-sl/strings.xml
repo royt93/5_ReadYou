@@ -1357,4 +1357,9 @@
     <string name="report_ai_answer">Prijavi ta odgovor UI</string>
     <string name="report_ai_subject">Prijava odgovora UI v RSS Cat Hub</string>
     <string name="report_ai_body">Opišite, kaj je bilo narobe z odgovorom UI. Ne vključite zasebnih podatkov.</string>
+    <string name="report_ai_dialog_message">Kaj je bilo narobe s tem odgovorom UI? E-poštna aplikacija se bo odprla z osnutkom. Članek in odgovor nista priložena.</string>
+    <string name="report_ai_reason_wrong">Napačen ali zavajajoč</string>
+    <string name="report_ai_reason_harmful">Žaljiv ali škodljiv</string>
+    <string name="report_ai_reason_other">Nekaj drugega</string>
+    <string name="report_ai_send">Nadaljuj v e-pošto</string>
 </resources>

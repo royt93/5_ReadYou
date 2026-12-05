@@ -1334,4 +1334,9 @@
     <string name="report_ai_answer">Diese KI-Antwort melden</string>
     <string name="report_ai_subject">KI-Antwort in RSS Cat Hub melden</string>
     <string name="report_ai_body">Bitte beschreibe, was an der KI-Antwort falsch war. Gib keine privaten Informationen an.</string>
+    <string name="report_ai_dialog_message">Was war an dieser KI-Antwort falsch? Deine E-Mail-App öffnet sich mit einem Entwurf. Artikel und Antwort werden nicht angehängt.</string>
+    <string name="report_ai_reason_wrong">Falsch oder irreführend</string>
+    <string name="report_ai_reason_harmful">Anstößig oder schädlich</string>
+    <string name="report_ai_reason_other">Etwas anderes</string>
+    <string name="report_ai_send">Weiter zur E-Mail</string>
 </resources>

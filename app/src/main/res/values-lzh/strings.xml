@@ -1322,4 +1322,9 @@
     <string name="report_ai_answer">舉報此 AI 之答</string>
     <string name="report_ai_subject">舉報 RSS Cat Hub 中 AI 之答</string>
     <string name="report_ai_body">請述此 AI 之答有何謬誤。勿附私人資訊。</string>
+    <string name="report_ai_dialog_message">此 AI 之答，何者有誤？郵件應用將開啟草稿。文與答皆不附。</string>
+    <string name="report_ai_reason_wrong">謬誤或惑人</string>
+    <string name="report_ai_reason_harmful">冒犯或有害</string>
+    <string name="report_ai_reason_other">他故</string>
+    <string name="report_ai_send">續往郵件</string>
 </resources>

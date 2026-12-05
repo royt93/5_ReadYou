@@ -1333,4 +1333,9 @@
     <string name="report_ai_answer">Bu AI yanıtını bildir</string>
     <string name="report_ai_subject">RSS Cat Hub\'da bir AI yanıtını bildir</string>
     <string name="report_ai_body">Lütfen AI yanıtında neyin yanlış olduğunu açıklayın. Özel bilgi eklemeyin.</string>
+    <string name="report_ai_dialog_message">Bu yapay zekâ yanıtında ne yanlıştı? E-posta uygulamanız bir taslakla açılacak. Makale ve yanıt eklenmez.</string>
+    <string name="report_ai_reason_wrong">Yanlış veya yanıltıcı</string>
+    <string name="report_ai_reason_harmful">Saldırgan veya zararlı</string>
+    <string name="report_ai_reason_other">Başka bir şey</string>
+    <string name="report_ai_send">E-postaya devam et</string>
 </resources>

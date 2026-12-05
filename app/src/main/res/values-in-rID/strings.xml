@@ -1322,4 +1322,9 @@
     <string name="report_ai_answer">Laporkan jawaban AI ini</string>
     <string name="report_ai_subject">Laporan jawaban AI di RSS Cat Hub</string>
     <string name="report_ai_body">Jelaskan apa yang salah pada jawaban AI. Jangan sertakan informasi pribadi.</string>
+    <string name="report_ai_dialog_message">Apa yang salah dengan jawaban AI ini? Aplikasi email Anda akan terbuka dengan draf. Artikel dan jawaban tidak dilampirkan.</string>
+    <string name="report_ai_reason_wrong">Salah atau menyesatkan</string>
+    <string name="report_ai_reason_harmful">Menyinggung atau berbahaya</string>
+    <string name="report_ai_reason_other">Alasan lain</string>
+    <string name="report_ai_send">Lanjut ke email</string>
 </resources>

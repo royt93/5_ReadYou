@@ -1322,4 +1322,9 @@
     <string name="report_ai_answer">このAIの回答を報告</string>
     <string name="report_ai_subject">RSS Cat HubのAIの回答を報告</string>
     <string name="report_ai_body">AIの回答のどこに問題があったかを記入してください。個人情報は含めないでください。</string>
+    <string name="report_ai_dialog_message">このAIの回答のどこが問題でしたか？メールアプリが下書き付きで開きます。記事と回答は添付されません。</string>
+    <string name="report_ai_reason_wrong">誤りまたは誤解を招く内容</string>
+    <string name="report_ai_reason_harmful">不快または有害な内容</string>
+    <string name="report_ai_reason_other">その他</string>
+    <string name="report_ai_send">メールに進む</string>
 </resources>

@@ -1249,6 +1249,11 @@
     <string name="report_ai_answer">Report this AI answer</string>
     <string name="report_ai_subject">Report an AI answer in RSS Cat Hub</string>
     <string name="report_ai_body">Please describe what was wrong with the AI answer. Do not include private information.</string>
+    <string name="report_ai_dialog_message">What was wrong with this AI answer? Your email app will open with a draft. The article and the answer are not attached.</string>
+    <string name="report_ai_reason_wrong">Wrong or misleading</string>
+    <string name="report_ai_reason_harmful">Offensive or harmful</string>
+    <string name="report_ai_reason_other">Something else</string>
+    <string name="report_ai_send">Continue to email</string>
     <string name="deep_dive_declined_message">AI Deep Dive is off. Turn it on in Settings, Privacy, to write a report.</string>
     <string name="deep_dive_open_privacy">Open Privacy settings</string>
     <string name="deep_dive_loading">The AI is writing the report…</string>

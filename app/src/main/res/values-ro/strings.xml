@@ -1344,4 +1344,9 @@
     <string name="report_ai_answer">Raportează acest răspuns AI</string>
     <string name="report_ai_subject">Raportare răspuns AI în RSS Cat Hub</string>
     <string name="report_ai_body">Descrie ce a fost greșit în răspunsul AI. Nu include informații private.</string>
+    <string name="report_ai_dialog_message">Ce a fost greșit la acest răspuns AI? Aplicația de e-mail se va deschide cu o ciornă. Articolul și răspunsul nu sunt atașate.</string>
+    <string name="report_ai_reason_wrong">Greșit sau înșelător</string>
+    <string name="report_ai_reason_harmful">Ofensator sau dăunător</string>
+    <string name="report_ai_reason_other">Altceva</string>
+    <string name="report_ai_send">Continuă către e-mail</string>
 </resources>

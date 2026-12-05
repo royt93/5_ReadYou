@@ -1321,4 +1321,9 @@
     <string name="report_ai_answer">举报此 AI 回答</string>
     <string name="report_ai_subject">举报 RSS Cat Hub 中的 AI 回答</string>
     <string name="report_ai_body">请描述该 AI 回答有什么问题。请勿包含私人信息。</string>
+    <string name="report_ai_dialog_message">这条 AI 回答有什么问题？邮件应用将打开并带有草稿。文章和回答不会作为附件发送。</string>
+    <string name="report_ai_reason_wrong">错误或有误导性</string>
+    <string name="report_ai_reason_harmful">冒犯或有害</string>
+    <string name="report_ai_reason_other">其他原因</string>
+    <string name="report_ai_send">继续发送邮件</string>
 </resources>

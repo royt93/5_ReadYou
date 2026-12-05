@@ -1332,4 +1332,9 @@
     <string name="report_ai_answer">ഈ AI ഉത്തരം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="report_ai_subject">RSS Cat Hub-ൽ ഒരു AI ഉത്തരത്തിന്റെ റിപ്പോർട്ട്</string>
     <string name="report_ai_body">AI ഉത്തരത്തിൽ എന്താണ് തെറ്റിയതെന്ന് ദയവായി വിവരിക്കുക. സ്വകാര്യ വിവരങ്ങൾ ഉൾപ്പെടുത്തരുത്.</string>
+    <string name="report_ai_dialog_message">ഈ AI ഉത്തരത്തിൽ എന്താണ് തെറ്റ്? നിങ്ങളുടെ ഇമെയിൽ ആപ്പ് ഒരു ഡ്രാഫ്റ്റുമായി തുറക്കും. ലേഖനവും ഉത്തരവും അറ്റാച്ച് ചെയ്യില്ല.</string>
+    <string name="report_ai_reason_wrong">തെറ്റായതോ തെറ്റിദ്ധരിപ്പിക്കുന്നതോ</string>
+    <string name="report_ai_reason_harmful">അപമാനകരമോ ഹാനികരമോ</string>
+    <string name="report_ai_reason_other">മറ്റൊന്ന്</string>
+    <string name="report_ai_send">ഇമെയിലിലേക്ക് തുടരുക</string>
 </resources>

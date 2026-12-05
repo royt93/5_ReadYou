@@ -86,13 +86,13 @@ fun Context.share(content: String) {
 }
 
 /** Opens the mail app with a pre-filled report about an AI answer. Only the app name and version go in; the article and the answer are never attached. */
-fun Context.reportAiAnswer() {
+fun Context.reportAiAnswer(reason: String? = null) {
     AppLog.event("report-ai", "mail")
     val intent = Intent(Intent.ACTION_SENDTO).apply {
         data = Uri.parse("mailto:")
         putExtra(Intent.EXTRA_EMAIL, arrayOf(AI_REPORT_EMAIL))
         putExtra(Intent.EXTRA_SUBJECT, getString(R.string.report_ai_subject))
-        putExtra(Intent.EXTRA_TEXT, getString(R.string.report_ai_body) + "\n\n" + getString(R.string.read_you) + " " + BuildConfig.VERSION_NAME)
+        putExtra(Intent.EXTRA_TEXT, getString(R.string.report_ai_body) + reason?.let { "\n\n$it" }.orEmpty() + "\n\n" + getString(R.string.read_you) + " " + BuildConfig.VERSION_NAME)
     }
     AppOpenGuard.leaveForOtherApp {
         runCatching { startActivity(Intent.createChooser(intent, getString(R.string.report_ai_answer))) }

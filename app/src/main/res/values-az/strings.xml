@@ -1331,4 +1331,9 @@
     <string name="report_ai_answer">Bu AI cavabı barədə şikayət et</string>
     <string name="report_ai_subject">RSS Cat Hub-da AI cavabı barədə şikayət</string>
     <string name="report_ai_body">Zəhmət olmasa, AI cavabında nəyin səhv olduğunu təsvir edin. Şəxsi məlumat daxil etməyin.</string>
+    <string name="report_ai_dialog_message">Bu süni intellekt cavabında nə səhv idi? E-poçt tətbiqi qaralama ilə açılacaq. Məqalə və cavab əlavə olunmur.</string>
+    <string name="report_ai_reason_wrong">Yanlış və ya çaşdırıcı</string>
+    <string name="report_ai_reason_harmful">Təhqiredici və ya zərərli</string>
+    <string name="report_ai_reason_other">Başqa səbəb</string>
+    <string name="report_ai_send">E-poçta keç</string>
 </resources>

@@ -1337,4 +1337,9 @@
     <string name="report_ai_answer">Segnala questa risposta dell\'IA</string>
     <string name="report_ai_subject">Segnalazione di una risposta dell\'IA in RSS Cat Hub</string>
     <string name="report_ai_body">Descrivi cosa non andava nella risposta dell\'IA. Non includere informazioni private.</string>
+    <string name="report_ai_dialog_message">Cosa non andava in questa risposta dell\'IA? La tua app di posta si aprirà con una bozza. L\'articolo e la risposta non vengono allegati.</string>
+    <string name="report_ai_reason_wrong">Errata o fuorviante</string>
+    <string name="report_ai_reason_harmful">Offensiva o dannosa</string>
+    <string name="report_ai_reason_other">Altro</string>
+    <string name="report_ai_send">Continua con l\'email</string>
 </resources>

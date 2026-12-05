@@ -1356,4 +1356,9 @@
     <string name="report_ai_answer">Пожаловаться на этот ответ ИИ</string>
     <string name="report_ai_subject">Жалоба на ответ ИИ в RSS Cat Hub</string>
     <string name="report_ai_body">Опишите, что было не так с ответом ИИ. Не указывайте личную информацию.</string>
+    <string name="report_ai_dialog_message">Что не так с этим ответом ИИ? Почтовое приложение откроется с черновиком. Статья и ответ не прикладываются.</string>
+    <string name="report_ai_reason_wrong">Неверный или вводящий в заблуждение</string>
+    <string name="report_ai_reason_harmful">Оскорбительный или вредный</string>
+    <string name="report_ai_reason_other">Другое</string>
+    <string name="report_ai_send">Перейти к письму</string>
 </resources>

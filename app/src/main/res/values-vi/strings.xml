@@ -1332,4 +1332,9 @@
     <string name="report_ai_answer">Báo cáo câu trả lời AI này</string>
     <string name="report_ai_subject">Báo cáo câu trả lời AI trong RSS Cat Hub</string>
     <string name="report_ai_body">Vui lòng mô tả câu trả lời AI sai ở chỗ nào. Đừng ghi thông tin cá nhân.</string>
+    <string name="report_ai_dialog_message">Câu trả lời AI sai ở chỗ nào? Ứng dụng email sẽ mở với thư nháp. Bài viết và câu trả lời không được đính kèm.</string>
+    <string name="report_ai_reason_wrong">Sai hoặc gây hiểu lầm</string>
+    <string name="report_ai_reason_harmful">Xúc phạm hoặc có hại</string>
+    <string name="report_ai_reason_other">Lý do khác</string>
+    <string name="report_ai_send">Tiếp tục gửi email</string>
 </resources>

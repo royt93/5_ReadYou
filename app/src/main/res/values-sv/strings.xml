@@ -1332,4 +1332,9 @@
     <string name="report_ai_answer">Rapportera det här AI-svaret</string>
     <string name="report_ai_subject">Rapportera ett AI-svar i RSS Cat Hub</string>
     <string name="report_ai_body">Beskriv vad som var fel med AI-svaret. Ta inte med privat information.</string>
+    <string name="report_ai_dialog_message">Vad var fel med det här AI-svaret? Din e-postapp öppnas med ett utkast. Artikeln och svaret bifogas inte.</string>
+    <string name="report_ai_reason_wrong">Felaktigt eller vilseledande</string>
+    <string name="report_ai_reason_harmful">Stötande eller skadligt</string>
+    <string name="report_ai_reason_other">Något annat</string>
+    <string name="report_ai_send">Fortsätt till e-post</string>
 </resources>

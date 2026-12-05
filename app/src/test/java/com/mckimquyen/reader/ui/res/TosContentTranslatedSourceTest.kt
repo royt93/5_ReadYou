@@ -77,7 +77,7 @@ class TosContentTranslatedSourceTest {
     }
 
     @Test fun everyLocaleHasAContactAddressAndTheNewConsentStrings() {
-        val names = listOf("reading_ai_consent_title", "reading_ai_consent_message", "reading_ai_consent_agree", "reading_ai_consent_later", "reading_ai_declined_message", "report_ai_answer", "report_ai_subject", "report_ai_body")
+        val names = listOf("reading_ai_consent_title", "reading_ai_consent_message", "reading_ai_consent_agree", "reading_ai_consent_later", "reading_ai_declined_message", "report_ai_answer", "report_ai_subject", "report_ai_body", "report_ai_dialog_message", "report_ai_reason_wrong", "report_ai_reason_harmful", "report_ai_reason_other", "report_ai_send")
         val bad = (listOf("values") + locales).filter { dir ->
             val x = res.resolve("$dir/strings.xml").takeIf { it.exists() }?.readText() ?: return@filter false
             (tos(dir)?.contains("roy.mobile.dev@gmail.com") == false) || names.any { n -> !x.contains("name=\"$n\"") }

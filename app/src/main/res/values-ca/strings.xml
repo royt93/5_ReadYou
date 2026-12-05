@@ -1336,4 +1336,9 @@
     <string name="report_ai_answer">Denunciar aquesta resposta d\'IA</string>
     <string name="report_ai_subject">Denúncia d\'una resposta d\'IA a RSS Cat Hub</string>
     <string name="report_ai_body">Descriu què fallava a la resposta d\'IA. No hi incloguis informació privada.</string>
+    <string name="report_ai_dialog_message">Què hi havia de malament en aquesta resposta d\'IA? S\'obrirà l\'aplicació de correu amb un esborrany. L\'article i la resposta no s\'adjunten.</string>
+    <string name="report_ai_reason_wrong">Incorrecta o enganyosa</string>
+    <string name="report_ai_reason_harmful">Ofensiva o nociva</string>
+    <string name="report_ai_reason_other">Una altra cosa</string>
+    <string name="report_ai_send">Continua al correu</string>
 </resources>

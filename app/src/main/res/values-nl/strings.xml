@@ -1333,4 +1333,9 @@
     <string name="report_ai_answer">Dit AI-antwoord melden</string>
     <string name="report_ai_subject">Een AI-antwoord melden in RSS Cat Hub</string>
     <string name="report_ai_body">Beschrijf wat er mis was met het AI-antwoord. Voeg geen privégegevens toe.</string>
+    <string name="report_ai_dialog_message">Wat was er mis met dit AI-antwoord? Je e-mailapp opent met een concept. Het artikel en het antwoord worden niet bijgevoegd.</string>
+    <string name="report_ai_reason_wrong">Onjuist of misleidend</string>
+    <string name="report_ai_reason_harmful">Aanstootgevend of schadelijk</string>
+    <string name="report_ai_reason_other">Iets anders</string>
+    <string name="report_ai_send">Doorgaan naar e-mail</string>
 </resources>

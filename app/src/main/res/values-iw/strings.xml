@@ -1352,4 +1352,9 @@
     <string name="report_ai_answer">דווח על תשובת AI זו</string>
     <string name="report_ai_subject">דיווח על תשובת AI ב-RSS Cat Hub</string>
     <string name="report_ai_body">יש לתאר מה היה לא נכון בתשובת ה-AI. אין לכלול מידע פרטי.</string>
+    <string name="report_ai_dialog_message">מה היה לא בסדר בתשובת ה-AI הזו? אפליקציית האימייל תיפתח עם טיוטה. הכתבה והתשובה לא מצורפות.</string>
+    <string name="report_ai_reason_wrong">שגויה או מטעה</string>
+    <string name="report_ai_reason_harmful">פוגענית או מזיקה</string>
+    <string name="report_ai_reason_other">סיבה אחרת</string>
+    <string name="report_ai_send">המשך לאימייל</string>
 </resources>

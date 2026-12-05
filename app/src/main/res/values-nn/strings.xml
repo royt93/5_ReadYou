@@ -1332,4 +1332,9 @@
     <string name="report_ai_answer">Rapporter dette AI-svaret</string>
     <string name="report_ai_subject">Rapporter eit AI-svar i RSS Cat Hub</string>
     <string name="report_ai_body">Beskriv kva som var feil med AI-svaret. Ikkje ta med private opplysningar.</string>
+    <string name="report_ai_dialog_message">Kva var gale med dette KI-svaret? E-postappen din opnar med eit utkast. Artikkelen og svaret blir ikkje lagde ved.</string>
+    <string name="report_ai_reason_wrong">Feil eller villeiande</string>
+    <string name="report_ai_reason_harmful">Støytande eller skadeleg</string>
+    <string name="report_ai_reason_other">Noko anna</string>
+    <string name="report_ai_send">Gå vidare til e-post</string>
 </resources>

@@ -1331,4 +1331,9 @@
     <string name="report_ai_answer">ಈ AI ಉತ್ತರವನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="report_ai_subject">RSS Cat Hubನಲ್ಲಿ AI ಉತ್ತರದ ವರದಿ</string>
     <string name="report_ai_body">AI ಉತ್ತರದಲ್ಲಿ ಏನು ತಪ್ಪಾಗಿತ್ತು ಎಂದು ದಯವಿಟ್ಟು ವಿವರಿಸಿ. ಖಾಸಗಿ ಮಾಹಿತಿಯನ್ನು ಸೇರಿಸಬೇಡಿ.</string>
+    <string name="report_ai_dialog_message">ಈ AI ಉತ್ತರದಲ್ಲಿ ಏನು ತಪ್ಪಿತ್ತು? ನಿಮ್ಮ ಇಮೇಲ್ ಆ್ಯಪ್ ಕರಡಿನೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ. ಲೇಖನ ಮತ್ತು ಉತ್ತರವನ್ನು ಲಗತ್ತಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="report_ai_reason_wrong">ತಪ್ಪು ಅಥವಾ ದಾರಿ ತಪ್ಪಿಸುವ</string>
+    <string name="report_ai_reason_harmful">ಅವಮಾನಕರ ಅಥವಾ ಹಾನಿಕಾರಕ</string>
+    <string name="report_ai_reason_other">ಬೇರೆ ಕಾರಣ</string>
+    <string name="report_ai_send">ಇಮೇಲ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ</string>
 </resources>
