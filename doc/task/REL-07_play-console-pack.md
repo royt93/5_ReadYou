@@ -1,6 +1,6 @@
 # [REL-07] Gói nội dung cho Play Console (bản nháp để owner dán và xác nhận)
 
-Soạn 2026-11-28 từ mã tại `bc9fcffd`; đối chiếu lại 2026-11-30 với manifest của AAB `20261135` (đối chiếu trước đó: `20261134`, `20261133`, `20261132`, `20261131`) (cùng tập quyền, cùng 3 dịch vụ `mediaPlayback`, không đổi nội dung khai) và `REL-03_data-safety-audit.md`. **Tôi không có quyền vào Play Console và không thấy biểu mẫu đã nộp**; đây là nội dung đề xuất, từng ô cần owner đối chiếu với câu hỏi thật hiện trên màn hình. Không có gì ở đây đã được nộp.
+Soạn 2026-11-28 từ mã tại `bc9fcffd`; đối chiếu lại 2026-11-30 với manifest của AAB `20261137` (đối chiếu trước đó: `20261134`, `20261133`, `20261132`, `20261131`) (cùng tập quyền, cùng 3 dịch vụ `mediaPlayback`, không đổi nội dung khai) và `REL-03_data-safety-audit.md`. **Tôi không có quyền vào Play Console và không thấy biểu mẫu đã nộp**; đây là nội dung đề xuất, từng ô cần owner đối chiếu với câu hỏi thật hiện trên màn hình. Không có gì ở đây đã được nộp.
 
 ## 1. Khai báo Foreground service (loại Media playback)
 
@@ -29,7 +29,7 @@ Mô tả gợi ý: "Âm thanh chỉ phát khi người dùng bấm phát. Dịch
 
 - Chi tiết SDK quảng cáo theo trang công bố của Google ([Play data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)); khớp quyền trong manifest (`AD_ID`, `ACCESS_ADSERVICES_*`, `BIND_GET_INSTALL_REFERRER_SERVICE`).
 - **Mã hoá khi truyền: không nên khai "tất cả dữ liệu được mã hoá khi truyền".** Lý do trong mã: `usesCleartextTraffic="true"` (nhiều nguồn RSS chỉ có HTTP). Chứng chỉ nay được xác thực theo mặc định cho RSS, ảnh, Bluesky, Nostr, Fever, Google Reader, WebDAV; chỉ máy chủ người dùng bật công tắc mới được miễn (đã thấy trên máy thật).
-- **TLS (đã sửa ở 20261135):** không còn `TrustManager` tin tất cả; máy chủ tự ký do người dùng cho phép đi qua `HostTrustManager` (`HostTrust.kt`), chỉ đúng một host. Một quét tĩnh vẫn có thể thấy mẫu bắt `CertificateException` trong `HostTrustManager`; tôi chưa biết Play có báo hay không.
+- **TLS (đã sửa ở 20261137):** không còn `TrustManager` tin tất cả; máy chủ tự ký do người dùng cho phép đi qua `HostTrustManager` (`HostTrust.kt`), chỉ đúng một host. Một quét tĩnh vẫn có thể thấy mẫu bắt `CertificateException` trong `HostTrustManager`; tôi chưa biết Play có báo hay không.
 - Xoá dữ liệu: dữ liệu nằm trên máy, gỡ ứng dụng là xoá; sao lưu đám mây theo cơ chế Android (một số tệp nhạy cảm đã loại khỏi sao lưu: `pairing_store.xml`, `webdav_backup_prefs.xml`, `loitp_admob.xml`).
 - Quyền `ACCESS_LOCAL_NETWORK`: đồng bộ P2P giữa hai máy trong cùng mạng LAN, không quét thiết bị khác.
 
@@ -40,7 +40,7 @@ Mô tả gợi ý: "Âm thanh chỉ phát khi người dùng bấm phát. Dịch
 
 ## 4. Đưa lên Internal testing
 
-1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261136` (`2026.11.36`), SHA-256 `e67d9f56da44b1ca742498124325957b4da893b38b6c1ad6d2cbdce60332beac`, dựng từ commit `c9ea2655` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
+1. Tệp để tải lên: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, `versionCode 20261137` (`2026.11.37`), SHA-256 `e6538ede4cd19f472bea62bccf050a07696b8707f57b391d8befa899b967dc6b`, dựng từ commit `c9ea2655` (kiểm chữ ký, ID quảng cáo, manifest, 16 KB: xem REL-06 mục AAB). Nếu code đổi trước khi nộp, phải dựng lại và tăng `versionCode` vì Play từ chối mã trùng.
 2. Tạo bản phát hành Internal testing, tải AAB, thêm người thử.
 3. Lần cài đầu từ Play: kiểm logcat có `This request is sent from a test device` (nếu máy chưa có hash test-device cho chứng chỉ release, quảng cáo thật sẽ phục vụ; hash đã có cho A50s, Pixel 7 Pro, Tecno KJ7).
 4. Thử trial 1 ngày (chỉ chạy được khi cài từ Play, qua Install Referrer) và nâng cấp từ bản đã có trên Play (nếu có).

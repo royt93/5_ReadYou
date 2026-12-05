@@ -174,3 +174,15 @@ Thay `20261135` (không nên nộp) sau ba audit độc lập. Khác: hộp tho�
 - 16 KB: 4 thư viện native arm64 đều `0x4000`.
 - `resources.pb`: "RSS Cat Hub" 456 lần, 0 lần "RSS Bear Hub", 0 lần "does not collect any user data", có chuỗi hộp thoại đồng ý và nút báo cáo, email liên hệ có trong 38 locale.
 - **Chưa làm:** cài và chạy bản này trên máy; chạy lại ba audit độc lập trên bản này; 36 bản dịch ToS là dịch máy chưa người bản ngữ duyệt (ghi đợt 16 ở `i18n-machine-translation-doubts.md`, chưa ghi).
+
+## AAB 20261137 (2026-12-05)
+
+Bản rebuild sau sửa Bounty consent, F2 radar, consent-state dismissal, nút report AI trên mọi kết quả và cuộn hộp consent. Không upload bản `20261136` (AAB cũ trước các sửa này).
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.639.982 byte, SHA-256 `e6538ede4cd19f472bea62bccf050a07696b8707f57b391d8befa899b967dc6b`, dựng từ commit `bdb05c2a`.
+- JVM `testDevDebugUnitTest --rerun-tasks`: 4446 test, 0 lỗi, 0 bỏ qua. Lint `lintDevDebug`: BUILD SUCCESSFUL, 0 `severity="Error"`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch.
+- Manifest: `versionCode=20261137`, `versionName=2026.11.37`, không `debuggable`/`testOnly`, 3 service `mediaPlayback`, cùng tập quyền với `20261135`.
+- dex: 4 ad unit thật, 0 id mẫu Google, 0 chuỗi `TrustAll`/`trustAllCerts`. 16 KB: 4 thư viện native arm64 đều `0x4000`.
+- `resources.pb`: "RSS Cat Hub" 456 lần, 0 lần "RSS Bear Hub", 0 lần "does not collect any user data"; có hộp đồng ý chung, nút báo cáo AI và email liên hệ trong 38 locale.
+- **Chưa làm:** cài và chạy bản này trên máy; audit độc lập trên bản này; 36 bản dịch ToS là dịch máy, chưa người bản ngữ duyệt (nội dung Bounty cuối được dịch lại, chỉ kiểm bằng một auditor ngôn ngữ).

@@ -127,13 +127,16 @@ Việc đã dọn: gỡ git worktree tạm, xoá APK cũ đã ký lại và file
 Ba audit độc lập trên `20261135`: AAB `UPLOAD-OK` có điều kiện; nâng cấp `UPGRADE-RISKY-TEST-FIRST`; chính sách Play `SUBMIT-WITH-FIXES`. Sau đó đã sửa trong cây `dev` (chưa dựng lại AAB và chưa audit lại):
 - **G1:** một cờ consent chung cho Summary, Mind map, Deep Read, Digest và Bounty entity context; Bounty vẫn chỉ dùng key riêng. Từ chối: Summary/Mind map/Deep Read offline; Digest/Bounty không gọi cloud. Có công tắc thu hồi ở Privacy.
 - **Consent state:** dismiss khi đang AwaitingConsent reset state, tránh hộp hỏi cũ bật lại ngoài ý muốn. Hộp hỏi cuộn được ở cỡ chữ lớn.
-- **AI reporting:** nút report qua mail, không đính kèm bài/answer, trên Summary, Mind map, Deep Read, Digest, Deep Dive, Bounty, Quiz và Podcast (Podcast chỉ khi nguồn Gemini).
-- **F1:** kiểm trùng link thô cũ với link tracking-clean chỉ khi tuỳ chọn URL clean đang bật.
+- **AI reporting:** nút report qua mail, không đính kèm bài/answer, trên Summary, Mind map, Deep Read, Digest, Deep Dive, Bounty, Quiz và Podcast (Podcast chỉ khi nguồn Gemini). Hộp consent cuộn được ở cỡ chữ lớn; đóng hộp khi đang chờ sẽ xoá trạng thái AwaitingConsent.
+- **F1:** kiểm trùng link thô cũ với link tracking-clean chỉ khi tuỳ chọn URL clean đang bật. **F2:** Retraction Radar cũng chuẩn hoá link cũ và link mới theo cùng tuỳ chọn, tránh đánh nhầm bài đã xoá.
 - **F2:** Retraction Radar chuẩn hoá cả link stored và fetched trước khi so khi URL clean bật; khi tắt thì so raw.
 - **Tên:** label, Splash, About đổi từ "RSS Hub" sang "RSS Cat Hub".
 - **ToS:** EN/VI đã cập nhật về Bounty consent/data; 36 locale vẫn chưa được dịch lại/kiểm nội dung cuối, do các lần gọi dịch bị rate-limit. Chưa apply 36 locale mới và chưa ghi batch cuối.
-- Các sửa F1/F2, Bounty consent, dismiss-state chưa có AAB mới; AAB cũ `20261136`/hash `e67d9f56…` KHÔNG chứa các sửa cuối.
+- Các sửa F1/F2, Bounty consent, dismiss-state chưa có AAB mới; AAB cũ `20261137`/hash `e67d9f56…` KHÔNG chứa các sửa cuối.
 
 **Chưa giải quyết:** bản dịch máy chưa người bản ngữ duyệt; nâng cấp DB v6→v22 thật chưa chạy; Gemini billing/EEA; GPL-3.0 với SDK đóng và User-Agent "ReadYou"; `installLatestApk`; language override; VIP state khi đổi SDK; `MainActivity exported`; hai URL policy khác nhau. Nút report AI qua mail là cách báo cáo trong app, nhưng chưa xác nhận Play chấp nhận cách này.
 
 **Test sau lần sửa cuối:** trọng tâm consent/Bounty, Digest, F1, F2 và các sheet đã chạy riêng lẻ và đạt; cần chạy lại JVM đầy đủ, lint, bundle, rồi audit lại binary và consent/policy trước khi nộp.
+
+
+**Đồng ý device test 2026-12-05:** owner chọn gỡ bản cũ/cài sạch trên Pixel, không backup. Việc này xoá toàn bộ DataStore của Pixel; chỉ tiến hành sau khi gate Pixel và xác nhận app hiện cài có đúng package và chữ ký dự kiến. Pixel là thiết bị duy nhất hiện tại; không dùng Tecno. Thấy ad thật thì dừng ngay.
