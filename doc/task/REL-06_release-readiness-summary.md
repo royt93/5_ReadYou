@@ -258,5 +258,9 @@ Thay cho `20261140`; sửa theo audit độc lập của `20261140` (S1, S2, S4 
 - **Chưa kiểm được trên máy:** nút Play/Pause trên thông báo hệ thống (One UI thu gọn, tôi không đọc được cây UI của thanh thông báo, `uiautomator` không thấy node của app) và đường tự phát khi cắm tai nghe Bluetooth; quảng cáo, consent UMP và hộp báo cáo AI do cố ý offline. Chỉ có test JVM cho các phần này.
 - Trả lại: Wi-Fi bật như trước (`wifi_before=1`), dữ liệu di động tắt như trước, app đã `force-stop`, đang ở launcher. App `20261141` vẫn cài trên S24U.
 
-**Audit độc lập cho 20261141 chưa chạy.** Diff 20261140 đến 20261141 chỉ có cờ foreground, loại trừ backup, test, một cụm trong ToS và bump version.
+**Audit độc lập cho 20261141 (đọc code và AAB, không chạm máy, không chạy lại test): SUBMIT-WITH-FIXES, không blocker.**
+- Đạt: hash khớp, chữ ký đúng, 17 quyền, chỉ có 4 ID AdMob thật; tên prefs `commute_service_guard` khớp file loại trừ ở cả 2 XML (có trong AAB); điều khoản 38 locale đều parse, đúng 1 dòng quyền mỗi locale, thẻ cân bằng, không thiếu hay trùng; cờ `inForeground` chỉ đụng từ main thread, chỉ một chỗ gọi `startForeground`, intent ngoài không dừng được service đang phát.
+- Audit đọc kỹ 13 locale (en, fr, de, ar, vi, pl, ru, ja, zh-CN, lzh, fa, iw, my); 25 locale còn lại chưa ai đọc nội dung dịch.
+- **Known issue (owner chấp nhận 2026-12-05, không sửa):** `inForeground` giữ `true` từ `stopForeground` đến `onDestroy`. Nếu hệ thống tự bỏ foreground rồi có intent ngoài tới đúng lúc, nhánh từ chối bỏ qua `startForeground` và có thể gây `ForegroundServiceDidNotStartInTimeException` (crash service CommuteCast, không lộ dữ liệu). Code của chính app luôn đặt cờ `false` ngay sau `stopForeground`, và audit không tái hiện được. Sửa nếu cần: đặt cờ `false` trong `onDestroy`. Các test của guard chỉ kiểm chuỗi nguồn nên không bắt được lỗi logic kiểu này.
+- Audit không xác nhận thư viện nào thêm `CHECK_LICENSE`; kết luận "app chỉ dùng cho quảng cáo và kiểm tra cài đặt" dựa trên việc app không tự khai quyền đó trong `src/main`.
 
