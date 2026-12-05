@@ -97,7 +97,7 @@ class ReadingViewModelGeminiConsentTest {
         coEvery { summaryService.readingConsent() } returns null
         val vm = openedViewModel()
 
-        vm.requestSummary()
+        vm.openSummary()
         advanceUntilIdle()
 
         assertTrue(vm.readingUiState.value.summaryState is SummaryState.AwaitingConsent)
@@ -134,7 +134,7 @@ class ReadingViewModelGeminiConsentTest {
         coEvery { summaryService.readingConsent() } returns null
         val vm = openedViewModel()
 
-        vm.requestMindMap()
+        vm.openMindMap()
         advanceUntilIdle()
 
         assertTrue(vm.readingUiState.value.mindMapState is MindMapState.AwaitingConsent)
@@ -189,7 +189,7 @@ class ReadingViewModelGeminiConsentTest {
     fun agreeing_storesTheAnswerAndContinuesTheSummaryThatWasWaiting() = runTest(testDispatcher) {
         coEvery { summaryService.readingConsent() } returnsMany listOf(null, true)
         val vm = openedViewModel()
-        vm.requestSummary()
+        vm.openSummary()
         advanceUntilIdle()
         assertTrue(vm.readingUiState.value.summaryState is SummaryState.AwaitingConsent)
 
@@ -249,6 +249,31 @@ class ReadingViewModelGeminiConsentTest {
         vm.dismissDeepRead()
         assertTrue(vm.readingUiState.value.deepReadState is DeepReadState.Idle)
         assertFalse(vm.readingUiState.value.showDeepReadSheet)
+    }
+
+    @Test
+    fun closingTheSheetBeforeTheConsentReadFinishesLeavesNoStaleQuestion() = runTest(testDispatcher) {
+        coEvery { summaryService.readingConsent() } returns null
+        val vm = openedViewModel()
+
+        vm.openSummary()
+        vm.dismissSummary()
+        advanceUntilIdle()
+
+        assertFalse(vm.readingUiState.value.showSummarySheet)
+        assertTrue("a closed sheet must not keep a pending question", vm.readingUiState.value.summaryState !is SummaryState.AwaitingConsent)
+    }
+
+    @Test
+    fun closingTheMindMapBeforeTheConsentReadFinishesLeavesNoStaleQuestion() = runTest(testDispatcher) {
+        coEvery { summaryService.readingConsent() } returns null
+        val vm = openedViewModel()
+
+        vm.openMindMap()
+        vm.dismissMindMap()
+        advanceUntilIdle()
+
+        assertTrue(vm.readingUiState.value.mindMapState !is MindMapState.AwaitingConsent)
     }
 
 }

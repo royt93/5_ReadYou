@@ -670,7 +670,9 @@ class ReadingViewModel @Inject constructor(
         summaryJob = viewModelScope.launch {
             val offlineOnly = forceOffline || when (summaryService.readingConsent()) {
                 null -> {
-                    _readingUiState.update { it.copy(summaryState = SummaryState.AwaitingConsent) }
+                    _readingUiState.update {
+                        it.copy(summaryState = if (it.showSummarySheet) SummaryState.AwaitingConsent else SummaryState.Idle)
+                    }
                     return@launch
                 }
                 false -> true
@@ -761,7 +763,9 @@ class ReadingViewModel @Inject constructor(
         mindMapJob = viewModelScope.launch {
             val offlineOnly = forceOffline || when (summaryService.readingConsent()) {
                 null -> {
-                    _readingUiState.update { it.copy(mindMapState = MindMapState.AwaitingConsent) }
+                    _readingUiState.update {
+                        it.copy(mindMapState = if (it.showMindMapSheet) MindMapState.AwaitingConsent else MindMapState.Idle)
+                    }
                     return@launch
                 }
                 false -> true
@@ -827,7 +831,9 @@ class ReadingViewModel @Inject constructor(
             val title = article?.title.orEmpty()
             viewModelScope.launch {
                 if (summaryService.readingConsent() == null) {
-                    _readingUiState.update { it.copy(deepReadState = DeepReadState.AwaitingConsent) }
+                    _readingUiState.update {
+                        it.copy(deepReadState = if (it.showDeepReadSheet) DeepReadState.AwaitingConsent else DeepReadState.Idle)
+                    }
                     return@launch
                 }
                 val plainText = withContext(defaultDispatcher) {
