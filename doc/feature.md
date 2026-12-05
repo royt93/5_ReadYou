@@ -1,5 +1,10 @@
 # Feature status
 
+## 🟡 In progress — sửa chính sách phát hành (2026-12-05)
+
+- Owner chốt dùng cờ đồng ý Gemini chung cho cả ngữ cảnh thực thể Bounty, kể cả khi dùng khoá riêng. Chưa đồng ý thì không gửi; đồng ý chỉ tiếp tục đúng tính năng đang chờ. Bounty vẫn chỉ dùng khoá riêng.
+- Sửa trạng thái chờ đồng ý còn sót sau khi đóng, cho phép cuộn câu hỏi, thêm báo cáo kết quả AI. Đang cập nhật đủ 38 ngôn ngữ, tài liệu và test; chưa kiểm đầy đủ hay kiểm trên máy. AAB 20261136 dựng trước các sửa này không phải bản cuối.
+
 ## 📋 Picked
 
 Thứ tự owner chọn ngày 2026-11-09; mỗi mục duyệt thiết kế/spec riêng trước implementation:

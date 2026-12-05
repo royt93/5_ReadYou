@@ -122,14 +122,18 @@ Việc đã dọn: gỡ git worktree tạm, xoá APK cũ đã ký lại và file
 
 **Việc owner nên làm:** thử nâng cấp thật qua Internal testing (bản live từ Play lên bản mới), hoặc chấp nhận rủi ro đã nêu ở mục 2 (rủi ro 7). Nếu cần kiểm hai ID AdMob thật `…3612191981543807/…` có còn là app khác hay đã bỏ, kiểm trong AdMob Console.
 
-## 13. Sửa theo audit độc lập (2026-12-05, bản 20261136)
+## 13. Sửa theo audit độc lập (trạng thái mã, 2026-12-05)
 
-Ba audit độc lập (AAB, chính sách Play, nâng cấp) trên bản `20261135` kết luận chưa nên nộp. Đã sửa trong `20261136`:
-- **G1 (chặn):** Tóm tắt, Mind map, Deep Read, Daily Digest gửi nội dung bài tới Gemini mà không hỏi, trái với ToS. Nay có một câu hỏi chung, mặc định chưa đồng ý; từ chối thì Tóm tắt và Mind map chạy bản ngoại tuyến. Có công tắc thu hồi ở Cài đặt, Quyền riêng tư.
-- **Nút báo cáo nội dung AI** (mở thư, không đính kèm bài hay câu trả lời) ở Tóm tắt, Mind map, Deep Read.
-- **F1:** bài mới nhất mỗi nguồn không còn bị chèn trùng sau cập nhật (link thô bản cũ so với link đã làm sạch).
-- **Tên:** nhãn launcher, Splash, About đổi thành "RSS Cat Hub" (trước là "RSS Hub").
-- **ToS viết lại cho 38 ngôn ngữ:** giới hạn 12.000 ký tự, khoá chung dự phòng, favicon Google, ML Kit, sao lưu gồm thông tin đăng nhập, liên hệ, không hướng tới trẻ em, Wi-Fi state là quyền của thư viện quảng cáo. **36 ngôn ngữ là dịch máy, chưa người bản ngữ duyệt.**
-- Declaration (myKeyStore) sửa `ACCESS_WIFI_STATE`, `ACCESS_LOCAL_NETWORK` (Android 17+, Second Screen dùng HTTP cục bộ), FGS "có tuỳ chọn bật khi cắm tai nghe".
+Ba audit độc lập trên `20261135`: AAB `UPLOAD-OK` có điều kiện; nâng cấp `UPGRADE-RISKY-TEST-FIRST`; chính sách Play `SUBMIT-WITH-FIXES`. Sau đó đã sửa trong cây `dev` (chưa dựng lại AAB và chưa audit lại):
+- **G1:** một cờ consent chung cho Summary, Mind map, Deep Read, Digest và Bounty entity context; Bounty vẫn chỉ dùng key riêng. Từ chối: Summary/Mind map/Deep Read offline; Digest/Bounty không gọi cloud. Có công tắc thu hồi ở Privacy.
+- **Consent state:** dismiss khi đang AwaitingConsent reset state, tránh hộp hỏi cũ bật lại ngoài ý muốn. Hộp hỏi cuộn được ở cỡ chữ lớn.
+- **AI reporting:** nút report qua mail, không đính kèm bài/answer, trên Summary, Mind map, Deep Read, Digest, Deep Dive, Bounty, Quiz và Podcast (Podcast chỉ khi nguồn Gemini).
+- **F1:** kiểm trùng link thô cũ với link tracking-clean chỉ khi tuỳ chọn URL clean đang bật.
+- **F2:** Retraction Radar chuẩn hoá cả link stored và fetched trước khi so khi URL clean bật; khi tắt thì so raw.
+- **Tên:** label, Splash, About đổi từ "RSS Hub" sang "RSS Cat Hub".
+- **ToS:** EN/VI đã cập nhật về Bounty consent/data; 36 locale vẫn chưa được dịch lại/kiểm nội dung cuối, do các lần gọi dịch bị rate-limit. Chưa apply 36 locale mới và chưa ghi batch cuối.
+- Các sửa F1/F2, Bounty consent, dismiss-state chưa có AAB mới; AAB cũ `20261136`/hash `e67d9f56…` KHÔNG chứa các sửa cuối.
 
-**Chưa sửa, cần owner quyết (đã ghi, không đổi code):** G5 (khoá Gemini chung và billing cho EEA), N2 (giấy phép GPL-3.0 với SDK quảng cáo đóng, User-Agent "ReadYou"), `installLatestApk` còn trong mã, F3 (mặc định mở link đổi sang CustomTabs), F4 (ngôn ngữ chọn trong app đè ngôn ngữ hệ thống), F5 (trạng thái VIP cũ khi SDK nhảy 1.1.5 → 1.8.5), `MainActivity exported`, hai URL chính sách khác nhau (Settings mở URL Notion cứng, VIP page và SDK dùng `PRIVACY_POLICY_URL`).
+**Chưa giải quyết:** bản dịch máy chưa người bản ngữ duyệt; nâng cấp DB v6→v22 thật chưa chạy; Gemini billing/EEA; GPL-3.0 với SDK đóng và User-Agent "ReadYou"; `installLatestApk`; language override; VIP state khi đổi SDK; `MainActivity exported`; hai URL policy khác nhau. Nút report AI qua mail là cách báo cáo trong app, nhưng chưa xác nhận Play chấp nhận cách này.
+
+**Test sau lần sửa cuối:** trọng tâm consent/Bounty, Digest, F1, F2 và các sheet đã chạy riêng lẻ và đạt; cần chạy lại JVM đầy đủ, lint, bundle, rồi audit lại binary và consent/policy trước khi nộp.
