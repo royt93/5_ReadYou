@@ -318,7 +318,7 @@
     <string name="unlock_amoled_theme_desc">सच्चे काले AMOLED थीम को स्थायी रूप से अनलॉक करने के लिए एक छोटा वीडियो विज्ञापन देखें।</string>
     <string name="watch_ad">विज्ञापन देखें</string>
     <string name="ad_not_ready">विज्ञापन अभी तैयार नहीं है। कृपया बाद में पुनः प्रयास करें।</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

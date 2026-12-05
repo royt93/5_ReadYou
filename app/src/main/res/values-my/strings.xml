@@ -37,7 +37,7 @@
     <string name="unlock_amoled_theme_desc">စစ်မှန်သော အနက်ရောင် AMOLED အပြင်အဆင်ကို အမြဲတမ်းဖွင့်ရန် ဗီဒီယိုကြော်ငြာတိုလေးကို ကြည့်ပါ။</string>
     <string name="watch_ad">ကြော်ငြာကြည့်ရန်</string>
     <string name="ad_not_ready">ကြော်ငြာအသင့်မဖြစ်သေးပါ။ ကျေးဇူးပြု၍ ခဏနေမှ ထပ်ကြိုးစားပါ။</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all">အားလုံး</string>
     <plurals name="all_desc">
         <item quantity="one">%1$d Archived Item</item>

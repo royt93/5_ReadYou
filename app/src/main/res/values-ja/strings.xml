@@ -372,7 +372,7 @@
     <string name="vip_rewarded_not_earned">広告の準備ができていないか、最後まで再生されませんでした。数分後にもう一度お試しください。</string>
     <string name="vip_rewarded_grant_failed">広告は視聴されましたが、VIP特典を適用できませんでした。数分後にもう一度お試しください。</string>
     <string name="splash_ad_notice">ご注意：このアプリは広告を表示する場合があります</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

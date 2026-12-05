@@ -332,7 +332,7 @@
     <string name="unlock_amoled_theme_desc">برای باز کردن قفل دائمی تم سیاه واقعی AMOLED، یک تبلیغ ویدیویی کوتاه تماشا کنید.</string>
     <string name="watch_ad">تماشای تبلیغ</string>
     <string name="ad_not_ready">تبلیغ آماده نیست. لطفا بعدا دوباره امتحان کنید.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

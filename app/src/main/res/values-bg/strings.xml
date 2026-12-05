@@ -205,7 +205,7 @@
     <string name="unlock_amoled_theme_desc">Гледайте кратка видео реклама, за да отключите трайно истинската черна AMOLED тема.</string>
     <string name="watch_ad">Гледайте реклама</string>
     <string name="ad_not_ready">Рекламата не е готова. Моля, опитайте отново по-късно.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

@@ -327,7 +327,7 @@
     <string name="unlock_amoled_theme_desc">觀看一段簡短的視頻廣告以永久解鎖真正的純黑 AMOLED 主題。</string>
     <string name="watch_ad">觀看廣告</string>
     <string name="ad_not_ready">廣告未準備好。請稍後再試。</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

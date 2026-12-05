@@ -323,7 +323,7 @@
     <string name="unlock_amoled_theme_desc">Assista a um vídeo curto de anúncio para desbloquear permanentemente o tema AMOLED preto verdadeiro.</string>
     <string name="watch_ad">Assistir anúncio</string>
     <string name="ad_not_ready">O anúncio não está pronto. Tente novamente mais tarde.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

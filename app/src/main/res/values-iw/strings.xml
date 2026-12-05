@@ -239,7 +239,7 @@
     <string name="unlock_amoled_theme_desc">צפה במודעת וידאו קצרה כדי לבטל את הנעילה של ערכת הנושא השחורה האמיתית של AMOLED.</string>
     <string name="watch_ad">צפה במודעה</string>
     <string name="ad_not_ready">המודעה אינה מוכנה. אנא נסה שוב מאוחר יותר.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all_parse_full_content_toast">ניתוח תוכן מלא של כל הכתבות בקבוצה \"%1$s\"</string>
     <string name="all_deny_parse_full_content_toast">ניתוח תוכן מלא של כל הכתבות בקבוצה \"%1$s\" הופסק</string>
     <string name="clear_articles_in_feed_toast">כל הכתבות בארכיון של הפיד \"%1$s\" נוקו</string>

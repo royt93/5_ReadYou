@@ -37,7 +37,7 @@
     <string name="unlock_amoled_theme_desc">Həqiqi qara AMOLED mövzusunu həmişəlik açmaq üçün qısa video reklama baxın.</string>
     <string name="watch_ad">Reklama Bax</string>
     <string name="ad_not_ready">Reklam hazır deyil. Zəhmət olmasa, daha sonra yenidən cəhd edin.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all">Hamısı</string>
     <plurals name="all_desc">
         <item quantity="one">%1$d Archived Item</item>

@@ -110,7 +110,7 @@
     <string name="unlock_amoled_theme_desc">ನೈಜ ಕಪ್ಪು AMOLED ಥೀಮ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸಣ್ಣ ವೀಡಿಯೊ ಜಾಹೀರಾತನ್ನು ವೀಕ್ಷಿಸಿ.</string>
     <string name="watch_ad">ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ</string>
     <string name="ad_not_ready">ಜಾಹೀರಾತು ಸಿದ್ಧವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="search_for_in">\"%2$s\" ನಲ್ಲಿ %1$s ಐಟಂಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="search_for">%1$s ಐಟಂಗಳನ್ನು ಹುಡುಕಿ</string>

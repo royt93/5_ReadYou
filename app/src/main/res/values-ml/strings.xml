@@ -94,7 +94,7 @@
     <string name="unlock_amoled_theme_desc">യഥാർത്ഥ കറുത്ത AMOLED തീം ശാശ്വതമായി അൺലോക്കുചെയ്യാൻ ഒരു ചെറിയ വീഡിയോ പരസ്യം കാണുക.</string>
     <string name="watch_ad">പരസ്യം കാണുക</string>
     <string name="ad_not_ready">പരസ്യം തയ്യാറായിട്ടില്ല. ദയവായി കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all_move_to_group_toast">എല്ലാ ഫീഡുകളും \"%1$s\" ഗ്രൂപ്പിലേക്ക് മാറ്റി</string>
     <string name="rename">പേര് മാറ്റുക</string>
     <string name="change_url">URL മാറ്റുക</string>

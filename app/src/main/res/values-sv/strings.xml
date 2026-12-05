@@ -320,7 +320,7 @@
     <string name="unlock_amoled_theme_desc">Titta på en kort videoannons för att permanent låsa upp det sanna svarta AMOLED-temat.</string>
     <string name="watch_ad">Titta på annons</string>
     <string name="ad_not_ready">Annonsen är inte klar. Försök igen senare.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

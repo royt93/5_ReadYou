@@ -88,7 +88,7 @@
     <string name="unlock_amoled_theme_desc">觀看短片廣告以永久解鎖純黑AMOLED主題。</string>
     <string name="watch_ad">觀看廣告</string>
     <string name="ad_not_ready">廣告未準備好。請稍後再試。</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="all_allow_notification_tips">許「%1$s」組中諸訂閱源發送通知</string>
     <string name="all_allow_notification_toast">已許「%1$s」組之諸通知</string>
     <string name="all_deny_notification_toast">已禁「%1$s」組之諸通知</string>

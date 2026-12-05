@@ -336,7 +336,7 @@
     <string name="unlock_amoled_theme_desc">Urmăriți un scurt anunț video pentru a debloca permanent tema AMOLED negru adevărat.</string>
     <string name="watch_ad">Vezi reclamă</string>
     <string name="ad_not_ready">Anunțul nu este gata. Vă rugăm să încercați din nou mai târziu.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

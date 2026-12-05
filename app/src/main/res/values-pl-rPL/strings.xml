@@ -326,7 +326,7 @@
     <string name="unlock_amoled_theme_desc">Obejrzyj krótką reklamę wideo, aby trwale odblokować prawdziwie czarny motyw AMOLED.</string>
     <string name="watch_ad">Obejrzyj reklamę</string>
     <string name="ad_not_ready">Reklama nie jest gotowa. Spróbuj ponownie później.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
     <string name="english" translatable="false">English</string>

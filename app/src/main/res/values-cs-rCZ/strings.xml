@@ -272,7 +272,7 @@
     <string name="unlock_amoled_theme_desc">Podívejte se na krátkou videoreklamu a trvale odemkněte skutečně černé téma AMOLED.</string>
     <string name="watch_ad">Sledovat reklamu</string>
     <string name="ad_not_ready">Reklama není připravena. Zkuste to prosím znovu později.</string>
-    <string name="read_you" translatable="false">RSS Hub</string>
+    <string name="read_you" translatable="false">RSS Cat Hub</string>
     <string name="empty">Prázdné</string>
     <string name="feed_url_placeholder" translatable="false">http://example.com/feed.rss</string>
     <string name="translatable_url" translatable="false">https://hosted.weblate.org/projects/readyou/</string>
