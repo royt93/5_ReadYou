@@ -1,12 +1,12 @@
-# [REL-08] Gói nộp bản update 20261135 lên Play (app đã có trên store)
+# [REL-08] Gói nộp bản update 20261141 lên Play (app đã có trên store)
 
 Soạn 2026-12-03. Tôi không vào được Play Console; mọi ô dưới đây là đề xuất để owner đối chiếu với màn hình thật. Không có gì đã được nộp.
 
 ## 1. Khác biệt so với bản đang live (theo git, owner xác nhận lại versionCode live)
 
-Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261135`.
+Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261141` (các mục 8 đến 13 dưới đây là lịch sử của `20261135`; kết quả của `20261141` ở `REL-06`).
 
-| Quyền / thành phần | Bản `20260906` | Bản `20261135` | Play xử lý |
+| Quyền / thành phần | Bản `20260906` | Bản `20261141` (cùng tập quyền với `20261135`) | Play xử lý |
 |---|---|---|---|
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `POST_NOTIFICATIONS` | có | có | không đổi |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` + 3 service `mediaPlayback` | không | có | **bắt buộc khai FGS + video** |
@@ -40,10 +40,10 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 4. Thứ tự đưa lên (khuyến nghị)
 
-1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261135 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
+1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261141 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
 2. Kiểm: mở app, dữ liệu cũ còn nguyên (feed, bài đã đọc), Welcome/UMP hiện, tag `Ads` có "test device", Back.
 3. Sau đó tạo bản **Production, staged rollout 10-20%**, theo dõi crash 48 giờ rồi tăng.
-4. `versionCode` phải lớn hơn bản live (20261135 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
+4. `versionCode` phải lớn hơn bản live (20261141 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
 
 ## 5. Nội dung "What's new" (≤ 500 ký tự)
 
