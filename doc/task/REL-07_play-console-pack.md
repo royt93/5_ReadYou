@@ -29,7 +29,7 @@ Mô tả gợi ý: "Âm thanh chỉ phát khi người dùng bấm phát. Dịch
 
 - Chi tiết SDK quảng cáo theo trang công bố của Google ([Play data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure)); khớp quyền trong manifest (`AD_ID`, `ACCESS_ADSERVICES_*`, `BIND_GET_INSTALL_REFERRER_SERVICE`).
 - **Mã hoá khi truyền: không nên khai "tất cả dữ liệu được mã hoá khi truyền".** Lý do trong mã: `usesCleartextTraffic="true"` (nhiều nguồn RSS chỉ có HTTP). Chứng chỉ nay được xác thực theo mặc định cho RSS, ảnh, Bluesky, Nostr, Fever, Google Reader, WebDAV; chỉ máy chủ người dùng bật công tắc mới được miễn (đã thấy trên máy thật).
-- **Rủi ro Play quét mã:** hàm `trustAllCerts()` trong `OkHttpClientModule.kt` còn tồn tại (dùng cho máy chủ tự ký do người dùng cho phép, kèm `@SuppressLint("CustomX509TrustManager")`). Play có thể vẫn báo "TrustManager không an toàn" dù không còn đường dùng mặc định. Tôi chưa biết Play có báo hay không.
+- **TLS (đã sửa ở 20261135):** không còn `TrustManager` tin tất cả; máy chủ tự ký do người dùng cho phép đi qua `HostTrustManager` (`HostTrust.kt`), chỉ đúng một host. Một quét tĩnh vẫn có thể thấy mẫu bắt `CertificateException` trong `HostTrustManager`; tôi chưa biết Play có báo hay không.
 - Xoá dữ liệu: dữ liệu nằm trên máy, gỡ ứng dụng là xoá; sao lưu đám mây theo cơ chế Android (một số tệp nhạy cảm đã loại khỏi sao lưu: `pairing_store.xml`, `webdav_backup_prefs.xml`, `loitp_admob.xml`).
 - Quyền `ACCESS_LOCAL_NETWORK`: đồng bộ P2P giữa hai máy trong cùng mạng LAN, không quét thiết bị khác.
 

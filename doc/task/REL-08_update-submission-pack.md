@@ -57,7 +57,7 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 6. Lời nhắn cho reviewer (ô "Notes", nếu có)
 
-> The app is an RSS reader. Foreground services (mediaPlayback) run only after the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. BLUETOOTH_CONNECT is used only to resume audio the user queued when a headset connects (optional toggle, off by default; the permission is requested only when the user turns it on in Settings > Privacy). ACCESS_LOCAL_NETWORK is used only for user-started Wi-Fi sync between the user's own devices. Ads use AdMob with UMP consent.
+> The app is an RSS reader. Foreground services (mediaPlayback) run when the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. The one exception is an opt-in setting (off by default, Settings > Privacy): when a headset connects, the app plays today's CommuteCast briefing, or shows a Play button if Android does not allow starting it. BLUETOOTH_CONNECT is requested only when the user turns that setting on. ACCESS_LOCAL_NETWORK is used only for sync between the user's own devices and Second Screen, started by the user. Ads use AdMob with UMP consent. AI summaries, mind maps, Deep Read and the daily digest ask the user before any article text goes to Google Gemini.
 
 (Đã xác minh trong code: `commuteAutoPlayOnHeadset ?: false` ở `ExtDataStore.kt:177`, quyền xin khi bật công tắc ở `PrivacySettingsPage.kt:75-85`.)
 
@@ -121,3 +121,15 @@ Vì sao dừng:
 Việc đã dọn: gỡ git worktree tạm, xoá APK cũ đã ký lại và file mật khẩu tạm. Tecno hiện giữ `20261135` (cài đè), app đã `force-stop`, ở launcher; dữ liệu app trên Tecno không đáng tin vì đi qua bản cũ.
 
 **Việc owner nên làm:** thử nâng cấp thật qua Internal testing (bản live từ Play lên bản mới), hoặc chấp nhận rủi ro đã nêu ở mục 2 (rủi ro 7). Nếu cần kiểm hai ID AdMob thật `…3612191981543807/…` có còn là app khác hay đã bỏ, kiểm trong AdMob Console.
+
+## 13. Sửa theo audit độc lập (2026-12-05, bản 20261136)
+
+Ba audit độc lập (AAB, chính sách Play, nâng cấp) trên bản `20261135` kết luận chưa nên nộp. Đã sửa trong `20261136`:
+- **G1 (chặn):** Tóm tắt, Mind map, Deep Read, Daily Digest gửi nội dung bài tới Gemini mà không hỏi, trái với ToS. Nay có một câu hỏi chung, mặc định chưa đồng ý; từ chối thì Tóm tắt và Mind map chạy bản ngoại tuyến. Có công tắc thu hồi ở Cài đặt, Quyền riêng tư.
+- **Nút báo cáo nội dung AI** (mở thư, không đính kèm bài hay câu trả lời) ở Tóm tắt, Mind map, Deep Read.
+- **F1:** bài mới nhất mỗi nguồn không còn bị chèn trùng sau cập nhật (link thô bản cũ so với link đã làm sạch).
+- **Tên:** nhãn launcher, Splash, About đổi thành "RSS Cat Hub" (trước là "RSS Hub").
+- **ToS viết lại cho 38 ngôn ngữ:** giới hạn 12.000 ký tự, khoá chung dự phòng, favicon Google, ML Kit, sao lưu gồm thông tin đăng nhập, liên hệ, không hướng tới trẻ em, Wi-Fi state là quyền của thư viện quảng cáo. **36 ngôn ngữ là dịch máy, chưa người bản ngữ duyệt.**
+- Declaration (myKeyStore) sửa `ACCESS_WIFI_STATE`, `ACCESS_LOCAL_NETWORK` (Android 17+, Second Screen dùng HTTP cục bộ), FGS "có tuỳ chọn bật khi cắm tai nghe".
+
+**Chưa sửa, cần owner quyết (đã ghi, không đổi code):** G5 (khoá Gemini chung và billing cho EEA), N2 (giấy phép GPL-3.0 với SDK quảng cáo đóng, User-Agent "ReadYou"), `installLatestApk` còn trong mã, F3 (mặc định mở link đổi sang CustomTabs), F4 (ngôn ngữ chọn trong app đè ngôn ngữ hệ thống), F5 (trạng thái VIP cũ khi SDK nhảy 1.1.5 → 1.8.5), `MainActivity exported`, hai URL chính sách khác nhau (Settings mở URL Notion cứng, VIP page và SDK dùng `PRIVACY_POLICY_URL`).
