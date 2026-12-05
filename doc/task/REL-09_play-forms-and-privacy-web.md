@@ -1,6 +1,6 @@
 # [REL-09] Data safety từng câu, ghi chú FGS, và nội dung trang Privacy Policy web
 
-Soạn 2026-12-03 cho bản `20261135`, đối chiếu lại 2026-12-05 với `20261141` (đổi: nút báo cáo AI có hộp chọn lý do, dòng quyền do thư viện thêm, token cho service CommuteCast; xem `REL-06`). Tôi **không thấy** biểu mẫu thật trong Play Console và **không đọc được** trang web Privacy Policy hiện tại (URL ở `myKeyStore/.../app.properties`, khoá `PRIVACY_POLICY_URL`). Tên câu hỏi dưới đây theo mẫu Data safety chung của Google; owner đối chiếu từng ô với màn hình thật. Không có gì ở đây đã được nộp.
+Soạn 2026-12-03 cho bản `20261135`, đối chiếu lại 2026-12-06 với `20261142` (đổi: nút báo cáo AI có hộp chọn lý do, dòng quyền do thư viện thêm, token cho service CommuteCast; xem `REL-06`). Tôi **không thấy** biểu mẫu thật trong Play Console và **không đọc được** trang web Privacy Policy hiện tại (URL ở `myKeyStore/.../app.properties`, khoá `PRIVACY_POLICY_URL`). Tên câu hỏi dưới đây theo mẫu Data safety chung của Google; owner đối chiếu từng ô với màn hình thật. Không có gì ở đây đã được nộp.
 
 ## 1. Data safety, trả lời theo thứ tự của Console
 
@@ -36,7 +36,7 @@ Nội dung nằm ở `REL-07` mục 1 và `myKeyStore/.../play-console-permissio
 
 ## 3. Trang Privacy Policy web (bản đề xuất, khớp văn bản trong app)
 
-Đăng ở `PRIVACY_POLICY_URL`. Văn bản dưới đây bám sát `tos_content` tiếng Anh của bản `20261141` (bản này có thêm dòng "Other permissions … Play licence check" ở mục Permissions; nếu trang web chưa có dòng đó, thêm vào); ngày cập nhật owner điền khi đăng.
+Đăng ở `PRIVACY_POLICY_URL`. Văn bản dưới đây bám sát `tos_content` tiếng Anh của bản `20261142` (bản này có thêm dòng "Other permissions … Play licence check" ở mục Permissions; nếu trang web chưa có dòng đó, thêm vào); ngày cập nhật owner điền khi đăng.
 
 > **RSS Cat Hub — Privacy Policy**
 > Last updated: ____

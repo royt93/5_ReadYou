@@ -1,12 +1,12 @@
-# [REL-08] Gói nộp bản update 20261141 lên Play (app đã có trên store)
+# [REL-08] Gói nộp bản update 20261142 lên Play (app đã có trên store)
 
 Soạn 2026-12-03. Tôi không vào được Play Console; mọi ô dưới đây là đề xuất để owner đối chiếu với màn hình thật. Không có gì đã được nộp.
 
 ## 1. Khác biệt so với bản đang live (theo git, owner xác nhận lại versionCode live)
 
-Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261141` (các mục 8 đến 13 dưới đây là lịch sử của `20261135`; kết quả của `20261141` ở `REL-06`).
+Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền). Bản nay `20261142` (các mục 8 đến 13 dưới đây là lịch sử của `20261135`; kết quả của `20261141` ở `REL-06`).
 
-| Quyền / thành phần | Bản `20260906` | Bản `20261141` (cùng tập quyền với `20261135`) | Play xử lý |
+| Quyền / thành phần | Bản `20260906` | Bản `20261142` (cùng tập quyền với `20261135`) | Play xử lý |
 |---|---|---|---|
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID`, `POST_NOTIFICATIONS` | có | có | không đổi |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` + 3 service `mediaPlayback` | không | có | **bắt buộc khai FGS + video** |
@@ -40,10 +40,10 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 ## 4. Thứ tự đưa lên (khuyến nghị)
 
-1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261141 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
+1. **Internal testing trước, không vào Production ngay.** Cài bản live từ Play lên Tecno, nhận bản 20261142 qua Internal testing. Chỉ đường này thử được nâng cấp thật, vì bản ký bằng upload key sideload không đè được bản cài từ Play (Play App Signing ký lại).
 2. Kiểm: mở app, dữ liệu cũ còn nguyên (feed, bài đã đọc), Welcome/UMP hiện, tag `Ads` có "test device", Back.
 3. Sau đó tạo bản **Production, staged rollout 10-20%**, theo dõi crash 48 giờ rồi tăng.
-4. `versionCode` phải lớn hơn bản live (20261141 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
+4. `versionCode` phải lớn hơn bản live (20261142 lớn hơn 20260906). Nếu live cao hơn, phải bump và dựng lại.
 
 ## 5. Nội dung "What's new" (≤ 500 ký tự)
 
@@ -55,14 +55,14 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 (Chỉ giữ ý đúng với tính năng thật trong bản live; owner sửa theo changelog mong muốn.)
 
-## 6. Lời nhắn cho reviewer (ô "Notes", nếu có) - cập nhật cho 20261140
+## 6. Lời nhắn cho reviewer (ô "Notes", nếu có) - cập nhật cho 20261142
 
 > RSS Cat Hub is an RSS reader. Foreground services (mediaPlayback) run only when the user taps Read Aloud, a podcast episode or a CommuteCast briefing, and can be stopped from the notification. One opt-in setting (off by default, Settings > Privacy) auto-plays today's CommuteCast briefing when headphones connect; BLUETOOTH_CONNECT is requested only when the user turns it on. ACCESS_LOCAL_NETWORK is used only to sync the user's own devices and for Second Screen, started by the user. Ads use AdMob with the UMP consent form. AI summaries, mind maps, Deep Read and the daily digest ask the user before any article text goes to Google Gemini; every AI result has a flag button that asks what was wrong and opens a pre-filled email to the developer (no article text attached). Extra permissions such as VIBRATE, ACCESS_ADSERVICES_* and the Play install referrer come from the ads and Play libraries and are listed in the in-app Terms.
 
 (Đã xác minh trong code: `commuteAutoPlayOnHeadset ?: false` ở `ExtDataStore.kt:177`, quyền xin khi bật công tắc ở `PrivacySettingsPage.kt:75-85`; nút cờ ở `ReadingAiConsent.kt` (`ReportAiAnswerButton`, `ReportAiDialog`).)
 
 **Checklist nộp Internal testing (owner làm, tôi không đụng Play Console):**
-1. Tải `app-prod-release.aab` của `20261140` (hash ở `REL-06`), đối chiếu SHA-256 trước khi tải.
+1. Tải `app-prod-release.aab` của `20261142` (hash ở `REL-06`), đối chiếu SHA-256 trước khi tải.
 2. Khai Foreground service (Media playback) + link video; Data safety theo `REL-07`; Ads declaration = Yes.
 3. Dán Notes ở trên (≤ 500 ký tự mỗi ô nếu Console giới hạn, cắt bớt câu cuối nếu cần).
 4. Cài từ Internal testing lên máy đang chạy bản live để thử nâng cấp thật (DB v6 → v22, link cũ không bị trùng); xem Back và ad test.

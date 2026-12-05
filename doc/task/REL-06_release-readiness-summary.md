@@ -264,3 +264,14 @@ Thay cho `20261140`; sửa theo audit độc lập của `20261140` (S1, S2, S4 
 - **Known issue (owner chấp nhận 2026-12-05, không sửa):** `inForeground` giữ `true` từ `stopForeground` đến `onDestroy`. Nếu hệ thống tự bỏ foreground rồi có intent ngoài tới đúng lúc, nhánh từ chối bỏ qua `startForeground` và có thể gây `ForegroundServiceDidNotStartInTimeException` (crash service CommuteCast, không lộ dữ liệu). Code của chính app luôn đặt cờ `false` ngay sau `stopForeground`, và audit không tái hiện được. Sửa nếu cần: đặt cờ `false` trong `onDestroy`. Các test của guard chỉ kiểm chuỗi nguồn nên không bắt được lỗi logic kiểu này.
 - Audit không xác nhận thư viện nào thêm `CHECK_LICENSE`; kết luận "app chỉ dùng cho quảng cáo và kiểm tra cài đặt" dựa trên việc app không tự khai quyền đó trong `src/main`.
 
+## AAB 20261142 (2026-12-06)
+
+Thay cho `20261141`; chỉ sửa chuỗi dịch máy theo bản đọc soát 25 locale (agent đọc-chỉ, không phải người bản ngữ). Không đổi quyền, service hay logic. Commit `84ad0663`.
+
+- Tệp: `app/build/outputs/bundle/prodRelease/app-prod-release.aab`, 51.651.915 byte, SHA-256 `6192ff593a79aa68e9b565e735556d9beb37e886da8d0f26ab0412b218a322f4`. `bundleProdRelease`, không `-PallowTestAdIds`.
+- Chữ ký: `jarsigner` "jar verified", SHA-256 chứng chỉ `67:B2:E6:CD…8B:03:82`; `unzip -t` sạch. Manifest `versionCode=20261142`, `versionName=2026.11.42`, 17 quyền, 3 service `mediaPlayback`. Dex: chỉ 4 ID AdMob `ca-app-pub-3004713799155145/…` và App ID mẫu `…0000~0000`; không `TrustAll`; có `commute_service_guard`, `extra_guard_token`. ELF `0x4000` ở 4 thư viện native.
+- Sửa 4 lỗi (7 file `strings.xml`, 15 dòng): `az`, `bg`, `uk` đổi `12,000`/`2,000`/`6,000` thành dấu cách không ngắt (ba ngôn ngữ này dùng dấu phẩy làm dấu thập phân, nên giới hạn gửi tới Gemini dễ đọc nhầm); `eu-rES` đổi "IA" thành "AA" ở 4 chuỗi báo cáo cho khớp các chuỗi đồng ý; `ml` sửa nhãn `settings` cho cùng chính tả với các thông báo; `hi-rIN` và `pt` đổi tên màn hình trong 2 thông báo riêng tư cho khớp nhãn thật của app (`समायोजन`, `Configurações`).
+- Test: `MachineTranslationReviewFixesTest` 4 test (đỏ 4/4 trước khi sửa, xanh sau). JVM đầy đủ: **4469 test, 0 fail, 0 skipped**; lint `devDebug` 0 errors, 2367 warnings.
+- **Chưa làm / chưa chứng minh:** audit độc lập cho `20261142` chưa chạy (diff chỉ là chuỗi và bump version); bản này chưa cài lên máy nào (Pixel `2B051FDH3006MU` đang offline khi tôi gate; S24U vẫn giữ `20261141`). Đọc soát chỉ là máy đọc máy: agent tự nhận tin cậy thấp với `kn`, `ml`, `hi-rIN` (chỉ kiểm chữ viết, phủ định và số, không kiểm được độ tự nhiên).
+- **Còn lại, không sửa lần này (mức thấp, agent nêu):** tiêu đề hộp đồng ý Gemini ở 25 locale vẫn là bản cũ "dùng Gemini cho việc này", chưa phản ánh "đọc và tìm trong kho bài" (phần thân câu đã nêu đủ phạm vi); `hu` trộn kiểu xưng hô trang trọng và thân mật; `zh-rTW` dùng "背景" cứng cho "context"; `nb`/`nn` dùng cả "KI" và "AI".
+
