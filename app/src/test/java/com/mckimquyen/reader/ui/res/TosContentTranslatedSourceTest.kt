@@ -76,6 +76,18 @@ class TosContentTranslatedSourceTest {
         assertTrue("English must give a contact address", en.contains("roy.mobile.dev@gmail.com"))
     }
 
+    @Test fun everyLocaleListsTheLibraryPermissionsRightAfterTheWifiLine() {
+        val paragraph = Regex("""(?:&lt;|<)p(?:&gt;|>)(.*?)(?:&lt;|<)/p(?:&gt;|>)""", RegexOption.DOT_MATCHES_ALL)
+        val bad = (listOf("values") + locales).filter { dir ->
+            val text = tos(dir) ?: return@filter false
+            val bullets = paragraph.findAll(text).map { it.groupValues[1].trim() }.filter { it.startsWith("- ") && "http" !in it }.toList()
+            bullets.size < 2 || bullets.last() == bullets[bullets.size - 2] || bullets.count { it.startsWith("- ") } != bullets.size
+        }.filter { it !in setOf("values-night", "values-night-v31", "values-v31") }
+        assertEquals("a locale lacks the extra permissions bullet: $bad", emptyList<String>(), bad)
+        val counts = (listOf("values") + locales).mapNotNull { tos(it)?.let { t -> paragraph.findAll(t).count { m -> m.groupValues[1].trim().startsWith("- ") && "http" !in m.groupValues[1] } } }
+        assertEquals("every locale must have the same number of permission and data bullets", 1, counts.toSet().size)
+    }
+
     @Test fun everyLocaleHasAContactAddressAndTheNewConsentStrings() {
         val names = listOf("reading_ai_consent_title", "reading_ai_consent_message", "reading_ai_consent_agree", "reading_ai_consent_later", "reading_ai_declined_message", "report_ai_answer", "report_ai_subject", "report_ai_body", "report_ai_dialog_message", "report_ai_reason_wrong", "report_ai_reason_harmful", "report_ai_reason_other", "report_ai_send")
         val bad = (listOf("values") + locales).filter { dir ->

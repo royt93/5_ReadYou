@@ -266,7 +266,8 @@
 &lt;p&gt;- Advertising ID (reclame, doar după acord, acolo unde este necesar)&lt;/p&gt;
 &lt;p&gt;- Wake lock (menține redarea audio și sincronizarea în funcțiune)&lt;/p&gt;
 &lt;p&gt;- Starea Wi-Fi este adăugată de o bibliotecă de reclame și nu este folosită de aplicația însăși&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Alte permisiuni (vibrații, serviciile de reclame și de atribuire Google, referrer de instalare Play) sunt adăugate de bibliotecile de reclame și Play; aplicația le folosește doar pentru reclame și pentru a verifica cum a fost instalată&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Servicii ale terților&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Această politică nu se aplică serviciilor terților pe care le folosești împreună cu RSS Cat Hub. Google AdMob, Google Gemini și Google ML Kit au propriile politici de confidențialitate. Partenerii de reclame sunt enumerați în formularul de consimțământ AdMob.&lt;/p&gt;
 &lt;br/&gt;

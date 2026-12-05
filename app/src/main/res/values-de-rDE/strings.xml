@@ -134,7 +134,8 @@
 &lt;p&gt;- Advertising ID (Werbung, nur nach Einwilligung, wo erforderlich)&lt;/p&gt;
 &lt;p&gt;- Wake Lock (hält Audiowiedergabe und Synchronisierung am Laufen)&lt;/p&gt;
 &lt;p&gt;- Der WLAN-Status wird von einer Werbebibliothek hinzugefügt und von der App selbst nicht verwendet&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Weitere Berechtigungen (Vibration, Google-Werbe- und Attributionsdienste, Play-Install-Referrer) werden von den Werbe- und Play-Bibliotheken hinzugefügt; die App nutzt sie nur für Werbung und zur Prüfung, wie sie installiert wurde&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Dienste von Drittanbietern&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Diese Richtlinie gilt nicht für Dienste von Drittanbietern, die du mit RSS Cat Hub nutzt. Google AdMob, Google Gemini und Google ML Kit haben eigene Datenschutzrichtlinien. Werbepartner sind im AdMob-Einwilligungsformular aufgeführt.&lt;/p&gt;
 &lt;br/&gt;

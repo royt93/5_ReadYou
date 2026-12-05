@@ -203,7 +203,8 @@
 &lt;p&gt;- Advertising ID (annonsar, berre etter samtykke der det er krav om det)&lt;/p&gt;
 &lt;p&gt;- Wake lock (held lydavspeling og synkronisering i gang)&lt;/p&gt;
 &lt;p&gt;- Wi-Fi-status blir lagd til av eit annonsebibliotek og blir ikkje brukt av appen sjølv&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Andre løyve (vibrasjon, Googles annonse- og attribusjonsteneste, Play-installasjonsreferrer) blir lagde til av annonse- og Play-bibliotek; appen brukar dei berre til annonsar og for å sjekke korleis han vart installert&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Tredjepartsteneste&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Denne fråsegna gjeld ikkje tredjepartsteneste som du brukar saman med RSS Cat Hub. Google AdMob, Google Gemini og Google ML Kit har sine eigne personvernfråsegner. Annonsepartnarar er lista opp i AdMob-samtykkeskjemaet.&lt;/p&gt;
 &lt;br/&gt;

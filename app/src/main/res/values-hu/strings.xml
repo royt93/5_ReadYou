@@ -171,7 +171,8 @@
 &lt;p&gt;- Advertising ID (hirdetések, csak hozzájárulás után, ahol az szükséges)&lt;/p&gt;
 &lt;p&gt;- Wake lock (a hanglejátszást és a szinkronizálást futva tartja)&lt;/p&gt;
 &lt;p&gt;- A Wi-Fi állapotot egy hirdetési könyvtár adja hozzá, az alkalmazás maga nem használja&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Egyéb engedélyeket (rezgés, a Google hirdetési és attribúciós szolgáltatásai, Play telepítési hivatkozó) a hirdetési és Play-könyvtárak adnak hozzá; az alkalmazás csak hirdetésekhez és a telepítés módjának ellenőrzéséhez használja őket&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Harmadik felek szolgáltatásai&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Ezek az irányelvek nem vonatkoznak azokra a harmadik felek szolgáltatásaira, amelyeket az RSS Cat Hubbal együtt használsz. A Google AdMob, a Google Gemini és a Google ML Kit saját adatvédelmi irányelvekkel rendelkezik. A hirdetési partnerek az AdMob hozzájárulási űrlapján vannak felsorolva.&lt;/p&gt;
 &lt;br/&gt;

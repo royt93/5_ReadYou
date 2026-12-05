@@ -159,7 +159,8 @@
 &lt;p&gt;- Advertising ID（広告、必要な場合は同意後のみ）&lt;/p&gt;
 &lt;p&gt;- ウェイクロック（音声再生と同期を継続させるため）&lt;/p&gt;
 &lt;p&gt;- Wi-Fiの状態は広告ライブラリによって追加されるもので、アプリ自体は使用しません&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- その他の権限（振動、Google の広告・アトリビューションサービス、Play のインストールリファラー）は広告ライブラリと Play ライブラリが追加するもので、アプリは広告とインストール方法の確認にのみ使用します&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;サードパーティのサービス&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;このポリシーは、お客様がRSS Cat Hubと併用するサードパーティのサービスには適用されません。Google AdMob、Google Gemini、Google ML Kitには、それぞれ独自のプライバシーポリシーがあります。広告パートナーはAdMobの同意フォームに一覧が表示されます。&lt;/p&gt;
 &lt;br/&gt;

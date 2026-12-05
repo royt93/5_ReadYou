@@ -203,7 +203,8 @@
 &lt;p&gt;- Advertising ID (reklamlar, tələb olunan yerlərdə yalnız razılıqdan sonra)&lt;/p&gt;
 &lt;p&gt;- Oyatma kilidi (səs oxutmanı və sinxronlaşdırmanı davam etdirir)&lt;/p&gt;
 &lt;p&gt;- Wi-Fi vəziyyəti reklam kitabxanası tərəfindən əlavə edilir və tətbiqin özü tərəfindən istifadə olunmur&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Digər icazələr (vibrasiya, Google reklam və atribusiya xidmətləri, Play quraşdırma istinadı) reklam və Play kitabxanaları tərəfindən əlavə olunur; tətbiq onları yalnız reklam və quraşdırma üsulunu yoxlamaq üçün istifadə edir&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Üçüncü tərəf xidmətləri&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Bu siyasət RSS Cat Hub ilə birgə istifadə etdiyiniz üçüncü tərəf xidmətlərinə şamil olunmur. Google AdMob, Google Gemini və Google ML Kit-in öz məxfilik siyasətləri var. Reklam tərəfdaşları AdMob razılıq formasında göstərilir.&lt;/p&gt;
 &lt;br/&gt;

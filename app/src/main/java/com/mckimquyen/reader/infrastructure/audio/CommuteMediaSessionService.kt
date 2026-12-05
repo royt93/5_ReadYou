@@ -298,6 +298,16 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent != null && !isInternal(this, intent)) {
+            Log.w(TAG, "Ignored a control intent from outside the app")
+            val idle = audioPlayer.playerState.value.episode == null
+            if (idle && (intent.action == ACTION_PLAY || intent.action == ACTION_PLAY_LATEST)) {
+                // startForegroundService() crashes the app unless startForeground() runs, so go foreground and leave at once.
+                startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.commute_cast_title), "", isPlaying = false))
+                stopServiceGracefully()
+            }
+            return START_NOT_STICKY
+        }
         val action = intent?.action ?: ACTION_PLAY
         val title = intent?.getStringExtra(EXTRA_TITLE)
             ?: audioPlayer.playerState.value.episode?.title
@@ -369,7 +379,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
 
         val prevIntent = PendingIntent.getService(
             this, 1,
-            Intent(this, CommuteMediaSessionService::class.java).apply { action = ACTION_SKIP_PREV },
+            internalIntent(this, ACTION_SKIP_PREV),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val prevAction = NotificationCompat.Action.Builder(
@@ -381,7 +391,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
         val toggleAction = if (isPlaying) {
             val pauseIntent = PendingIntent.getService(
                 this, 2,
-                Intent(this, CommuteMediaSessionService::class.java).apply { action = ACTION_PAUSE },
+                internalIntent(this, ACTION_PAUSE),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
             NotificationCompat.Action.Builder(
@@ -392,7 +402,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
         } else {
             val playIntent = PendingIntent.getService(
                 this, 2,
-                Intent(this, CommuteMediaSessionService::class.java).apply { action = ACTION_PLAY },
+                internalIntent(this, ACTION_PLAY),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
             NotificationCompat.Action.Builder(
@@ -404,7 +414,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
 
         val nextIntent = PendingIntent.getService(
             this, 3,
-            Intent(this, CommuteMediaSessionService::class.java).apply { action = ACTION_SKIP_NEXT },
+            internalIntent(this, ACTION_SKIP_NEXT),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val nextAction = NotificationCompat.Action.Builder(
@@ -415,7 +425,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
 
         val stopIntent = PendingIntent.getService(
             this, 4,
-            Intent(this, CommuteMediaSessionService::class.java).apply { action = ACTION_STOP },
+            internalIntent(this, ACTION_STOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val stopAction = NotificationCompat.Action.Builder(
@@ -487,14 +497,28 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
         const val ACTION_SKIP_PREV = "com.mckimquyen.reader.commute.ACTION_SKIP_PREV"
         const val ACTION_STOP = "com.mckimquyen.reader.commute.ACTION_STOP"
 
+        private const val GUARD_PREFS = "commute_service_guard"
+        private const val GUARD_KEY = "token"
+        const val EXTRA_GUARD_TOKEN = "extra_guard_token"
+
+        // The service is exported for Android Auto, so control intents carry a per-install secret other apps cannot know.
+        private fun guardToken(context: Context): String {
+            val prefs = context.applicationContext.getSharedPreferences(GUARD_PREFS, Context.MODE_PRIVATE)
+            return prefs.getString(GUARD_KEY, null) ?: java.util.UUID.randomUUID().toString().also { prefs.edit().putString(GUARD_KEY, it).apply() }
+        }
+
+        fun internalIntent(context: Context, action: String): Intent =
+            Intent(context, CommuteMediaSessionService::class.java).setAction(action).putExtra(EXTRA_GUARD_TOKEN, guardToken(context))
+
+        fun isInternal(context: Context, intent: Intent?): Boolean = intent?.getStringExtra(EXTRA_GUARD_TOKEN) == guardToken(context)
+
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_SUBTITLE = "extra_subtitle"
 
         private const val MILLIS_PER_SECOND = 1_000L
 
         fun start(context: Context, title: String, subtitle: String) {
-            val intent = Intent(context, CommuteMediaSessionService::class.java).apply {
-                action = ACTION_PLAY
+            val intent = internalIntent(context, ACTION_PLAY).apply {
                 putExtra(EXTRA_TITLE, title)
                 putExtra(EXTRA_SUBTITLE, subtitle)
             }
@@ -507,7 +531,7 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
 
         /** Starts the latest stored episode; used by the notification's Play button and by headset auto-play (STRAT-01). */
         fun playLatest(context: Context): Boolean {
-            val intent = Intent(context, CommuteMediaSessionService::class.java).apply { action = ACTION_PLAY_LATEST }
+            val intent = internalIntent(context, ACTION_PLAY_LATEST)
             return try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(intent) else context.startService(intent)
                 true
@@ -519,16 +543,12 @@ class CommuteMediaSessionService : MediaBrowserServiceCompat() {
         }
 
         fun pause(context: Context) {
-            val intent = Intent(context, CommuteMediaSessionService::class.java).apply {
-                action = ACTION_PAUSE
-            }
+            val intent = internalIntent(context, ACTION_PAUSE)
             context.startService(intent)
         }
 
         fun stop(context: Context) {
-            val intent = Intent(context, CommuteMediaSessionService::class.java).apply {
-                action = ACTION_STOP
-            }
+            val intent = internalIntent(context, ACTION_STOP)
             context.startService(intent)
         }
     }

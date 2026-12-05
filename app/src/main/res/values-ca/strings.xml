@@ -90,7 +90,8 @@
 &lt;p&gt;- Advertising ID (anuncis, només després del consentiment allà on s\'exigeixi)&lt;/p&gt;
 &lt;p&gt;- Bloqueig d\'activació (manté en marxa la reproducció d\'àudio i la sincronització)&lt;/p&gt;
 &lt;p&gt;- L\'estat del Wi-Fi l\'afegeix una biblioteca d\'anuncis i l\'aplicació mateixa no el fa servir&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Altres permisos (vibració, serveis d\'anuncis i d\'atribució de Google, referent d\'instal·lació de Play) els afegeixen les biblioteques d\'anuncis i de Play; l\'aplicació només els fa servir per als anuncis i per comprovar com s\'ha instal·lat&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Serveis de tercers&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Aquesta política no s\'aplica als serveis de tercers que facis servir amb RSS Cat Hub. Google AdMob, Google Gemini i Google ML Kit tenen les seves pròpies polítiques de privadesa. Els socis publicitaris apareixen al formulari de consentiment d\'AdMob.&lt;/p&gt;
 &lt;br/&gt;

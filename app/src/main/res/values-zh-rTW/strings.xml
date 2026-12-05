@@ -121,7 +121,8 @@
 &lt;p&gt;- Advertising ID（廣告，僅在需要的地區經同意後使用）&lt;/p&gt;
 &lt;p&gt;- 喚醒鎖定（讓音訊播放和同步持續執行）&lt;/p&gt;
 &lt;p&gt;- Wi-Fi 狀態由廣告程式庫加入，應用程式本身不使用&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- 其他權限（震動、Google 廣告與歸因服務、Play 安裝參照來源）由廣告與 Play 程式庫新增；應用程式僅將其用於廣告以及檢查安裝方式&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;第三方服務&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;本政策不適用於你與 RSS Cat Hub 搭配使用的第三方服務。Google AdMob、Google Gemini 和 Google ML Kit 有各自的隱私權政策。廣告合作夥伴列在 AdMob 同意表單中。&lt;/p&gt;
 &lt;br/&gt;

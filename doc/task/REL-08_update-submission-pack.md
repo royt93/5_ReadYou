@@ -55,11 +55,18 @@ Bản cũ nhất tôi thấy trong git: `20260906` (manifest chỉ có 4 quyền
 
 (Chỉ giữ ý đúng với tính năng thật trong bản live; owner sửa theo changelog mong muốn.)
 
-## 6. Lời nhắn cho reviewer (ô "Notes", nếu có)
+## 6. Lời nhắn cho reviewer (ô "Notes", nếu có) - cập nhật cho 20261140
 
-> The app is an RSS reader. Foreground services (mediaPlayback) run when the user taps Read Aloud, a podcast episode or a CommuteCast briefing, with a stop button in the notification. The one exception is an opt-in setting (off by default, Settings > Privacy): when a headset connects, the app plays today's CommuteCast briefing, or shows a Play button if Android does not allow starting it. BLUETOOTH_CONNECT is requested only when the user turns that setting on. ACCESS_LOCAL_NETWORK is used only for sync between the user's own devices and Second Screen, started by the user. Ads use AdMob with UMP consent. AI summaries, mind maps, Deep Read and the daily digest ask the user before any article text goes to Google Gemini.
+> RSS Cat Hub is an RSS reader. Foreground services (mediaPlayback) run only when the user taps Read Aloud, a podcast episode or a CommuteCast briefing, and can be stopped from the notification. One opt-in setting (off by default, Settings > Privacy) auto-plays today's CommuteCast briefing when headphones connect; BLUETOOTH_CONNECT is requested only when the user turns it on. ACCESS_LOCAL_NETWORK is used only to sync the user's own devices and for Second Screen, started by the user. Ads use AdMob with the UMP consent form. AI summaries, mind maps, Deep Read and the daily digest ask the user before any article text goes to Google Gemini; every AI result has a flag button that asks what was wrong and opens a pre-filled email to the developer (no article text attached). Extra permissions such as VIBRATE, ACCESS_ADSERVICES_* and the Play install referrer come from the ads and Play libraries and are listed in the in-app Terms.
 
-(Đã xác minh trong code: `commuteAutoPlayOnHeadset ?: false` ở `ExtDataStore.kt:177`, quyền xin khi bật công tắc ở `PrivacySettingsPage.kt:75-85`.)
+(Đã xác minh trong code: `commuteAutoPlayOnHeadset ?: false` ở `ExtDataStore.kt:177`, quyền xin khi bật công tắc ở `PrivacySettingsPage.kt:75-85`; nút cờ ở `ReadingAiConsent.kt` (`ReportAiAnswerButton`, `ReportAiDialog`).)
+
+**Checklist nộp Internal testing (owner làm, tôi không đụng Play Console):**
+1. Tải `app-prod-release.aab` của `20261140` (hash ở `REL-06`), đối chiếu SHA-256 trước khi tải.
+2. Khai Foreground service (Media playback) + link video; Data safety theo `REL-07`; Ads declaration = Yes.
+3. Dán Notes ở trên (≤ 500 ký tự mỗi ô nếu Console giới hạn, cắt bớt câu cuối nếu cần).
+4. Cài từ Internal testing lên máy đang chạy bản live để thử nâng cấp thật (DB v6 → v22, link cũ không bị trùng); xem Back và ad test.
+5. Chỉ chuyển Production sau khi Internal testing sạch, rồi staged rollout 10-20%.
 
 ## 7. Bằng chứng kỹ thuật của AAB
 

@@ -223,7 +223,8 @@
 &lt;p&gt;- Advertising ID (oglasi, samo po soglasju, kjer je potrebno)&lt;/p&gt;
 &lt;p&gt;- Wake lock (ohranja predvajanje zvoka in sinhronizacijo v teku)&lt;/p&gt;
 &lt;p&gt;- Stanje Wi-Fi doda knjižnica za oglase, aplikacija sama pa ga ne uporablja&lt;/p&gt;
-&lt;br/&gt;
+    &lt;p&gt;- Druga dovoljenja (vibriranje, Googlove oglasne storitve in storitve pripisovanja, napotitelj namestitve iz Play) dodajo oglasne knjižnice in Play; aplikacija jih uporablja samo za oglase in preverjanje, kako je bila nameščena&lt;/p&gt;
+    &lt;br/&gt;
 &lt;h5&gt;Storitve tretjih oseb&lt;/h5&gt;&lt;br/&gt;
 &lt;p&gt;Ta pravilnik ne velja za storitve tretjih oseb, ki jih uporabljate z aplikacijo RSS Cat Hub. Google AdMob, Google Gemini in Google ML Kit imajo lastne pravilnike o zasebnosti. Oglaševalski partnerji so navedeni v obrazcu za soglasje AdMob.&lt;/p&gt;
 &lt;br/&gt;

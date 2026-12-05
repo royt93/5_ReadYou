@@ -207,7 +207,7 @@ class NotificationHelper @Inject constructor(
         val openPending = PendingIntent.getActivity(
             context, COMMUTE_READY_NOTIFICATION_ID, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val play = Intent(context, CommuteMediaSessionService::class.java).apply { action = CommuteMediaSessionService.ACTION_PLAY_LATEST }
+        val play = CommuteMediaSessionService.internalIntent(context, CommuteMediaSessionService.ACTION_PLAY_LATEST)
         val playPending = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             PendingIntent.getForegroundService(
                 context, COMMUTE_READY_NOTIFICATION_ID, play, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
